@@ -2,11 +2,11 @@ class_name PlayerUnitEntity
 extends ECSEntity
 
 @export var max_health : int = 30
-@export var move_speed : float = 90.0
-@export var sensor_radius : float = 220.0
+@export var move_speed : float = 144.0
+@export var sensor_radius : float = 352.0
 @export var sensor_fov_degrees : float = 80.0
 @export var attack_damage : int = 10
-@export var attack_range : float = 200.0
+@export var attack_range : float = 320.0
 @export var attack_cooldown : float = 1.0
 @export var show_debug_cone : bool = true
 @export var attack_origin_offset : float = 14.0
@@ -15,9 +15,9 @@ extends ECSEntity
 var _selected : bool = false
 var _drag_invalid : bool = false
 
-const HEALTH_BAR_WIDTH := 20
+const HEALTH_BAR_WIDTH := 14
 const HEALTH_BAR_HEIGHT := 2.0
-const HEALTH_BAR_Y_OFFSET := -34.0
+const HEALTH_BAR_Y_OFFSET := -12.0
 
 func setup(ecs_world : ECSWorld) -> void:
 	$Sprite2D.texture = texture
@@ -50,6 +50,20 @@ func set_drag_position(new_position : Vector2, valid_drop : bool) -> void:
 	position = new_position
 	queue_redraw()
 
+func snap_to(target_position : Vector2) -> void:
+	if entity_id == -1:
+		return
+	_drag_invalid = false
+	var xform : TransformComponent = world.get_component(entity_id, TransformComponent)
+	if xform:
+		xform.position = target_position
+	var motion : MotionComponent = world.get_component(entity_id, MotionComponent)
+	if motion:
+		motion.velocity = Vector2.ZERO
+		motion.destination = target_position
+	position = target_position
+	queue_redraw()
+
 func set_selected(value : bool) -> void:
 	_selected = value
 	if not value:
@@ -65,7 +79,7 @@ func _draw() -> void:
 	
 	if _selected:
 		var indicator_color := Color(1, 0.25, 0.25, 0.35) if _drag_invalid else Color(1, 1, 0, 0.35)
-		draw_circle(Vector2.ZERO, 20.0, indicator_color)
+		draw_circle(Vector2.ZERO, 10.0, indicator_color)
 
 	if show_debug_cone:
 		var sensor : ConeSensorComponent = world.get_component(entity_id, ConeSensorComponent)

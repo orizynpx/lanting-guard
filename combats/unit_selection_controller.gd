@@ -57,8 +57,8 @@ func handle_motion(position: Vector2) -> void:
 		return
 	var node := _world.get_node(_drag_unit_id)
 	if node.has_method("set_drag_position"):
-		node.set_drag_position(position, _drop_zone.is_within_battlefield(position))
-
+					node.set_drag_position(position, _unit_placement.can_move_to(_drag_unit_id, position))
+					
 func handle_release(position : Vector2) -> void:
 	if _drag_unit_id == -1:
 		return
@@ -99,9 +99,7 @@ func _resolve_selection_action(position : Vector2) -> void:
 
 func _finalize_move_or_retract(unit_id : int, position : Vector2) -> void:
 	if _drop_zone.is_within_battlefield(position):
-		var node := _world.get_node(unit_id)
-		if node and node.has_method("move_to"):
-			node.move_to(position)
+		_unit_placement.move_unit(unit_id, position)
 	else:
 		unit_retracted.emit(unit_id)
 

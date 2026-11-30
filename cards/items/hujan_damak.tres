@@ -11,4 +11,4 @@ type = 0
 texture = ExtResource("2_uby40")
 energy_cost = 2
 item_damage = 10
-item_radius = 130.0
+item_radius = 208.0

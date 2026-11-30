@@ -18,17 +18,17 @@ enum ItemEffectType { DAMAGE, HEAL, CROWD_CONTROL }
 @export var unit_scene : PackedScene
 @export var unit_max_health : int = 30
 @export var unit_slot_cost : int = 1
-@export var unit_move_speed : float = 90.0
-@export var unit_sensor_radius : float = 220.0
+@export var unit_move_speed : float = 144.0
+@export var unit_sensor_radius : float = 352.0
 @export var unit_sensor_fov_degrees : float = 80.0
 @export var unit_attack_damage : int = 10
-@export var unit_attack_range : float = 200.0
+@export var unit_attack_range : float = 320.0
 @export var unit_attack_cooldown : float = 1.0
 
 @export_group("Item")
 @export var item_effect_type : ItemEffectType = ItemEffectType.DAMAGE
 @export var item_damage : int = 20
-@export var item_radius : float = 120.0
+@export var item_radius : float = 192.0
 @export var item_heal_amount : int = 15
 @export var item_slow_multiplier : float = 0.5
 @export var item_slow_duration : float = 3.0
