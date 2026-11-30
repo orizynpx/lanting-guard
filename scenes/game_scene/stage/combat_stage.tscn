@@ -39,7 +39,6 @@ mouse_filter = 2
 script = ExtResource("1_nsbd3")
 next_level_path = "res://scenes/map/map_view.tscn"
 enemy_scene = ExtResource("2_1ha27")
-hand_area_height = 38.0
 reward_card_pool = Array[ExtResource("3_6mew0")]([ExtResource("6_oe8jj"), ExtResource("4_dfy8o"), ExtResource("5_vi1cd"), ExtResource("7_vi1cd"), ExtResource("8_oe8jj")])
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
@@ -84,18 +83,6 @@ texture_filter = 1
 
 [node name="Player" parent="WorldViewportContainer/WorldViewport/World" unique_id=1601606335 instance=ExtResource("9_pojro")]
 unique_name_in_owner = true
-
-[node name="SpawnPoints" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=732777320]
-unique_name_in_owner = true
-
-[node name="SpawnPoint1" type="Marker2D" parent="WorldViewportContainer/WorldViewport/World/SpawnPoints" unique_id=891739274]
-position = Vector2(330, 48.125)
-
-[node name="SpawnPoint2" type="Marker2D" parent="WorldViewportContainer/WorldViewport/World/SpawnPoints" unique_id=796509299]
-position = Vector2(330, 65)
-
-[node name="SpawnPoint3" type="Marker2D" parent="WorldViewportContainer/WorldViewport/World/SpawnPoints" unique_id=1166373639]
-position = Vector2(330, 82.25)
 
 [node name="DropPreview" type="Control" parent="." unique_id=2108424360]
 unique_name_in_owner = true

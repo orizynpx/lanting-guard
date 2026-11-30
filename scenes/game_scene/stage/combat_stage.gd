@@ -15,13 +15,11 @@ signal level_changed(level_path : String)
 @export var combat_music : AudioStream = preload("res://assets/audio/music/music_theme.mp3")
 
 @export var hand_size : int = 4
-@export var hand_area_height : float = 23.75
-@export var player_bottom_margin : float = 5.0
 @export var reward_card_pool : Array[CardResource] = []
+@export var stone_cells : Array[Vector2i] = [Vector2i(7, 0)]
 
 @onready var reward_phase : RewardPhase = %RewardPhase
 @onready var player : PlayerEntity = %Player
-@onready var spawn_points : Node2D = %SpawnPoints
 @onready var health_label : Label = %HealthLabel
 @onready var spawn_timer : Timer = %SpawnTimer
 @onready var hand_ui : HandUI = %HandUI
@@ -45,6 +43,7 @@ var systems : Array[ECSSystem] = []
 var _deck : Deck
 var _player_id : int = -1
 var _game_over : bool = false
+var _grid : RiverGrid
 
 var _phase_controller : CombatPhaseController
 var _wave_spawner : WaveSpawner
@@ -59,21 +58,27 @@ var _hud : CombatHud
 var _reward : RewardCoordinator
 
 func _ready() -> void:
+	_grid = RiverGrid.new()
+	_grid.set_stones(stone_cells)
 	systems = [
+		SlowSystem.new(),
+		CurrentMotionSystem.new(_grid),
+		ContactSystem.new(),
 		MotionSystem.new(),
 		ConeSensorSystem.new(),
 		CombatSystem.new(),
 		HealthSystem.new(),
 		RenderSyncSystem.new(),
 	]
-	var viewport_size = world_viewport.get_visible_rect().size
-	player.position = Vector2(viewport_size.x/6, viewport_size.y/4 + viewport_size.y/6)
+	player.position = _grid.base_position()
 
 	if combat_music:
 		ProjectMusicController.play_stream(combat_music)
 
 	player.setup(world)
 	_player_id = player.entity_id
+	_grid.base_entity_id = _player_id
+	_spawn_grid_visuals()
 
 	_deck = Deck.new(_get_starting_deck())
 	_deck.deck_changed.connect(_update_deck_label)
@@ -99,21 +104,31 @@ func _ready() -> void:
 	_update_health_bar()
 	_update_deck_label()
 
+func _spawn_grid_visuals() -> void:
+	var debug_view := RiverGridDebugView.new()
+	debug_view.grid = _grid
+	world_node.add_child(debug_view)
+	world_node.move_child(debug_view, 0)
+	for cell in stone_cells:
+		var stone := StoneEntity.new()
+		world_node.add_child(stone)
+		stone.setup(world, _grid, cell)
+
 func _build_controllers() -> void:
 	_phase_controller = CombatPhaseController.new()
 	_phase_controller.phase_changed.connect(_apply_phase)
 
 	_wave_spawner = WaveSpawner.new(
-		world, world_node, enemy_scene, spawn_points, spawn_timer, player,
+		world, world_node, enemy_scene, _grid, spawn_timer, player,
 		spawn_interval, enemies_per_wave, total_waves
 	)
 	_wave_spawner.wave_started.connect(_hud_show_wave)
 	_wave_spawner.wave_cleared.connect(_on_wave_cleared)
 	_wave_spawner.all_waves_cleared.connect(_on_all_waves_cleared)
 
-	_unit_placement = UnitPlacementService.new(world, world_node)
+	_unit_placement = UnitPlacementService.new(world, world_node, _grid)
 
-	var drop_zone := DropZoneValidator.new(world_viewport, hand_area_height)
+	var drop_zone := DropZoneValidator.new(_grid)
 
 	_selection = UnitSelectionController.new(world, _unit_placement, _phase_controller, drop_zone)
 
