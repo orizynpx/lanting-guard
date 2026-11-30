@@ -19,10 +19,8 @@ enum ItemEffectType { DAMAGE, HEAL, CROWD_CONTROL }
 @export var unit_max_health : int = 30
 @export var unit_slot_cost : int = 1
 @export var unit_move_speed : float = 144.0
-@export var unit_sensor_radius : float = 352.0
-@export var unit_sensor_fov_degrees : float = 80.0
 @export var unit_attack_damage : int = 10
-@export var unit_attack_range : float = 320.0
+@export var unit_attack_range_tiles : int = 3
 @export var unit_attack_cooldown : float = 1.0
 
 @export_group("Item")

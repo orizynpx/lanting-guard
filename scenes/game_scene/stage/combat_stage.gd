@@ -61,13 +61,14 @@ var _reward : RewardCoordinator
 func _ready() -> void:
 	_grid = RiverGrid.new(4, 9, Vector2(24, 20), grid_origin)
 	_grid.set_stones(stone_cells)
+	var projectile_spawner := ProjectileSpawner.new(world_node)
 	systems = [
 		SlowSystem.new(),
 		CurrentMotionSystem.new(_grid),
+		GridAttackSystem.new(_grid, projectile_spawner),
+		ProjectileSystem.new(_grid),
 		ContactSystem.new(),
 		MotionSystem.new(),
-		ConeSensorSystem.new(),
-		CombatSystem.new(),
 		HealthSystem.new(),
 		RenderSyncSystem.new(),
 	]

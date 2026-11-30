@@ -22,10 +22,8 @@ func place_unit(card : CardResource, drop_position : Vector2) -> int:
 	var unit : PlayerUnitEntity = card.unit_scene.instantiate()
 	unit.max_health = card.unit_max_health
 	unit.move_speed = card.unit_move_speed
-	unit.sensor_radius = card.unit_sensor_radius
-	unit.sensor_fov_degrees = card.unit_sensor_fov_degrees
 	unit.attack_damage = card.unit_attack_damage
-	unit.attack_range = card.unit_attack_range
+	unit.attack_range_tiles = card.unit_attack_range_tiles
 	unit.attack_cooldown = card.unit_attack_cooldown
 	_parent.add_child(unit)
 	unit.position = _grid.cell_to_world(cell)
