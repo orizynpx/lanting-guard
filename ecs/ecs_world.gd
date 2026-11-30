@@ -26,6 +26,12 @@ func add_component(entity_id : int, component : RefCounted) -> void:
 	if type not in _entity_types[entity_id]:
 		_entity_types[entity_id].append(type)
 
+func remove_component(entity_id : int, type : Script) -> void:
+	if _components.has(type):
+		_components[type].erase(entity_id)
+	if _entity_types.has(entity_id):
+		_entity_types[entity_id].erase(type)
+
 func get_component(entity_id : int, type : Script) -> RefCounted:
 	if _components.has(type):
 		return _components[type].get(entity_id)
