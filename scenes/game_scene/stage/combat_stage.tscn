@@ -39,6 +39,7 @@ mouse_filter = 2
 script = ExtResource("1_nsbd3")
 next_level_path = "res://scenes/map/map_view.tscn"
 enemy_scene = ExtResource("2_1ha27")
+hand_area_height = 38.0
 reward_card_pool = Array[ExtResource("3_6mew0")]([ExtResource("6_oe8jj"), ExtResource("4_dfy8o"), ExtResource("5_vi1cd"), ExtResource("7_vi1cd"), ExtResource("8_oe8jj")])
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
@@ -50,7 +51,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1597.213
 offset_top = 6.98164e-05
-offset_right = 740.9851
+offset_right = 1597.2129
 offset_bottom = 881.49976
 grow_horizontal = 2
 grow_vertical = 2
@@ -73,14 +74,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 stretch = true
+stretch_shrink = 5
 
 [node name="WorldViewport" type="SubViewport" parent="WorldViewportContainer" unique_id=500000002]
 unique_name_in_owner = true
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1600, 720)
-size_2d_override = Vector2i(200, 90)
-size_2d_override_stretch = true
+size = Vector2i(320, 144)
 render_target_update_mode = 4
 
 [node name="World" type="Node2D" parent="WorldViewportContainer/WorldViewport" unique_id=500000003]
@@ -94,13 +94,13 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="SpawnPoint1" type="Marker2D" parent="WorldViewportContainer/WorldViewport/World/SpawnPoints" unique_id=891739274]
-position = Vector2(209.875, 48.125)
+position = Vector2(330, 48.125)
 
 [node name="SpawnPoint2" type="Marker2D" parent="WorldViewportContainer/WorldViewport/World/SpawnPoints" unique_id=796509299]
-position = Vector2(210.375, 65)
+position = Vector2(330, 65)
 
 [node name="SpawnPoint3" type="Marker2D" parent="WorldViewportContainer/WorldViewport/World/SpawnPoints" unique_id=1166373639]
-position = Vector2(210.25, 82.25)
+position = Vector2(330, 82.25)
 
 [node name="DropPreview" type="Control" parent="." unique_id=2108424360]
 unique_name_in_owner = true
@@ -213,7 +213,6 @@ layer = 20
 [node name="DeckViewUI" parent="OverlayLayer" unique_id=912361293 instance=ExtResource("12_aoe3c")]
 unique_name_in_owner = true
 visible = false
-layout_mode = 3
 
 [node name="RewardPhase" parent="OverlayLayer" unique_id=1701872980 instance=ExtResource("13_1ha27")]
 unique_name_in_owner = true

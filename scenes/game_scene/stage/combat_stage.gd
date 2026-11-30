@@ -175,11 +175,11 @@ func _unhandled_input(event : InputEvent) -> void:
 ## Coordinate conversion between the outer (HUD/input) canvas and WorldViewport's local space
 
 func _screen_to_world(pos : Vector2) -> Vector2:
-	var scale := Vector2(world_viewport.size_2d_override) / world_viewport_container.size
+	var scale := Vector2(world_viewport.size) / world_viewport_container.size
 	return (pos - world_viewport_container.global_position) * scale
 
 func _world_to_screen(pos : Vector2) -> Vector2:
-	var scale := world_viewport_container.size / Vector2(world_viewport.size_2d_override)
+	var scale := world_viewport_container.size / Vector2(world_viewport.size)
 	return pos * scale + world_viewport_container.global_position
 ## Phase
 
