@@ -45,6 +45,7 @@ var _deck : Deck
 var _player_id : int = -1
 var _game_over : bool = false
 var _grid : RiverGrid
+var _range_preview : RangePreview
 
 var _phase_controller : CombatPhaseController
 var _wave_spawner : WaveSpawner
@@ -81,6 +82,10 @@ func _ready() -> void:
 	_player_id = player.entity_id
 	_grid.base_entity_id = _player_id
 	_spawn_grid_visuals()
+	_range_preview = RangePreview.new()
+	_range_preview.grid = _grid
+	world_node.add_child(_range_preview)
+	world_node.move_child(_range_preview, 1)
 
 	_deck = Deck.new(_get_starting_deck())
 	_deck.deck_changed.connect(_update_deck_label)
@@ -133,7 +138,9 @@ func _build_controllers() -> void:
 	var drop_zone := DropZoneValidator.new(_grid)
 
 	_selection = UnitSelectionController.new(world, _unit_placement, _phase_controller, drop_zone)
-
+	_selection.selection_changed.connect(_on_selection_changed)
+	_selection.drag_moved.connect(_on_unit_drag_moved)
+	
 	_scrap = ScrapEconomy.new()
 	_scrap.scrap_changed.connect(_hud_show_scrap)
 	
@@ -228,14 +235,21 @@ func _on_card_play_requested(card : CardResource, drop_global_position : Vector2
 	_card_play.handle_play(card, _screen_to_world(drop_global_position), card_ui)
 
 func _on_card_drag_started(card : CardResource, global_position : Vector2) -> void:
-	if card.type != CardResource.CardType.ITEM or not _phase_controller.is_combat():
+	if card.type == CardResource.CardType.UNIT:
+		_update_unit_card_preview(card, global_position)
+		return
+	if not _phase_controller.is_combat():
 		return
 	drop_preview.begin(card, global_position)
 
 func _on_card_drag_updated(card : CardResource, global_position : Vector2) -> void:
+	if card.type == CardResource.CardType.UNIT:
+		_update_unit_card_preview(card, global_position)
+		return
 	drop_preview.update_target(global_position)
 
 func _on_card_drag_ended(_card : CardResource) -> void:
+	_range_preview.hide_range()
 	drop_preview.finish()
 
 ## Waves
@@ -297,3 +311,30 @@ func _on_combat_won(_next_level_path : String) -> void:
 
 func _on_combat_lost() -> void:
 	CombatSceneTransitions.go_to_main_menu()
+	
+## Range Preview
+
+func _update_unit_card_preview(card : CardResource, global_position : Vector2) -> void:
+	var cell := _grid.world_to_cell(_screen_to_world(global_position))
+	if not _phase_controller.is_preparation() or not _grid.is_in_bounds(cell):
+		_range_preview.hide_range()
+		return
+	_range_preview.show_range(cell, card.unit_attack_range_tiles, _grid.can_place_boat(cell))
+
+func _on_selection_changed(unit_id : int) -> void:
+	if unit_id == -1:
+		_range_preview.hide_range()
+		return
+	var grid_pos : GridPositionComponent = world.get_component(unit_id, GridPositionComponent)
+	var attack : GridAttackComponent = world.get_component(unit_id, GridAttackComponent)
+	if grid_pos == null or attack == null:
+		return
+	_range_preview.show_range(grid_pos.cell, attack.range_tiles)
+
+func _on_unit_drag_moved(unit_id : int, position : Vector2) -> void:
+	var attack : GridAttackComponent = world.get_component(unit_id, GridAttackComponent)
+	var cell := _grid.world_to_cell(position)
+	if attack == null or not _grid.is_in_bounds(cell):
+		_range_preview.hide_range()
+		return
+	_range_preview.show_range(cell, attack.range_tiles, _unit_placement.can_move_to(unit_id, position))

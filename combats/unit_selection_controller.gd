@@ -3,6 +3,7 @@ extends RefCounted
 
 signal selection_changed(unit_id : int)
 signal unit_retracted(unit_id : int)
+signal drag_moved(unit_id : int, position : Vector2)
 
 const DRAG_THRESHOLD_PX : float = 3.0
 
@@ -57,8 +58,8 @@ func handle_motion(position: Vector2) -> void:
 		return
 	var node := _world.get_node(_drag_unit_id)
 	if node.has_method("set_drag_position"):
-					node.set_drag_position(position, _unit_placement.can_move_to(_drag_unit_id, position))
-					
+		drag_moved.emit(_drag_unit_id, position)
+
 func handle_release(position : Vector2) -> void:
 	if _drag_unit_id == -1:
 		return
