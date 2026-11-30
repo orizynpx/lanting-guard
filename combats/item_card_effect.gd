@@ -30,18 +30,16 @@ static func _apply_heal(world : ECSWorld, card : CardResource, target_position :
 		health.current = mini(health.max, health.current + card.item_heal_amount)
 
 static func _apply_crowd_control(world : ECSWorld, card : CardResource, target_position : Vector2) -> void:
-	for id in world.query([TransformComponent, FactionComponent, MotionComponent]):
+	for id in world.query([TransformComponent, FactionComponent, CurrentFollowerComponent]):
 		var faction : FactionComponent = world.get_component(id, FactionComponent)
 		if faction.type != FactionComponent.FactionType.ENEMY:
 			continue
 		var xform : TransformComponent = world.get_component(id, TransformComponent)
 		if xform.position.distance_to(target_position) > card.item_radius:
 			continue
-		var motion : MotionComponent = world.get_component(id, MotionComponent)
-		if motion:
-			motion.speed *= card.item_slow_multiplier
+		SlowSystem.apply(world, id, card.item_slow_multiplier, card.item_slow_duration)
 
-static func _find_lock_on_ally(world : ECSWorld, target_position : Vector2, max_distance : float = 220.0) -> int:
+static func _find_lock_on_ally(world : ECSWorld, target_position : Vector2, max_distance : float = 352.0) -> int:
 	var closest_id := -1
 	var closest_distance := max_distance
 	for id in world.query([TransformComponent, FactionComponent]):
