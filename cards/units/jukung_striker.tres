@@ -12,4 +12,4 @@ texture = ExtResource("2_6fm77")
 unit_scene = ExtResource("3_e1ttr")
 unit_move_speed = 48.0
 unit_attack_damage = 5
-unit_attack_range_tiles = 1
+unit_attack_range_tiles = 2

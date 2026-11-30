@@ -14,4 +14,4 @@ unit_max_health = 50
 unit_slot_cost = 2
 unit_move_speed = 48.0
 unit_attack_damage = 5
-unit_attack_range = 16.0
+unit_attack_range_tiles = 1
