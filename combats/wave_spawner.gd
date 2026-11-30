@@ -11,7 +11,7 @@ var current_wave : int = 0
 var _world : ECSWorld
 var _parent : Node
 var _enemy_scene : PackedScene
-var _spawn_points : Node2D
+var _grid : RiverGrid
 var _spawn_timer : Timer
 var _target_node : Node2D
 var _spawn_interval : float
@@ -24,7 +24,7 @@ func _init(
 	world : ECSWorld,
 	parent : Node,
 	enemy_scene : PackedScene,
-	spawn_points : Node2D,
+	grid : RiverGrid,
 	spawn_timer : Timer,
 	target_node : Node2D,
 	spawn_interval : float,
@@ -34,7 +34,7 @@ func _init(
 	_world = world
 	_parent = parent
 	_enemy_scene = enemy_scene
-	_spawn_points = spawn_points
+	_grid = grid
 	_spawn_timer = spawn_timer
 	_target_node = target_node
 	_spawn_interval = spawn_interval
@@ -58,14 +58,11 @@ func _on_spawn_timer_timeout() -> void:
 		_spawn_timer.stop()
 
 func _spawn_enemy() -> void:
-	var points := _spawn_points.get_children()
-	if points.is_empty() or _enemy_scene == null:
+	if _enemy_scene == null:
 		return
-	var spawn_point : Node2D = points[randi() % points.size()]
 	var enemy : EnemyEntity = _enemy_scene.instantiate()
 	_parent.add_child(enemy)
-	enemy.position = spawn_point.position
-	enemy.setup(_world, _target_node.position)
+	enemy.setup(_world, _grid, _grid.spawn_rows().pick_random())
 	_enemies_alive += 1
 	enemy.tree_exited.connect(_on_enemy_node_freed, CONNECT_ONE_SHOT)
 

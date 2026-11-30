@@ -1,17 +1,11 @@
 class_name DropZoneValidator
 extends RefCounted
+## The battlefield is the river grid: drops are valid only on a grid cell.
 
-var _viewport_provider : Node
-var _hand_area_height : float
+var _grid : RiverGrid
 
-func _init(viewport_provider : Node, hand_area_height : float) -> void:
-	_viewport_provider = viewport_provider
-	_hand_area_height = hand_area_height
+func _init(grid : RiverGrid) -> void:
+	_grid = grid
 
 func is_within_battlefield(world_position : Vector2) -> bool:
-	var viewport_size := _viewport_provider.get_viewport().get_visible_rect().size
-	if world_position.y < 0.0 or world_position.y > viewport_size.y - _hand_area_height:
-		return false
-	if world_position.x < 0.0 or world_position.x > viewport_size.x:
-		return false
-	return true
+	return _grid.is_in_bounds(_grid.world_to_cell(world_position))
