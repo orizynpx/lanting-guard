@@ -17,6 +17,7 @@ signal level_changed(level_path : String)
 @export var hand_size : int = 4
 @export var reward_card_pool : Array[CardResource] = []
 @export var stone_cells : Array[Vector2i] = [Vector2i(7, 0)]
+@export var grid_origin : Vector2 = Vector2(100, 32)
 
 @onready var reward_phase : RewardPhase = %RewardPhase
 @onready var player : PlayerEntity = %Player
@@ -58,7 +59,7 @@ var _hud : CombatHud
 var _reward : RewardCoordinator
 
 func _ready() -> void:
-	_grid = RiverGrid.new()
+	_grid = RiverGrid.new(4, 9, Vector2(24, 20), grid_origin)
 	_grid.set_stones(stone_cells)
 	systems = [
 		SlowSystem.new(),

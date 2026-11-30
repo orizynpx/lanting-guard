@@ -15,8 +15,8 @@ func _ready() -> void:
 func _draw() -> void:
 	if grid == null:
 		return
-	var size := Vector2.ONE * grid.cell_size
-	draw_rect(Rect2(Vector2(grid.origin.x - grid.cell_size, grid.origin.y), Vector2(grid.cell_size, grid.rows * grid.cell_size)), BASE)
+	var size := grid.cell_size
+	draw_rect(Rect2(Vector2(grid.origin.x - grid.cell_size.x, grid.origin.y), Vector2(grid.cell_size.x, grid.rows * grid.cell_size.y)), BASE)
 	for row in grid.rows:
 		for col in grid.cols:
 			var cell := Vector2i(col, row)

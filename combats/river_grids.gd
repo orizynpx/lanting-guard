@@ -9,7 +9,7 @@ const DOWN := Vector2i(0, 1)
 
 var rows : int
 var cols : int
-var cell_size : float
+var cell_size : Vector2
 var origin : Vector2
 var base_speed : float ## tiles per second
 var base_entity_id : int = -1
@@ -19,7 +19,7 @@ var _flow : Dictionary = {} # Vector2i -> Vector2i (cells not listed flow LEFT)
 var _boat_cells : Dictionary = {} # Vector2i -> entity_id
 var _boat_by_id : Dictionary = {} # entity_id -> Vector2i
 
-func _init(rows : int = 4, cols : int = 9, cell_size : float = 24.0, origin : Vector2 = Vector2(96, 40), base_speed : float = 0.5) -> void:
+func _init(rows : int = 4, cols : int = 9, cell_size : Vector2 = Vector2(24, 20), origin : Vector2 = Vector2(100, 32), base_speed : float = 0.5) -> void:
 	self.rows = rows
 	self.cols = cols
 	self.cell_size = cell_size
@@ -41,8 +41,8 @@ func world_to_cell(pos : Vector2) -> Vector2i:
 
 ## Center of the base column (-1), spanning all rows.
 func base_position() -> Vector2:
-	return Vector2(origin.x - cell_size * 0.5, origin.y + rows * cell_size * 0.5)
-
+	return Vector2(origin.x - cell_size.x * 0.5, origin.y + rows * cell_size.y * 0.5)
+	
 ## Stones and currents
 
 func set_stones(cells : Array[Vector2i]) -> void:

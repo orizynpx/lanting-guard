@@ -1,5 +1,5 @@
 class_name HandUI
-extends HBoxContainer
+extends VBoxContainer
 
 signal card_play_requested(card : CardResource, drop_global_position : Vector2, card_ui : CardUI)
 signal card_drag_started(card : CardResource, global_position : Vector2)
