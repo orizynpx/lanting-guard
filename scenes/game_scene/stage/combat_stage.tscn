@@ -158,6 +158,11 @@ theme_override_font_sizes/font_size = 12
 text = "Deck: 0  Discard: 0"
 flat = true
 
+[node name="SpeedButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=937901797]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Speed"
+
 [node name="PhaseRow" type="HBoxContainer" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer" unique_id=1847131794]
 layout_mode = 2
 theme_override_constants/separation = 12

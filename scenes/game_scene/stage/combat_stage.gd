@@ -37,6 +37,7 @@ signal level_changed(level_path : String)
 @onready var world_viewport : SubViewport = %WorldViewport
 @onready var world_viewport_container : SubViewportContainer = %WorldViewportContainer
 @onready var world_node : Node2D = %World
+@onready var speed_button : Button = %SpeedButton
 
 var world := ECSWorld.new()
 var systems : Array[ECSSystem] = []
@@ -58,6 +59,7 @@ var _energy : EnergyEconomy
 var _slots : SlotEconomy
 var _hud : CombatHud
 var _reward : RewardCoordinator
+var _speed : GameSpeedController
 
 func _ready() -> void:
 	_grid = RiverGrid.new(4, 9, Vector2(24, 20), grid_origin)
@@ -164,9 +166,15 @@ func _build_controllers() -> void:
 	_scrap.initialize()
 	_energy.initialize()
 	_slots.initialize()
+	
+	_speed = GameSpeedController.new()
+	_speed.speed_changed.connect(_on_speed_changed)
+	speed_button.pressed.connect(_speed.cycle)
+	_speed.reset()
 
 func _exit_tree() -> void:
 	ProjectMusicController.stop()
+	Engine.time_scale = 1.0
 
 func _get_starting_deck() -> Array[CardResource]:
 	var run_deck := RunManager.get_deck()
@@ -264,6 +272,7 @@ func _on_all_waves_cleared() -> void:
 	if _game_over:
 		return
 	_game_over = true
+	_speed.reset()
 	_reward.show_victory_reward(reward_card_pool)
 
 ## Entity lifecycle
@@ -272,6 +281,7 @@ func _on_player_died() -> void:
 	if _game_over:
 		return
 	_game_over = true
+	_speed.reset()
 	call_deferred("emit_signal", "level_lost")
 
 func _on_scrap_awarded(amount : int) -> void:
@@ -303,6 +313,9 @@ func _hud_show_slots(used: int, max_slot: int):
 
 func _on_deck_label_pressed() -> void:
 	deck_view_ui.show_cards(_deck.get_all_cards())
+
+func _on_speed_changed(multiplier : float) -> void:
+	speed_button.text = "%dx" % int(multiplier)
 
 ## Scene transitions
 
