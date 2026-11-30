@@ -27,7 +27,7 @@ float noise(vec2 p) {
 }
 
 void fragment() {
-	vec2 uv = UV;
+	vec2 uv = vec2(UV.y, 1.0 - UV.x);
 	float t = TIME * wave_speed;
 
 	float flow = uv.y * wave_scale - t * 3.0;
