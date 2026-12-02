@@ -69,12 +69,13 @@ func _ready() -> void:
 		SlowSystem.new(),
 		CurrentMotionSystem.new(_grid),
 		GridAttackSystem.new(_grid, projectile_spawner),
-		ProjectileSystem.new(_grid),
+		ProjectileSystem.new(),
 		ContactSystem.new(),
 		MotionSystem.new(),
 		HealthSystem.new(),
 		RenderSyncSystem.new(),
 	]
+	
 	player.position = _grid.base_position()
 
 	if combat_music:

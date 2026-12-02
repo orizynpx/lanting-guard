@@ -23,7 +23,7 @@ func place_unit(card : CardResource, drop_position : Vector2) -> int:
 	unit.max_health = card.unit_max_health
 	unit.move_speed = card.unit_move_speed
 	unit.attack_damage = card.unit_attack_damage
-	unit.attack_range_tiles = card.unit_attack_range_tiles
+	unit.attack_pattern = card.unit_attack_pattern
 	unit.attack_cooldown = card.unit_attack_cooldown
 	_parent.add_child(unit)
 	unit.position = _grid.cell_to_world(cell)

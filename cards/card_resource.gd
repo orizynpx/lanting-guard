@@ -20,7 +20,8 @@ enum ItemEffectType { DAMAGE, HEAL, CROWD_CONTROL }
 @export var unit_slot_cost : int = 1
 @export var unit_move_speed : float = 144.0
 @export var unit_attack_damage : int = 10
-@export var unit_attack_range_tiles : int = 3
+## Attack range as text: J = the boat, X = a cell it can hit, '.' or space = empty.
+@export_multiline var unit_attack_pattern : String = "JXXX"
 @export var unit_attack_cooldown : float = 1.0
 
 @export_group("Item")
