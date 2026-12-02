@@ -10,7 +10,7 @@ signal game_exited
 ## Defines the path to the game scene. Hides the play button if empty.
 ## Will attempt to read from AppConfig if left empty.
 @export_file("*.tscn") var game_scene_path : String
-@export var run_config : RunConfig
+@export var run_config : RunConfig = preload("res://levels/run/default_run_config.tres")
 ## The scene to open when a player clicks the 'Options' button.
 @export var options_packed_scene : PackedScene
 ## The scene to open when a player clicks the 'Credits' button.

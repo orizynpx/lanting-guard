@@ -19,6 +19,9 @@ signal level_changed(level_path : String)
 @export var stone_cells : Array[Vector2i] = [Vector2i(7, 0)]
 @export var grid_origin : Vector2 = Vector2(100, 32)
 
+## Deck used when this scene runs without an active run (e.g. F6 testing).
+@export var test_run_config : RunConfig = preload("res://levels/run/default_run_config.tres")
+
 @onready var reward_phase : RewardPhase = %RewardPhase
 @onready var player : PlayerEntity = %Player
 @onready var health_label : Label = %HealthLabel
@@ -178,8 +181,9 @@ func _exit_tree() -> void:
 	Engine.time_scale = 1.0
 
 func _get_starting_deck() -> Array[CardResource]:
-	var run_deck := RunManager.get_deck()
-	return run_deck
+	if RunManager.has_active_run():
+		return RunManager.get_deck()
+	return test_run_config.starting_deck.duplicate()
 
 func _physics_process(delta : float) -> void:
 	if _game_over:
