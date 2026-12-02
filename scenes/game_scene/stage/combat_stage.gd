@@ -65,7 +65,7 @@ var _reward : RewardCoordinator
 var _speed : GameSpeedController
 
 func _ready() -> void:
-	_grid = RiverGrid.new(4, 9, Vector2(24, 20), grid_origin)
+	_grid = RiverGrid.new(5, 9, Vector2(24, 20), grid_origin)
 	_grid.set_stones(stone_cells)
 	var projectile_spawner := ProjectileSpawner.new(world_node)
 	systems = [
