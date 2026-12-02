@@ -1,12 +1,12 @@
 class_name ProjectileComponent extends RefCounted
 
 var damage: int
-var speed: float ## world px per second, moving right
-var row: int
-var max_x: float ## disappears past this x
+var velocity: Vector2 ## world px per second
+var max_distance: float ## disappears after flying this far
+var travelled: float
 
-func _init(damage: int = 5, speed: float = 192.0, row: int = 0, max_x: float = 0.0) -> void:
+func _init(damage: int = 5, velocity: Vector2 = Vector2.ZERO, max_distance: float = 0.0, travelled: float = 0.0) -> void:
 	self.damage = damage
-	self.speed = speed
-	self.row = row
-	self.max_x = max_x
+	self.velocity = velocity
+	self.max_distance = max_distance
+	self.travelled = travelled
