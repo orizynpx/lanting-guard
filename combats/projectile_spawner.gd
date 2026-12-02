@@ -9,7 +9,10 @@ func _init(parent : Node, speed : float = 192.0) -> void:
 	_parent = parent
 	_speed = speed
 
-func spawn(world : ECSWorld, from : Vector2, row : int, damage : int, max_x : float) -> void:
+func spawn(world : ECSWorld, from : Vector2, target : Vector2, damage : int, max_distance : float) -> void:
+	var direction := (target - from).normalized()
+	if direction == Vector2.ZERO:
+		direction = Vector2.RIGHT
 	var projectile := ProjectileEntity.new()
 	_parent.add_child(projectile)
-	projectile.setup(world, from, ProjectileComponent.new(damage, _speed, row, max_x))
+	projectile.setup(world, from, ProjectileComponent.new(damage, direction * _speed, max_distance))
