@@ -188,6 +188,7 @@ func _get_starting_deck() -> Array[CardResource]:
 func _physics_process(delta : float) -> void:
 	if _game_over:
 		return
+	_unit_placement.heal_all_units()
 	_energy.process(delta)
 	for system in systems:
 		system.process(world, delta)

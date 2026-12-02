@@ -67,3 +67,10 @@ func release_unit(entity_id : int) -> CardResource:
 	var card : CardResource = placed_unit_cards.get(entity_id)
 	placed_unit_cards.erase(entity_id)
 	return card
+
+## Restores every placed boat to full HP (called after a wave is cleared).
+func heal_all_units() -> void:
+	for id in placed_unit_ids:
+		var health : HealthComponent = _world.get_component(id, HealthComponent)
+		if health:
+			health.current = health.max
