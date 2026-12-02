@@ -22,7 +22,7 @@ func _draw() -> void:
 			var cell := Vector2i(col, row)
 			draw_rect(Rect2(grid.origin + Vector2(cell) * grid.cell_size, size), LIGHT if (col + row) % 2 == 0 else DARK)
 			if not grid.is_stone(cell):
-				_draw_arrow(grid.cell_to_world(cell), Vector2(grid.flow_at(cell)))
+				_draw_arrow(grid.cell_to_world(cell), Vector2(grid.flow_at(cell)).normalized())
 
 func _draw_arrow(center : Vector2, direction : Vector2) -> void:
 	var head := center + direction * 3.0

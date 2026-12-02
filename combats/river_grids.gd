@@ -6,6 +6,8 @@ extends RefCounted
 const LEFT := Vector2i(-1, 0)
 const UP := Vector2i(0, -1)
 const DOWN := Vector2i(0, 1)
+const DOWN_LEFT := Vector2i(-1, 1)
+const UP_LEFT := Vector2i(-1, -1)
 
 var rows : int
 var cols : int
@@ -57,16 +59,17 @@ func is_stone(cell : Vector2i) -> bool:
 func flow_at(cell : Vector2i) -> Vector2i:
 	return _flow.get(cell, LEFT)
 
-## The cell right of a stone turns DOWN if the stone is in the top half, UP if in the
-## bottom half. If that way is blocked, try the other way; if both are blocked, keep LEFT.
+## The cell right of a stone sends trash diagonally past the stone: down-left if the stone is in
+## the top half, up-left otherwise. If that cell is blocked, try the other diagonal; if both are
+## blocked, keep LEFT.
 func _rebuild_flow() -> void:
 	_flow.clear()
 	for stone : Vector2i in _stones:
 		var target := stone + Vector2i(1, 0)
 		if not _is_open(target):
 			continue
-		var preferred := DOWN if stone.y < rows / 2 else UP
-		var fallback := UP if preferred == DOWN else DOWN
+		var preferred := DOWN_LEFT if stone.y < rows / 2 else UP_LEFT
+		var fallback := UP_LEFT if preferred == DOWN_LEFT else DOWN_LEFT
 		if _is_open(target + preferred):
 			_flow[target] = preferred
 		elif _is_open(target + fallback):
