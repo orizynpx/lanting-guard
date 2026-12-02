@@ -86,6 +86,10 @@ func _ready() -> void:
 
 	player.setup(world)
 	_player_id = player.entity_id
+	if RunManager.has_active_run():
+		var health := player.get_health()
+		health.max = RunManager.get_max_hp()
+		health.current = RunManager.get_hp()
 	_grid.base_entity_id = _player_id
 	_spawn_grid_visuals()
 	_range_preview = RangePreview.new()
