@@ -333,7 +333,7 @@ func _update_unit_card_preview(card : CardResource, global_position : Vector2) -
 	if not _phase_controller.is_preparation() or not _grid.is_in_bounds(cell):
 		_range_preview.hide_range()
 		return
-	_range_preview.show_range(cell, card.unit_attack_range_tiles, _grid.can_place_boat(cell))
+	_range_preview.show_range(cell, AttackPattern.parse(card.unit_attack_pattern), _grid.can_place_boat(cell))
 
 func _on_selection_changed(unit_id : int) -> void:
 	if unit_id == -1:
@@ -343,7 +343,7 @@ func _on_selection_changed(unit_id : int) -> void:
 	var attack : GridAttackComponent = world.get_component(unit_id, GridAttackComponent)
 	if grid_pos == null or attack == null:
 		return
-	_range_preview.show_range(grid_pos.cell, attack.range_tiles)
+	_range_preview.show_range(grid_pos.cell, attack.offsets)
 
 func _on_unit_drag_moved(unit_id : int, position : Vector2) -> void:
 	var attack : GridAttackComponent = world.get_component(unit_id, GridAttackComponent)
@@ -351,4 +351,4 @@ func _on_unit_drag_moved(unit_id : int, position : Vector2) -> void:
 	if attack == null or not _grid.is_in_bounds(cell):
 		_range_preview.hide_range()
 		return
-	_range_preview.show_range(cell, attack.range_tiles, _unit_placement.can_move_to(unit_id, position))
+	_range_preview.show_range(cell, attack.offsets, _unit_placement.can_move_to(unit_id, position))
