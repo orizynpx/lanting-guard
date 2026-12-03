@@ -91,9 +91,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("10_6mew0")
 
-[node name="SpawnTimer" type="Timer" parent="." unique_id=2066036089]
-unique_name_in_owner = true
-
 [node name="HUD" type="CanvasLayer" parent="." unique_id=12315797]
 
 [node name="SafeAreaMarginContainer" parent="HUD" unique_id=1572284943 instance=ExtResource("10_gjaof")]

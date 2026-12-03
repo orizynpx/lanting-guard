@@ -6,10 +6,13 @@ const LIGHT := Color(1, 1, 1, 0.10)
 const DARK := Color(0, 0, 0, 0.10)
 const BASE := Color(0.6, 0.3, 0.2, 0.25)
 const ARROW := Color(1, 1, 1, 0.55)
+const ARUS := Color(0.3, 0.75, 1.0, 0.18)
 
 var grid : RiverGrid
 
 func _ready() -> void:
+	if grid:
+		grid.arus_changed.connect(queue_redraw)
 	queue_redraw()
 
 func _draw() -> void:
@@ -21,6 +24,8 @@ func _draw() -> void:
 		for col in grid.cols:
 			var cell := Vector2i(col, row)
 			draw_rect(Rect2(grid.origin + Vector2(cell) * grid.cell_size, size), LIGHT if (col + row) % 2 == 0 else DARK)
+			if grid.is_arus_cell(cell):
+				draw_rect(Rect2(grid.origin + Vector2(cell) * grid.cell_size, size), ARUS)
 			if not grid.is_stone(cell):
 				_draw_arrow(grid.cell_to_world(cell), Vector2(grid.flow_at(cell)).normalized())
 

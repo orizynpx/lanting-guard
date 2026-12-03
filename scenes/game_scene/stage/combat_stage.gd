@@ -8,17 +8,14 @@ signal level_changed(level_path : String)
 @export var debug : bool
 @export_file("*.tscn") var next_level_path : String
 @export var enemy_scene : PackedScene
-@export var spawn_interval : float = 1.5
-@export var enemies_per_wave : int = 5
-@export var total_waves : int = 3
 
 @export var combat_music : AudioStream = preload("res://assets/audio/music/music_theme.mp3")
 
 @export var hand_size : int = 4
 @export var reward_card_pool : Array[CardResource] = []
-@export var stone_cells : Array[Vector2i] = [Vector2i(7, 0)]
-@export var grid_origin : Vector2 = Vector2(100, 32)
-@export var victory_scrap : int = 25
+## Stage used when this scene runs without a map node (F6). Fase 6 reads the node's stage instead.
+@export var test_stage : CombatStageDefinition = preload("res://levels/combat/stages/easy_a.tres")
+@export var test_modifier : CombatModifier.Kind = CombatModifier.Kind.NONE
 
 ## Deck used when this scene runs without an active run (e.g. F6 testing).
 @export var test_run_config : RunConfig = preload("res://levels/run/default_run_config.tres")
@@ -26,7 +23,6 @@ signal level_changed(level_path : String)
 @onready var reward_phase : RewardPhase = %RewardPhase
 @onready var player : PlayerEntity = %Player
 @onready var health_label : Label = %HealthLabel
-@onready var spawn_timer : Timer = %SpawnTimer
 @onready var hand_ui : HandUI = %HandUI
 @onready var phase_button : Button = %PhaseButton
 @onready var phase_label : Label = %PhaseLabel
@@ -50,6 +46,7 @@ var _deck : Deck
 var _player_id : int = -1
 var _game_over : bool = false
 var _grid : RiverGrid
+var _setup : CombatSetup
 var _range_preview : RangePreview
 
 var _phase_controller : CombatPhaseController
@@ -66,8 +63,9 @@ var _reward : RewardCoordinator
 var _speed : GameSpeedController
 
 func _ready() -> void:
-	_grid = RiverGrid.new(5, 9, Vector2(24, 20), grid_origin)
-	_grid.set_stones(stone_cells)
+	_setup = _build_setup()
+	_grid = RiverGrid.new(_setup.rows)
+	_grid.set_stones(_setup.stones)
 	var projectile_spawner := ProjectileSpawner.new(world_node)
 	systems = [
 		SlowSystem.new(),
@@ -127,19 +125,21 @@ func _spawn_grid_visuals() -> void:
 	debug_view.grid = _grid
 	world_node.add_child(debug_view)
 	world_node.move_child(debug_view, 0)
-	for cell in stone_cells:
-		var stone := StoneEntity.new()
-		world_node.add_child(stone)
-		stone.setup(world, _grid, cell)
+	for stone in _setup.stones:
+		var stone_entity := StoneEntity.new()
+		world_node.add_child(stone_entity)
+		stone_entity.setup(world, _grid, stone)
+
+func _build_setup() -> CombatSetup:
+	for problem in test_stage.validate():
+		push_warning(problem)
+	return CombatSetup.from_stage(test_stage, test_modifier)
 
 func _build_controllers() -> void:
 	_phase_controller = CombatPhaseController.new()
 	_phase_controller.phase_changed.connect(_apply_phase)
 
-	_wave_spawner = WaveSpawner.new(
-		world, world_node, enemy_scene, _grid, spawn_timer, player,
-		spawn_interval, enemies_per_wave, total_waves
-	)
+	_wave_spawner = WaveSpawner.new(world, world_node, enemy_scene, _grid, _setup)
 	_wave_spawner.wave_started.connect(_hud_show_wave)
 	_wave_spawner.wave_cleared.connect(_on_wave_cleared)
 	_wave_spawner.all_waves_cleared.connect(_on_all_waves_cleared)
@@ -201,6 +201,7 @@ func _physics_process(delta : float) -> void:
 	if _game_over:
 		return
 	_energy.process(delta)
+	_wave_spawner.process(delta)
 	for system in systems:
 		system.process(world, delta)
 	_update_health_bar()
@@ -238,6 +239,8 @@ func _on_phase_button_pressed() -> void:
 func _apply_phase(phase : int) -> void:
 	_hud.show_phase(phase)
 	if phase == CombatPhaseController.Phase.PREPARATION:
+		_wave_spawner.preview_upcoming_wave()
+		_hud.show_wave(_wave_spawner.current_wave + 1, _wave_spawner.total_waves())
 		_energy.end_phase()
 		hand_ui.discard_cards_of_type(CardResource.CardType.ITEM)
 		hand_ui.show_unit_cards()
@@ -291,7 +294,7 @@ func _on_all_waves_cleared() -> void:
 		return
 	_game_over = true
 	_speed.reset()
-	_scrap.collect(victory_scrap)
+	_scrap.collect(_setup.scrap_reward)
 	_reward.show_victory_reward(reward_card_pool)
 
 ## Entity lifecycle
