@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3]
+[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3 uid="uid://bc5qrbygbph25"]
 
-[ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
+[ext_resource type="Script" uid="uid://be4e8rgjx7aj8" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
 [ext_resource type="Texture2D" uid="uid://dqt0swpsn8ol6" path="res://assets/sprites/base/TempatSampahDaurUlang.png" id="2_icon"]
 
 [resource]
@@ -9,6 +9,5 @@ module_id = "recycling-bin"
 display_name = "Tempat Sampah Daur Ulang"
 description = "+5 Rongsokan setiap kali kamu melewatkan hadiah pertarungan."
 texture = ExtResource("2_icon")
-price = 50
 effect = 4
 value = 5

@@ -92,4 +92,3 @@ func _draw() -> void:
 	if _selected:
 		var indicator_color := Color(1, 0.25, 0.25, 0.35) if _drag_invalid else Color(1, 1, 0, 0.35)
 		draw_circle(Vector2.ZERO, 10.0, indicator_color)
-

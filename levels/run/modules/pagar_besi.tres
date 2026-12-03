@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3]
+[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3 uid="uid://bja6txppq4v1j"]
 
-[ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
+[ext_resource type="Script" uid="uid://be4e8rgjx7aj8" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
 [ext_resource type="Texture2D" uid="uid://cl131bxgm715c" path="res://assets/sprites/base/PagarBesi.png" id="2_icon"]
 
 [resource]
@@ -9,6 +9,4 @@ module_id = "pagar-besi"
 display_name = "Pagar Besi"
 description = "HP maksimal rumah lanting +5."
 texture = ExtResource("2_icon")
-price = 50
-effect = 0
 value = 5

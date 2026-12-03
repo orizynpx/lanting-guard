@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3]
+[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3 uid="uid://dsn4v5oir5baf"]
 
-[ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
+[ext_resource type="Script" uid="uid://be4e8rgjx7aj8" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
 [ext_resource type="Texture2D" uid="uid://dunilgh5llset" path="res://assets/sprites/base/AirConditioner.png" id="2_icon"]
 
 [resource]
@@ -9,6 +9,5 @@ module_id = "air-conditioner"
 display_name = "Air Conditioner"
 description = "Energi maksimal +2."
 texture = ExtResource("2_icon")
-price = 50
 effect = 2
 value = 2

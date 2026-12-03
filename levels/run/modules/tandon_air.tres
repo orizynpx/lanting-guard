@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3]
+[gd_resource type="Resource" script_class="HouseModuleDefinition" format=3 uid="uid://b7vqvq7e8vdvk"]
 
-[ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
+[ext_resource type="Script" uid="uid://be4e8rgjx7aj8" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
 [ext_resource type="Texture2D" uid="uid://bqr44db4k1o8x" path="res://assets/sprites/base/TandonAir.png" id="2_icon"]
 
 [resource]
@@ -9,6 +9,4 @@ module_id = "tandon-air"
 display_name = "Tandon Air"
 description = "Mulai setiap gelombang dengan 3 Energi."
 texture = ExtResource("2_icon")
-price = 50
 effect = 3
-value = 1
