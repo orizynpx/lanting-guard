@@ -37,6 +37,9 @@ var style : Style = Style.BOAT
 ## Sampah Tebal: the last `bonus` segments are extra HP from the modifier and are tinted grey.
 var bonus : int = 0
 const BONUS_TINT := Color(0.62, 0.66, 0.78)
+## Eceng Gondok shield: one green pip per remaining shield HP, just above the bar.
+const SHIELD_COLOR := Color(0.35, 0.85, 0.35, 1.0)
+var _shield := 0
 var _world : ECSWorld
 var _entity_id := -1
 var _current := -1
@@ -61,6 +64,11 @@ func _process(_delta : float) -> void:
 	if health == null:
 		return
 	_update_z()
+	var shield : HyacinthShieldComponent = _world.get_component(_entity_id, HyacinthShieldComponent)
+	var shield_hp := shield.hp if shield else 0
+	if shield_hp != _shield:
+		_shield = shield_hp
+		queue_redraw()
 	if health.current != _current or health.max != _max:
 		_current = health.current
 		_max = health.max
@@ -74,6 +82,10 @@ func _draw() -> void:
 	var width := LEFT_WIDTH if count == 1 else SEGMENT_WIDTH * count + 1
 	var y := RiverGrid.CELL_SIZE.y * 0.5 - BOTTOM_GAP - HEIGHT
 	var x := -floorf(width * 0.5)
+	if _shield > 0:
+		var pip_left := -floorf(_shield * 3.0 * 0.5)
+		for i in _shield:
+			draw_rect(Rect2(pip_left + i * 3.0, y - 3.0, 2, 2), SHIELD_COLOR)
 	if count == 1:
 		# One HP: the left piece without its shading column, closed by the right piece's outline.
 		var tex : Texture2D = _piece("left", filled >= 1)

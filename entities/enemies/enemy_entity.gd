@@ -11,8 +11,6 @@ const SHIELD_COLOR := Color(0.35, 0.85, 0.35, 1.0)
 const HYACINTH_TEXTURE := preload("res://assets/sprites/trash/EcengGondok.png")
 ## Aliran Deras: short streaks trailing behind fast trash.
 const STREAK_COLOR := Color(1, 1, 1, 0.55)
-## Shield pips (one per remaining shield HP) sit just above the HP bar.
-const PIP_Y := 1.0
 
 var definition : TrashDefinition
 var _bob : EntityBob
@@ -70,11 +68,6 @@ func _update_hyacinth() -> void:
 func _draw() -> void:
 	if entity_id == -1 or world == null:
 		return
-	var shield : HyacinthShieldComponent = world.get_component(entity_id, HyacinthShieldComponent)
-	if shield and shield.hp > 0:
-		var left := -floorf(shield.hp * 3.0 * 0.5)
-		for i in shield.hp:
-			draw_rect(Rect2(left + i * 3.0, PIP_Y, 2, 2), SHIELD_COLOR)
 	if _fast:
 		# Three streaks behind the trash (it drifts left), sliding back and fading in turn.
 		for i in 3:
