@@ -60,6 +60,7 @@ var _slots : SlotEconomy
 var _hud : CombatHud
 var _reward : RewardCoordinator
 var _speed : GameSpeedController
+var _tap : CardTapSelection
 
 func _ready() -> void:
 	_setup = _build_setup()
@@ -198,6 +199,8 @@ func _build_controllers() -> void:
 	
 	_hud.set_modifier(_setup.modifier)
 
+	_tap = CardTapSelection.new()
+
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
 	speed_button.pressed.connect(_speed.cycle)
@@ -238,6 +241,9 @@ func _unhandled_input(event : InputEvent) -> void:
 			if _card_play.has_pending():
 				_card_play.handle_pending_press(_screen_to_world(event.global_position))
 				return
+			if _tap.has_selection():
+				_play_selected_card(event.global_position)
+				return
 			_selection.handle_press(_screen_to_world(event.global_position))
 		else:
 			_selection.handle_release(_screen_to_world(event.global_position))
@@ -247,6 +253,9 @@ func _unhandled_input(event : InputEvent) -> void:
 		if event.pressed:
 			if _card_play.has_pending():
 				_card_play.handle_pending_press(_screen_to_world(event.position))
+				return
+			if _tap.has_selection():
+				_play_selected_card(event.position)
 				return
 			_selection.handle_press(_screen_to_world(event.position))
 		else:
@@ -270,6 +279,7 @@ func _on_phase_button_pressed() -> void:
 
 func _apply_phase(phase : int) -> void:
 	_hud.show_phase(phase)
+	_tap.clear()
 	if phase == CombatPhaseController.Phase.PREPARATION:
 		_card_play.cancel_pending()
 		_unit_placement.clear_summons()
@@ -294,9 +304,24 @@ func _apply_phase(phase : int) -> void:
 ## Card plays
 
 func _on_card_play_requested(card : CardResource, drop_global_position : Vector2, card_ui : CardUI) -> void:
+	if _tap.is_tap(drop_global_position):
+		hand_ui.cancel_play(card_ui)
+		_range_preview.hide_range()
+		drop_preview.finish()
+		_tap.toggle(card, card_ui)
+		return
+	_tap.clear()
 	_card_play.handle_play(card, _screen_to_world(drop_global_position), card_ui)
 
+## Tap -> tap: plays the selected hand card at the tapped spot (same rules as a drag).
+func _play_selected_card(screen_position : Vector2) -> void:
+	var card := _tap.card()
+	var card_ui := _tap.card_ui()
+	_tap.clear()
+	_card_play.handle_play(card, _screen_to_world(screen_position), card_ui)
+
 func _on_card_drag_started(card : CardResource, global_position : Vector2) -> void:
+	_tap.drag_started(global_position)
 	if card.type == CardResource.CardType.UNIT:
 		_update_unit_card_preview(card, global_position)
 		return
