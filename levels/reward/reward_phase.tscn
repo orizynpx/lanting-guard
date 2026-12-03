@@ -61,7 +61,19 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="ScrapButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1944805101]
-unique_name_in_owner = true
+[node name="ButtonRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1183520447]
 layout_mode = 2
-text = "Take Scrap"
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TakeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1183520448]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Ambil"
+
+[node name="SkipButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1944805101]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Lewati"

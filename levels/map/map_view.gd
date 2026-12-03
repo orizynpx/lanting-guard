@@ -76,8 +76,7 @@ func _spawn_button(node_id : String) -> void:
 	btn.position = _positions[node_id] - size * 0.5
 
 	if btn.has_method("setup"):
-		btn.setup(info.get("type", MapGenerator.NodeType.COMBAT))
-		
+		btn.setup(info.get("type", MapGenerator.NodeType.COMBAT), info)
 	else:
 		btn.text = MapGenerator.node_type_label(info.get("type", 0)).left(1)
 
@@ -157,8 +156,6 @@ func _on_map_view_node_activated(node_id, node_type) -> void:
 			SceneLoader.load_scene("res://levels/workshop/workshop_stage.tscn")
 		MapGenerator.NodeType.EVENT:
 			SceneLoader.load_scene("res://levels/event/event_stage.tscn")
-		MapGenerator.NodeType.TREASURE:
-			SceneLoader.load_scene("res://levels/event/treasure_stage.tscn")
 
 #func _refresh_hud() -> void:
 	#_hud.show_scrap(RunManager.get_scrap())

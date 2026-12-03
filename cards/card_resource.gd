@@ -34,25 +34,5 @@ enum ItemTarget { TILE, TRASH, JUKUNG, PLAYER }
 @export var item_target : ItemTarget = ItemTarget.TRASH
 @export var item_effect : ItemEffect
 
-const UPGRADE_STAT_MULTIPLIER : float = 1.25
-const UPGRADE_COST_REDUCTION : int = 5
-const UPGRADE_ENERGY_COST_REDUCTION : int = 1
-
-func create_upgraded() -> CardResource:
-	var upgraded_card : CardResource = duplicate(true)
-	if upgraded_card.upgraded:
-		return upgraded_card
-	upgraded_card.upgraded = true
-	if not upgraded_card.card_name.ends_with("+"):
-		upgraded_card.card_name += "+"
-	upgraded_card.scrap_cost = maxi(0, upgraded_card.scrap_cost - UPGRADE_COST_REDUCTION)
-	upgraded_card.energy_cost = maxi(1, upgraded_card.energy_cost - UPGRADE_ENERGY_COST_REDUCTION)
-
-	if upgraded_card.type == CardType.UNIT:
-		upgraded_card.unit_max_health = int(round(upgraded_card.unit_max_health * UPGRADE_STAT_MULTIPLIER))
-		upgraded_card.unit_attack_damage = int(round(upgraded_card.unit_attack_damage * UPGRADE_STAT_MULTIPLIER))
-
-	return upgraded_card
-
 func is_unique() -> bool:
 	return type == CardType.UNIT

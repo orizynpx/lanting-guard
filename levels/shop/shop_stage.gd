@@ -1,133 +1,77 @@
 extends Control
+## Pasar Terapung (Acil Yuyun): 2 items, 1 jukung the player lacks, 1 house module the player lacks.
 
-const OFFER_COUNT : int = 4
-const BASE_REMOVE_COST : int = 75
-const REMOVE_COST_STEP : int = 25
+const ITEM_OFFERS := 2
 
-@export var shop_card_pool : Array[CardResource] = []
-@export var card_ui_scene : PackedScene
+@export var art : Texture2D
+@export_multiline var dialogue : String = "\"Mau beli apa, Dek?\" tanya Acil Yuyun, pedagang barang bekas di pasar terapung."
 
-@onready var scrap_label : Label = %ScrapLabel
-@onready var offer_row : HBoxContainer = %OfferRow
-@onready var remove_button : Button = %RemoveButton
-@onready var leave_button : Button = %LeaveButton
-@onready var remove_view : ShopRemoveView = %ShopRemoveView
+@onready var title_label : Label = %TitleLabel
+@onready var description_label : Label = %DescriptionLabel
+@onready var art_rect : TextureRect = %ArtRect
+@onready var options_row : VBoxContainer = %OptionsRow
+@onready var result_label : Label = %ResultLabel
+@onready var continue_button : Button = %ContinueButton
 
-var _offers : Array[CardResource] = []
-var _buy_buttons : Dictionary = {} 
-var _card_uis : Dictionary = {} 
+var _offers : Array[Dictionary] = [] # { "item": Resource, "price": int, "button": Button, "sold": bool }
 
 func _ready() -> void:
-	remove_button.pressed.connect(_on_remove_button_pressed)
-	leave_button.pressed.connect(_on_leave_pressed)
-	remove_view.card_chosen.connect(_on_remove_card_chosen)
-	remove_view.closed.connect(_on_remove_view_closed)
-
-	_generate_offers()
-	_update_scrap_label()
-	_update_remove_button()
-
-## Buying
-
-func _generate_offers() -> void:
-	for child in offer_row.get_children():
+	title_label.text = "Pasar Terapung"
+	description_label.text = dialogue
+	art_rect.texture = art
+	art_rect.visible = art != null
+	continue_button.text = "Pergi"
+	continue_button.visible = true
+	continue_button.pressed.connect(CombatSceneTransitions.go_to_map)
+	for child in options_row.get_children():
 		child.queue_free()
-	_buy_buttons.clear()
-	_card_uis.clear()
+	_build_offers()
+	_refresh()
 
-	var pool : Array[CardResource] = RunManager.filter_ownable_cards(shop_card_pool)
-	pool.shuffle()
-	_offers = pool.slice(0, mini(OFFER_COUNT, pool.size()))
+func _build_offers() -> void:
+	var config := RunManager.get_config()
+	var items : Array[CardResource] = config.item_pool.duplicate()
+	items.shuffle()
+	for card in items.slice(0, mini(ITEM_OFFERS, items.size())):
+		_add_offer(card, card.shop_price)
+	var jukung := RunManager.filter_ownable_cards(config.jukung_pool)
+	if not jukung.is_empty():
+		var card : CardResource = jukung[randi_range(0, jukung.size() - 1)]
+		_add_offer(card, card.shop_price)
+	var modules := RunManager.filter_unowned_modules(config.module_pool)
+	if not modules.is_empty():
+		var module : HouseModuleDefinition = modules[randi_range(0, modules.size() - 1)]
+		_add_offer(module, module.price)
 
-	for i in range(_offers.size()):
-		_spawn_offer(i, _offers[i])
+func _add_offer(item : Resource, price : int) -> void:
+	var button := Button.new()
+	button.text = "%s — %d Rongsokan" % [_display_name(item), price]
+	button.tooltip_text = item.get("description")
+	button.pressed.connect(_buy.bind(_offers.size()))
+	options_row.add_child(button)
+	_offers.append({ "item": item, "price": price, "button": button, "sold": false })
 
-	_refresh_offer_affordability()
-
-func _spawn_offer(index : int, card : CardResource) -> void:
-	var wrapper := VBoxContainer.new()
-	wrapper.custom_minimum_size = Vector2(120, 210)
-	wrapper.add_theme_constant_override("separation", 6)
-	offer_row.add_child(wrapper)
-
-	var card_holder := Control.new()
-	card_holder.custom_minimum_size = Vector2(110, 150)
-	wrapper.add_child(card_holder)
-
-	var ui : CardUI = card_ui_scene.instantiate()
-	card_holder.add_child(ui)
-	ui.preview_mode = true
-	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	ui.setup(card)
-	_card_uis[index] = ui
-
-	var buy_button := Button.new()
-	buy_button.text = "Buy — %d" % card.shop_price
-	buy_button.pressed.connect(_on_buy_pressed.bind(index))
-	wrapper.add_child(buy_button)
-	_buy_buttons[index] = buy_button
-
-func _on_buy_pressed(index : int) -> void:
-	if not _buy_buttons.has(index):
+func _buy(index : int) -> void:
+	var offer := _offers[index]
+	if offer["sold"] or not RunManager.spend_scrap(offer["price"]):
 		return
-	var button : Button = _buy_buttons[index]
-	if button.disabled:
-		return
-	var card : CardResource = _offers[index]
-	if not RunManager.can_add_card(card):
-		return
-	if not RunManager.spend_scrap(card.shop_price):
-		return
+	if offer["item"] is HouseModuleDefinition:
+		RunManager.add_module(offer["item"])
+	else:
+		RunManager.add_card(offer["item"])
+	offer["sold"] = true
+	(offer["button"] as Button).text = "%s — Terjual" % _display_name(offer["item"])
+	_refresh()
 
-	RunManager.add_card(card)
-
-	button.text = "Sold"
-	button.disabled = true
-	if _card_uis.has(index):
-		_card_uis[index].modulate = Color(1, 1, 1, 0.5)
-
-	_update_scrap_label()
-	_refresh_offer_affordability()
-
-func _refresh_offer_affordability() -> void:
+func _refresh() -> void:
 	var scrap := RunManager.get_scrap()
-	for index in _buy_buttons.keys():
-		var button : Button = _buy_buttons[index]
-		if button.text == "Sold":
-			continue
-		var card : CardResource = _offers[index]
-		button.disabled = scrap < card.shop_price or not RunManager.can_add_card(card)
+	result_label.text = "Rongsokan: %d" % scrap
+	for offer in _offers:
+		(offer["button"] as Button).disabled = offer["sold"] or scrap < offer["price"]
 
-## Removing
-
-func _current_remove_cost() -> int:
-	return BASE_REMOVE_COST + RunManager.get_card_removals() * REMOVE_COST_STEP
-
-func _update_remove_button() -> void:
-	var cost := _current_remove_cost()
-	remove_button.text = "Remove a Card — %d" % cost
-	remove_button.disabled = RunManager.get_deck().is_empty() or RunManager.get_scrap() < cost
-
-func _on_remove_button_pressed() -> void:
-	remove_view.show_cards(RunManager.get_deck(), _current_remove_cost())
-
-func _on_remove_card_chosen(card : CardResource) -> void:
-	var cost := _current_remove_cost()
-	if not RunManager.spend_scrap(cost):
-		return
-	RunManager.remove_card(card)
-	remove_view.hide()
-	_update_scrap_label()
-	_update_remove_button()
-	_refresh_offer_affordability()
-
-func _on_remove_view_closed() -> void:
-	pass
-
-## Shared
-
-func _update_scrap_label() -> void:
-	scrap_label.text = "Scrap: %d" % RunManager.get_scrap()
-
-func _on_leave_pressed() -> void:
-	CombatSceneTransitions.go_to_map()
+func _display_name(item : Resource) -> String:
+	if item is CardResource:
+		return item.card_name
+	if item is HouseModuleDefinition:
+		return item.display_name
+	return "?"

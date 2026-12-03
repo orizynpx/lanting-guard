@@ -1,10 +1,13 @@
 class_name MapNodeButton
 extends Button
+## Map node: Pencemaran = trash bag + 1–3 wave lines (~) for its waves; Pencemaran Besar adds a triangle.
 
 const AVAILABLE_COLOR := Color(1, 1, 1, 1)
 const CURRENT_COLOR := Color(1.0, 0.95, 0.55, 1.0)
 const VISITED_COLOR := Color(0.6, 0.6, 0.6, 1.0)
 const LOCKED_COLOR := Color(1, 1, 1, 0.35)
+const TRIANGLE_COLOR := Color(0.85, 0.25, 0.2, 0.9)
+const WAVE_COLOR := Color(0.55, 0.8, 1.0, 1.0)
 
 const ICON_TEXTURES := {
 	MapGenerator.NodeType.COMBAT: preload("res://assets/sprites/ui/map_icon_battle.png"),
@@ -12,7 +15,6 @@ const ICON_TEXTURES := {
 	MapGenerator.NodeType.MARKET: preload("res://assets/sprites/ui/map_icon_shop.png"),
 	MapGenerator.NodeType.WORKSHOP: preload("res://assets/sprites/ui/map_icon_port.png"),
 	MapGenerator.NodeType.EVENT: preload("res://assets/sprites/ui/map_icon_event.png"),
-	MapGenerator.NodeType.TREASURE: preload("res://assets/sprites/ui/map_icon_treasure.png"),
 	MapGenerator.NodeType.BOSS: preload("res://assets/sprites/ui/map_icon_boss_battle.png"),
 }
 
@@ -20,14 +22,22 @@ const ICON_TEXTURES := {
 @onready var icon_rect : TextureRect = %IconRect
 
 var node_type : int = 0
+var _wave_count : int = 0
 
-func setup(type : int) -> void:
+func setup(type : int, info : Dictionary = {}) -> void:
 	node_type = type
+	_wave_count = int(info.get("waves", 0)) if type != MapGenerator.NodeType.BOSS else 0
+	var modifier := int(info.get("modifier", CombatModifier.Kind.NONE))
 	if icon_label:
 		icon_label.text = ""
-		tooltip_text = MapGenerator.node_type_label(type)
+	tooltip_text = MapGenerator.node_type_label(type)
+	if _wave_count > 0:
+		tooltip_text += "\n%d gelombang" % _wave_count
+	if modifier != CombatModifier.Kind.NONE:
+		tooltip_text += "\n%s: %s" % [CombatModifier.LABELS[modifier], CombatModifier.DESCRIPTIONS[modifier]]
 	if icon_rect:
 		icon_rect.texture = ICON_TEXTURES.get(type)
+	queue_redraw()
 
 func set_state(is_available : bool, is_visited : bool, is_current : bool) -> void:
 	disabled = not is_available
@@ -39,3 +49,21 @@ func set_state(is_available : bool, is_visited : bool, is_current : bool) -> voi
 		modulate = AVAILABLE_COLOR
 	else:
 		modulate = LOCKED_COLOR
+
+## Drawn behind the icon (children are drawn after this).
+func _draw() -> void:
+	var center := size * 0.5
+	if node_type == MapGenerator.NodeType.ELITE:
+		var r := minf(size.x, size.y) * 0.55
+		draw_colored_polygon(PackedVector2Array([
+			center + Vector2(0, -r),
+			center + Vector2(r * 0.95, r * 0.7),
+			center + Vector2(-r * 0.95, r * 0.7),
+		]), TRIANGLE_COLOR)
+	for i in _wave_count:
+		var y := size.y * 0.15 + i * 6.0
+		var points := PackedVector2Array()
+		for step in 9:
+			var x := size.x * 0.1 + step * size.x * 0.1
+			points.append(Vector2(x, y + sin(step * 1.6) * 2.0))
+		draw_polyline(points, WAVE_COLOR, 2.0)

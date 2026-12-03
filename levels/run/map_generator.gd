@@ -1,16 +1,15 @@
 class_name MapGenerator
 extends RefCounted
 
-enum NodeType { COMBAT, ELITE, MARKET, WORKSHOP, EVENT, TREASURE, BOSS }
+enum NodeType { COMBAT, ELITE, MARKET, WORKSHOP, EVENT, BOSS }
 
 const NODE_TYPE_LABELS := {
-	NodeType.COMBAT: "Pertarungan",
-	NodeType.ELITE: "Elite",
-	NodeType.MARKET: "Market",
-	NodeType.WORKSHOP: "Bengkel",
-	NodeType.EVENT: "Skenario",
-	NodeType.TREASURE: "Harta Karun",
-	NodeType.BOSS: "Boss",
+	NodeType.COMBAT: "Pencemaran",
+	NodeType.ELITE: "Pencemaran Besar",
+	NodeType.MARKET: "Pasar Terapung",
+	NodeType.WORKSHOP: "Dermaga",
+	NodeType.EVENT: "Peristiwa",
+	NodeType.BOSS: "Sumber Pencemaran",
 }
 
 static func node_type_label(type : int) -> String:
@@ -124,7 +123,6 @@ static func _pick_node_type(floor_idx : int, floor_count : int, rng : RandomNumb
 		NodeType.MARKET: 10.0,
 		NodeType.WORKSHOP: 15.0,
 		NodeType.EVENT: 20.0,
-		NodeType.TREASURE: 10.0,
 	}
 	if floor_idx >= 3:
 		weights[NodeType.ELITE] = 15.0 + float(floor_idx) * 1.5
