@@ -16,6 +16,9 @@ var _drag_invalid : bool = false
 const HEALTH_BAR_WIDTH := 14
 const HEALTH_BAR_HEIGHT := 2.0
 const HEALTH_BAR_Y_OFFSET := -12.0
+## Drawn when the unit has no texture (Rakit Bambu placeholder).
+const PLACEHOLDER_SIZE := Vector2(16, 10)
+const PLACEHOLDER_COLOR := Color(0.75, 0.6, 0.3, 1.0)
 
 func setup(ecs_world : ECSWorld) -> void:
 	$Sprite2D.texture = texture
@@ -75,6 +78,9 @@ func _process(_delta : float) -> void:
 func _draw() -> void:
 	if entity_id == -1 or world == null:
 		return
+
+	if texture == null:
+		draw_rect(Rect2(-PLACEHOLDER_SIZE * 0.5, PLACEHOLDER_SIZE), PLACEHOLDER_COLOR)
 
 	if _selected:
 		var indicator_color := Color(1, 0.25, 0.25, 0.35) if _drag_invalid else Color(1, 1, 0, 0.35)

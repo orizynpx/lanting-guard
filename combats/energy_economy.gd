@@ -16,6 +16,8 @@ var energy : int = 0
 
 var _regenerating : bool = false
 var _regen_accumulator : float = 0.0
+var _regen_multiplier : float = 1.0
+var _regen_multiplier_seconds : float = 0.0
 
 func initialize(
 	starting_max_energy : int = DEFAULT_MAX_ENERGY,
@@ -45,9 +47,13 @@ func end_phase() -> void:
 	energy_changed.emit(energy, max_energy)
 
 func process(delta : float) -> void:
+	var step := delta
+	if _regen_multiplier_seconds > 0.0:
+		_regen_multiplier_seconds -= delta
+		step *= _regen_multiplier
 	if not _regenerating or energy >= max_energy:
 		return
-	_regen_accumulator += delta
+	_regen_accumulator += step
 	while _regen_accumulator >= regen_interval_seconds and energy < max_energy:
 		_regen_accumulator -= regen_interval_seconds
 		energy += 1
@@ -62,6 +68,11 @@ func spend(amount : int) -> bool:
 	energy -= amount
 	energy_changed.emit(energy, max_energy)
 	return true
+
+## Jamu: Energi regenerates at `multiplier` speed for `seconds`.
+func slow_regen(multiplier : float, seconds : float) -> void:
+	_regen_multiplier = multiplier
+	_regen_multiplier_seconds = maxf(_regen_multiplier_seconds, seconds)
 
 ## Adds Energi up to the maximum (used by item effects in Fase 4).
 func gain(amount : int) -> void:
