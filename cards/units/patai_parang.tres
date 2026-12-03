@@ -1,22 +1,18 @@
-[gd_resource type="Resource" script_class="CardResource" format=3]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://chwctl575mwye"]
 
-[ext_resource type="Texture2D" uid="uid://ee70ceniscn3" path="res://assets/sprites/units/unit_wall.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://clh24g5m2xafh" path="res://assets/sprites/jukung/PataiParang.png" id="2_5rwup"]
+[ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_cardreso"]
 [ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
-[ext_resource type="Script" path="res://cards/card_resource.gd" id="3_cardreso"]
 
 [resource]
 script = ExtResource("3_cardreso")
 card_name = "Patai Parang"
 card_id = "patai_parang"
-type = 1
-texture = ExtResource("9_tex")
-description = ""
+texture = ExtResource("2_5rwup")
 shop_price = 60
 unit_scene = ExtResource("3_o7e7e")
 unit_max_health = 10
-unit_slot_cost = 1
 unit_attack_damage = 2
 unit_attack_pattern = ".JX"
 unit_attack_cooldown = 1.5
 unit_target_mode = 1
-unit_projectile = 0

@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="CombatStageDefinition" format=3]
+[gd_resource type="Resource" script_class="CombatStageDefinition" format=3 uid="uid://dejodll5lfgak"]
 
-[ext_resource type="Script" path="res://levels/combat/combat_stage_definition.gd" id="1_combatst"]
-[ext_resource type="Script" path="res://levels/combat/stone_definition.gd" id="2_stonedef"]
+[ext_resource type="Script" uid="uid://sq0dqs0y1bhm" path="res://levels/combat/combat_stage_definition.gd" id="1_combatst"]
+[ext_resource type="Script" uid="uid://bpdleh5iicb0q" path="res://levels/combat/stone_definition.gd" id="2_stonedef"]
 [ext_resource type="Resource" path="res://entities/trash/definitions/popok_bayi.tres" id="3_popokbay"]
 [ext_resource type="Resource" path="res://entities/trash/definitions/botol_plastik.tres" id="4_botolpla"]
 [ext_resource type="Resource" path="res://entities/trash/definitions/ban_mobil.tres" id="5_banmobil"]
-[ext_resource type="Script" path="res://entities/trash/trash_definition.gd" id="6_trashdef"]
-[ext_resource type="Script" path="res://levels/combat/arus_spawn.gd" id="7_arusspaw"]
+[ext_resource type="Script" uid="uid://dxu8rehshmgd0" path="res://entities/trash/trash_definition.gd" id="6_trashdef"]
+[ext_resource type="Script" uid="uid://cpvopcpt6b31b" path="res://levels/combat/arus_spawn.gd" id="7_arusspaw"]
 [ext_resource type="Resource" path="res://entities/trash/definitions/kayu_hanyut.tres" id="8_kayuhany"]
 [ext_resource type="Resource" path="res://entities/trash/definitions/trash_bag.tres" id="9_trashbag"]
 [ext_resource type="Resource" path="res://entities/trash/definitions/kaleng_soda.tres" id="10_kalengso"]
-[ext_resource type="Script" path="res://levels/combat/wave_definition.gd" id="11_wavedefi"]
+[ext_resource type="Script" uid="uid://w6mmcxxv6rik" path="res://levels/combat/wave_definition.gd" id="11_wavedefi"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_stonedef")
@@ -19,7 +19,6 @@ direction = 0
 
 [sub_resource type="Resource" id="Resource_002"]
 script = ExtResource("7_arusspaw")
-row = 2
 trash = Array[ExtResource("6_trashdef")]([ExtResource("3_popokbay"), ExtResource("4_botolpla"), ExtResource("5_banmobil")])
 
 [sub_resource type="Resource" id="Resource_003"]
@@ -30,13 +29,9 @@ trash = Array[ExtResource("6_trashdef")]([ExtResource("8_kayuhany"), ExtResource
 [sub_resource type="Resource" id="Resource_004"]
 script = ExtResource("11_wavedefi")
 arus = Array[ExtResource("7_arusspaw")]([SubResource("Resource_002"), SubResource("Resource_003")])
-spawn_interval = 2.0
 
 [resource]
 script = ExtResource("1_combatst")
 display_name = "Easy B"
-categories = Array[int]([0])
-tier = 0
 stones = Array[ExtResource("2_stonedef")]([SubResource("Resource_001")])
 waves = Array[ExtResource("11_wavedefi")]([SubResource("Resource_004")])
-scrap_reward = 10

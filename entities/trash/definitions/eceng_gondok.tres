@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="TrashDefinition" format=3]
+[gd_resource type="Resource" script_class="TrashDefinition" format=3 uid="uid://dhjho03wbgg18"]
 
-[ext_resource type="Script" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
-[ext_resource type="Script" path="res://entities/trash/traits/water_hyacinth_trait.gd" id="2_waterhya"]
-[ext_resource type="Script" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
+[ext_resource type="Script" uid="uid://dxu8rehshmgd0" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
+[ext_resource type="Texture2D" uid="uid://bwubenft5myok" path="res://assets/sprites/trash/EcengGondok.png" id="2_76rcx"]
+[ext_resource type="Script" uid="uid://btl4uv5ri6ewe" path="res://entities/trash/traits/water_hyacinth_trait.gd" id="2_waterhya"]
+[ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_waterhya")
@@ -11,5 +12,5 @@ script = ExtResource("2_waterhya")
 script = ExtResource("1_trashdef")
 display_name = "Eceng Gondok"
 max_health = 3
-speed_mult = 1.0
+texture = ExtResource("2_76rcx")
 traits = Array[ExtResource("3_trashtra")]([SubResource("Resource_001")])

@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="CardResource" format=3]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://c45tyjoddmxtc"]
 
-[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
-[ext_resource type="Script" path="res://cards/effects/pull_effect.gd" id="2_pulleffe"]
+[ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" uid="uid://danwdfr0kea31" path="res://cards/effects/pull_effect.gd" id="2_pulleffe"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_pulleffe")
-tiles = 1
 
 [resource]
 script = ExtResource("1_cardreso")
@@ -13,7 +12,5 @@ card_name = "Kait Tarik Tambang"
 card_id = "kait_tarik_tambang"
 type = 0
 description = "Menarik 1 musuh sehingga menjadi 1 tile lebih dekat"
-energy_cost = 1
 shop_price = 25
-item_target = 1
 item_effect = SubResource("Resource_001")

@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="TrashDefinition" format=3]
+[gd_resource type="Resource" script_class="TrashDefinition" format=3 uid="uid://c0s7lywah8qwg"]
 
-[ext_resource type="Script" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
-[ext_resource type="Script" path="res://entities/trash/traits/trash_trait.gd" id="2_trashtra"]
+[ext_resource type="Script" uid="uid://dxu8rehshmgd0" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
+[ext_resource type="Texture2D" uid="uid://c4oqxmv0s2ksp" path="res://assets/sprites/trash/TrashBag.png" id="2_3mhoa"]
+[ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="2_trashtra"]
 
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Trash Bag"
 max_health = 4
-speed_mult = 1.0
-traits = Array[ExtResource("2_trashtra")]([])
+texture = ExtResource("2_3mhoa")

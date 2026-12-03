@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="CardResource" format=3]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://cijj5hd325pjs"]
 
-[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
-[ext_resource type="Script" path="res://cards/effects/jamu_effect.gd" id="2_jamueffe"]
+[ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" uid="uid://byubxyw5bu0nh" path="res://cards/effects/jamu_effect.gd" id="2_jamueffe"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_jamueffe")
-energy = 2
-seconds = 10.0
 
 [resource]
 script = ExtResource("1_cardreso")

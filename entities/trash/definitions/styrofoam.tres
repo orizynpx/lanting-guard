@@ -1,11 +1,12 @@
-[gd_resource type="Resource" script_class="TrashDefinition" format=3]
+[gd_resource type="Resource" script_class="TrashDefinition" format=3 uid="uid://b8j5ndd0me60p"]
 
-[ext_resource type="Script" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
-[ext_resource type="Script" path="res://entities/trash/traits/trash_trait.gd" id="2_trashtra"]
+[ext_resource type="Script" uid="uid://dxu8rehshmgd0" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
+[ext_resource type="Texture2D" uid="uid://dug31e2d7ja2e" path="res://assets/sprites/trash/Styrofoam.png" id="2_b781v"]
+[ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="2_trashtra"]
 
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Styrofoam"
 max_health = 2
 speed_mult = 1.2
-traits = Array[ExtResource("2_trashtra")]([])
+texture = ExtResource("2_b781v")

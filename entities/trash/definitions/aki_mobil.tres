@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="TrashDefinition" format=3]
+[gd_resource type="Resource" script_class="TrashDefinition" format=3 uid="uid://wasb1phr1ug3"]
 
-[ext_resource type="Script" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
-[ext_resource type="Script" path="res://entities/trash/traits/explode_trait.gd" id="2_explodet"]
-[ext_resource type="Script" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
+[ext_resource type="Script" uid="uid://dxu8rehshmgd0" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
+[ext_resource type="Texture2D" uid="uid://bsmw8yrjkw7t7" path="res://assets/sprites/trash/AkiMobil.png" id="2_2ljr2"]
+[ext_resource type="Script" uid="uid://bfjdrfd4wxvg5" path="res://entities/trash/traits/explode_trait.gd" id="2_explodet"]
+[ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_explodet")
@@ -12,4 +13,5 @@ script = ExtResource("1_trashdef")
 display_name = "Aki Mobil"
 max_health = 4
 speed_mult = 1.2
+texture = ExtResource("2_2ljr2")
 traits = Array[ExtResource("3_trashtra")]([SubResource("Resource_001")])

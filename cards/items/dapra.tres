@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="CardResource" format=3]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dgjty43mqevy"]
 
-[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
-[ext_resource type="Script" path="res://cards/effects/shield_effect.gd" id="2_shieldef"]
+[ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" uid="uid://bk6j0gms6sjn6" path="res://cards/effects/shield_effect.gd" id="2_shieldef"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_shieldef")
-bonus_hp = 2
-seconds = 6.0
 
 [resource]
 script = ExtResource("1_cardreso")

@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="CardResource" format=3]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://cub5ac47qglc5"]
 
-[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
-[ext_resource type="Script" path="res://cards/effects/mark_effect.gd" id="2_markeffe"]
+[ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" uid="uid://b1ayel8sfdc2y" path="res://cards/effects/mark_effect.gd" id="2_markeffe"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_markeffe")
-energy_reward = 3
-seconds = 8.0
 
 [resource]
 script = ExtResource("1_cardreso")
@@ -14,7 +12,5 @@ card_name = "Senter"
 card_id = "senter"
 type = 0
 description = "Menandai 1 musuh. Jika musuh hancur ketika masih bertanda, pemain mendapat 3 Energi"
-energy_cost = 1
 shop_price = 25
-item_target = 1
 item_effect = SubResource("Resource_001")

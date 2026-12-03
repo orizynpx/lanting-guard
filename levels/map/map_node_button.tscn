@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brmhxurtkng60"]
 
-[ext_resource type="Script" uid="uid://dxt0i5slthby7" path="res://scenes/map/map_node_button.gd" id="1"]
+[ext_resource type="Script" uid="uid://dxt0i5slthby7" path="res://levels/map/map_node_button.gd" id="1"]
 
 [node name="MapNodeButton" type="Button" unique_id=103075537]
 custom_minimum_size = Vector2(64, 64)
