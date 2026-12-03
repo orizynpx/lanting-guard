@@ -8,3 +8,8 @@ extends ItemEffect
 
 func describe() -> String:
 	return "+%d Energi" % energy
+
+func apply(context : ItemContext) -> bool:
+	context.energy.gain(energy)
+	context.energy.slow_regen(regen_multiplier, seconds)
+	return true

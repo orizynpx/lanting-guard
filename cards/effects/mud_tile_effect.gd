@@ -8,3 +8,12 @@ extends ItemEffect
 
 func describe() -> String:
 	return "Lumpur %d dtk" % int(tile_seconds)
+
+func apply(context : ItemContext) -> bool:
+	if not context.grid.is_in_bounds(context.cell) or context.grid.is_stone(context.cell):
+		return false
+	var tile := MudTileEntity.new()
+	context.parent.add_child(tile)
+	context.parent.move_child(tile, 2)
+	tile.setup(context.world, context.grid, MudTileComponent.new(context.cell, speed_delta, slow_seconds, tile_seconds))
+	return true
