@@ -14,6 +14,9 @@ signal level_changed(level_path : String)
 ## Stage used when this scene runs without a map node (F6). Fase 6 reads the node's stage instead.
 @export var test_stage : CombatStageDefinition = preload("res://levels/combat/stages/easy_a.tres")
 @export var test_modifier : CombatModifier.Kind = CombatModifier.Kind.NONE
+## Always use Test Stage / Test Modifier, even inside a run. Running only this scene (F6) does this
+## on its own.
+@export var force_test_setup : bool = false
 
 ## Deck used when this scene runs without an active run (e.g. F6 testing).
 @export var test_run_config : RunConfig = preload("res://levels/run/default_run_config.tres")
@@ -188,7 +191,7 @@ func _build_setup() -> CombatSetup:
 	var modifier := int(test_modifier)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	if RunManager.has_active_run():
+	if RunManager.has_active_run() and not _uses_test_setup():
 		var info := RunManager.get_current_node()
 		var path : String = info.get("stage", "")
 		if not path.is_empty():
@@ -198,6 +201,18 @@ func _build_setup() -> CombatSetup:
 	for problem in stage.validate():
 		push_warning(problem)
 	return CombatSetup.from_stage(stage, modifier, rng)
+
+## True when testing this scene: Force Test Setup is on, or the editor ran this scene alone (F6),
+## which passes the scene path on the command line.
+func _uses_test_setup() -> bool:
+	if force_test_setup:
+		return true
+	if not OS.has_feature("editor"):
+		return false
+	for arg in OS.get_cmdline_args():
+		if arg == scene_file_path:
+			return true
+	return false
 
 func _build_controllers() -> void:
 	_phase_controller = CombatPhaseController.new()
