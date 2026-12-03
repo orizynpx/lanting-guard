@@ -3,6 +3,17 @@ extends RefCounted
 ## Applies a Pencemaran Besar modifier to a CombatSetup.
 
 const NARROW_ROWS := 3
+## Set on an ArusSpawn added by Lebih Banyak Arus (drawn in another colour).
+const EXTRA_ARUS_META := &"extra_arus"
+
+## Rows of the arus that Lebih Banyak Arus added to `wave`.
+static func extra_arus_rows(wave : WaveDefinition) -> Array[int]:
+	var rows : Array[int] = []
+	if wave:
+		for arus in wave.arus:
+			if arus and arus.get_meta(EXTRA_ARUS_META, false):
+				rows.append(arus.row)
+	return rows
 
 static func apply(setup : CombatSetup, kind : int, rng : RandomNumberGenerator) -> void:
 	setup.modifier = kind
@@ -36,6 +47,7 @@ static func _add_arus(setup : CombatSetup, rng : RandomNumberGenerator) -> void:
 		var extra := ArusSpawn.new()
 		extra.row = free_rows[rng.randi_range(0, free_rows.size() - 1)]
 		extra.trash = source.trash.duplicate()
+		extra.set_meta(EXTRA_ARUS_META, true)
 		wave.arus.append(extra)
 
 ## Rows 1 and 5 are removed: everything in them moves one row toward the middle.

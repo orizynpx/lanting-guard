@@ -21,6 +21,7 @@ var hidden_counts : Dictionary = {}
 
 var _grid : RiverGrid
 var _lanes : Array[int] = []
+var _extra_lanes : Array[int] = []
 var _longest : int = 0
 var _queue_width : float = 0.0
 
@@ -36,6 +37,8 @@ func show_wave(grid : RiverGrid, wave : WaveDefinition) -> void:
 		if arus == null:
 			continue
 		_lanes.append(arus.row)
+		if arus.get_meta(CombatModifierOps.EXTRA_ARUS_META, false):
+			_extra_lanes.append(arus.row)
 		var shown := mini(arus.trash.size(), MAX_SHOWN)
 		_longest = maxi(_longest, shown)
 		for i in shown:
@@ -64,6 +67,7 @@ func clear() -> void:
 	entries.clear()
 	hidden_counts.clear()
 	_lanes.clear()
+	_extra_lanes.clear()
 	_longest = 0
 	_queue_width = 0.0
 	visible = false
@@ -87,4 +91,4 @@ func _draw() -> void:
 	for row in _lanes:
 		var start := _grid.cell_to_world(Vector2i(_grid.cols, row)) - _grid.cell_size * 0.5
 		var tip := Vector2(start.x - 1, start.y + _grid.cell_size.y * 0.5)
-		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(5, -4), tip + Vector2(5, 4)]), ARROW_COLOR)
+		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(5, -4), tip + Vector2(5, 4)]), ArusCurrents.EXTRA_TINT if _extra_lanes.has(row) else ARROW_COLOR)

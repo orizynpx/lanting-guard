@@ -18,6 +18,9 @@ const TURN_BLEND := 5.0
 @export var seconds_per_tile : float = 1.2
 
 var grid : RiverGrid
+## Lebih Banyak Arus: the added arus flow in this tint so the player sees which one is new.
+var extra_rows : Array[int] = []
+const EXTRA_TINT := Color(1.0, 0.68, 0.35)
 var _time := 0.0
 
 func _process(delta : float) -> void:
@@ -30,7 +33,7 @@ func _draw() -> void:
 	var phase := fmod(_time / seconds_per_tile, 1.0)
 	var source := Rect2(Vector2(int(phase * FRAME_COUNT) % FRAME_COUNT * FRAME_SIZE.x, 0), FRAME_SIZE)
 	for step in _arus_steps():
-		_draw_current(step[0], step[1], step[2], phase, source)
+		_draw_current(step[0], step[1], step[2], phase, source, EXTRA_TINT if extra_rows.has(step[3]) else Color.WHITE)
 	draw_set_transform(Vector2.ZERO)
 
 ## [cell, incoming direction, outgoing direction] for every cell on an active arus.
@@ -47,13 +50,13 @@ func _arus_steps() -> Array:
 			var key := [cell, incoming]
 			if not seen.has(key):
 				seen[key] = true
-				steps.append([cell, incoming, outgoing])
+				steps.append([cell, incoming, outgoing, row])
 			cell += outgoing
 			incoming = outgoing
 			guard += 1
 	return steps
 
-func _draw_current(cell : Vector2i, incoming : Vector2i, outgoing : Vector2i, phase : float, source : Rect2) -> void:
+func _draw_current(cell : Vector2i, incoming : Vector2i, outgoing : Vector2i, phase : float, source : Rect2, tint : Color = Color.WHITE) -> void:
 	var center := grid.cell_to_world(cell)
 	var in_px := Vector2(incoming) * grid.cell_size
 	var out_px := Vector2(outgoing) * grid.cell_size
@@ -73,4 +76,4 @@ func _draw_current(cell : Vector2i, incoming : Vector2i, outgoing : Vector2i, ph
 	var angle := lerp_angle(in_angle, out_angle, smoothstep(0.0, 1.0, blend))
 
 	draw_set_transform(pos.round(), angle)
-	draw_texture_rect_region(TEXTURE, Rect2(-FRAME_SIZE * 0.5, FRAME_SIZE), source)
+	draw_texture_rect_region(TEXTURE, Rect2(-FRAME_SIZE * 0.5, FRAME_SIZE), source, tint)

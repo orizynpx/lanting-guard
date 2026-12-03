@@ -42,6 +42,7 @@ var _grid : RiverGrid
 var _setup : CombatSetup
 var _range_preview : RangePreview
 var _spawn_preview : SpawnPreview
+var _arus_currents : ArusCurrents
 ## World x offset from the safe area (camera hole on the right) and from the "Lihat Sampah" pan.
 var _safe_offset_x : float = 0.0
 var _camera_pan : float = 0.0
@@ -169,10 +170,10 @@ func _spawn_grid_visuals() -> void:
 	arena_tiles.grid = _grid
 	arena_tiles.z_index = -5 # above ArenaBackground (-10), below everything else
 	world_node.add_child(arena_tiles)
-	var arus_currents := ArusCurrents.new()
-	arus_currents.grid = _grid
-	arus_currents.z_index = -4 # above ArenaTiles (-5), below boulders, units and trash
-	world_node.add_child(arus_currents)
+	_arus_currents = ArusCurrents.new()
+	_arus_currents.grid = _grid
+	_arus_currents.z_index = -4 # above ArenaTiles (-5), below boulders, units and trash
+	world_node.add_child(_arus_currents)
 	var debug_view := RiverGridDebugView.new()
 	debug_view.grid = _grid
 	world_node.add_child(debug_view)
@@ -460,11 +461,14 @@ func _apply_phase(phase : int) -> void:
 		_card_play.cancel_pending()
 		_unit_placement.clear_summons()
 		_wave_spawner.preview_upcoming_wave()
+		_arus_currents.extra_rows = CombatModifierOps.extra_arus_rows(_wave_spawner.upcoming_wave())
 		_energy.end_phase()
 	else:
 		_selection.cancel_drag()
 		_energy.begin_phase()
+		var wave := _wave_spawner.upcoming_wave()
 		_wave_spawner.start_next_wave()
+		_arus_currents.extra_rows = CombatModifierOps.extra_arus_rows(wave)
 
 ## Card plays
 
