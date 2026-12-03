@@ -11,15 +11,6 @@ visible = false
 color = Color(0.24, 0.52, 0.92, 1)
 polygon = PackedVector2Array(-28, -28, 28, -28, 28, 28, -28, 28)
 
-[node name="Label" type="Label" parent="." unique_id=1808159895]
-visible = false
-offset_left = -40.0
-offset_top = -60.0
-offset_right = 40.0
-offset_bottom = -30.0
-text = "BASE"
-horizontal_alignment = 1
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1204538887]
 texture_filter = 1
 texture = ExtResource("2_4puan")

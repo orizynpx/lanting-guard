@@ -18,6 +18,7 @@ signal level_changed(level_path : String)
 @export var reward_card_pool : Array[CardResource] = []
 @export var stone_cells : Array[Vector2i] = [Vector2i(7, 0)]
 @export var grid_origin : Vector2 = Vector2(100, 32)
+@export var victory_scrap : int = 25
 
 ## Deck used when this scene runs without an active run (e.g. F6 testing).
 @export var test_run_config : RunConfig = preload("res://levels/run/default_run_config.tres")
@@ -164,21 +165,28 @@ func _build_controllers() -> void:
 
 	_lifecycle = EntityLifecycleHandler.new(world, _player_id, _deck, _unit_placement, _selection, _slots)
 	_lifecycle.player_died.connect(_on_player_died)
-	_lifecycle.scrap_awarded.connect(_on_scrap_awarded)
 	_selection.unit_retracted.connect(_lifecycle.retract_unit)
 
 	_hud = CombatHud.new(health_label, deck_label, wave_label, scrap_label, energy_label, slot_label, phase_label, phase_button)
 
 	_reward = RewardCoordinator.new(reward_phase, _deck, next_level_path)
 	_reward.victory_confirmed.connect(func(path : String) -> void: level_won.emit(path))
-	_scrap.initialize()
-	_energy.initialize()
-	_slots.initialize()
+	_init_economies()
 	
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
 	speed_button.pressed.connect(_speed.cycle)
 	_speed.reset()
+
+## Energi, slot and scrap start from the run's stats (or the test config when run with F6).
+func _init_economies() -> void:
+	_scrap.initialize()
+	if RunManager.has_active_run():
+		_energy.initialize(RunManager.get_max_energy(), RunManager.get_wave_energy(), RunManager.get_energy_regen_seconds())
+		_slots.initialize(RunManager.get_max_slots())
+	else:
+		_energy.initialize(test_run_config.starting_max_energy, test_run_config.starting_wave_energy, test_run_config.energy_regen_seconds)
+		_slots.initialize(test_run_config.starting_max_slots)
 
 func _exit_tree() -> void:
 	ProjectMusicController.stop()
@@ -192,7 +200,6 @@ func _get_starting_deck() -> Array[CardResource]:
 func _physics_process(delta : float) -> void:
 	if _game_over:
 		return
-	_unit_placement.heal_all_units()
 	_energy.process(delta)
 	for system in systems:
 		system.process(world, delta)
@@ -275,6 +282,7 @@ func _on_card_drag_ended(_card : CardResource) -> void:
 func _on_wave_cleared(_wave : int) -> void:
 	if _game_over:
 		return
+	_unit_placement.heal_all_units()
 	_phase_controller.set_phase(CombatPhaseController.Phase.PREPARATION)
 	phase_button.visible = true
 
@@ -283,6 +291,7 @@ func _on_all_waves_cleared() -> void:
 		return
 	_game_over = true
 	_speed.reset()
+	_scrap.collect(victory_scrap)
 	_reward.show_victory_reward(reward_card_pool)
 
 ## Entity lifecycle
@@ -293,9 +302,6 @@ func _on_player_died() -> void:
 	_game_over = true
 	_speed.reset()
 	call_deferred("emit_signal", "level_lost")
-
-func _on_scrap_awarded(amount : int) -> void:
-	_scrap.collect(amount)
 
 ## HUD
 
