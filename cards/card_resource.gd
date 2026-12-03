@@ -3,6 +3,9 @@ extends Resource
 
 enum CardType { ITEM, UNIT }
 enum ItemEffectType { DAMAGE, HEAL, CROWD_CONTROL }
+enum TargetMode { SINGLE, AOE_TILE }
+enum ProjectileKind { STRAIGHT, LOB }
+enum ItemTarget { TILE, TRASH, JUKUNG, PLAYER }
 
 @export var card_name : String = "Card"
 @export var card_id : String = ""
@@ -16,15 +19,21 @@ enum ItemEffectType { DAMAGE, HEAL, CROWD_CONTROL }
 
 @export_group("Unit")
 @export var unit_scene : PackedScene
-@export var unit_max_health : int = 30
+@export var unit_max_health : int = 4
 @export var unit_slot_cost : int = 1
 @export var unit_move_speed : float = 144.0
-@export var unit_attack_damage : int = 10
+@export var unit_attack_damage : int = 1
 ## Attack range as text: J = the boat, X = a cell it can hit, '.' or space = empty.
-@export_multiline var unit_attack_pattern : String = "JXXX"
+@export_multiline var unit_attack_pattern : String = "JX"
 @export var unit_attack_cooldown : float = 1.0
+## Single = one trash; AoE (1x1) = every trash on the target tile.
+@export var unit_target_mode : TargetMode = TargetMode.SINGLE
+## Lob = arcs over trash to the target tile (Getek Katapel).
+@export var unit_projectile : ProjectileKind = ProjectileKind.STRAIGHT
 
 @export_group("Item")
+@export var item_target : ItemTarget = ItemTarget.TRASH
+@export var item_effect : ItemEffect
 @export var item_effect_type : ItemEffectType = ItemEffectType.DAMAGE
 @export var item_damage : int = 20
 @export var item_radius : float = 192.0
