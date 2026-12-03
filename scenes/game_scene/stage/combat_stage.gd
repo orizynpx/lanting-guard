@@ -12,7 +12,6 @@ signal level_changed(level_path : String)
 @export var combat_music : AudioStream = preload("res://assets/audio/music/music_theme.mp3")
 
 @export var hand_size : int = 4
-@export var reward_card_pool : Array[CardResource] = []
 ## Stage used when this scene runs without a map node (F6). Fase 6 reads the node's stage instead.
 @export var test_stage : CombatStageDefinition = preload("res://levels/combat/stages/easy_a.tres")
 @export var test_modifier : CombatModifier.Kind = CombatModifier.Kind.NONE

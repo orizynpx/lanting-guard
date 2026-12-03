@@ -1,77 +1,59 @@
 class_name RewardPhase
 extends Control
+## Victory screen of a Pencemaran: scrap already gained plus one card the player may take or skip.
 
-signal card_chosen(card : CardResource)
-signal scrap_chosen(amount : int)
+signal card_taken(card : CardResource)
+signal skipped
 signal closed
 
 @export var card_ui_scene : PackedScene
-@export var min_scrap_reward : int = 15
-@export var max_scrap_reward : int = 30
 
 @onready var card_row : HBoxContainer = %CardRow
-@onready var scrap_button : Button = %ScrapButton
+@onready var take_button : Button = %TakeButton
+@onready var skip_button : Button = %SkipButton
 @onready var title_label : Label = %TitleLabel
-@onready var dim : ColorRect = %Dim
 
+var _card : CardResource
 var _resolved : bool = false
-var _scrap_amount : int = 0
 
 func _ready() -> void:
-	scrap_button.pressed.connect(_on_scrap_pressed)
+	take_button.pressed.connect(_on_take_pressed)
+	skip_button.pressed.connect(_on_skip_pressed)
 	hide()
 
-func show_reward(card_pool : Array[CardResource], scrap_amount : int = -1) -> void:
+func show_offer(title : String, scrap_gained : int, card : CardResource) -> void:
 	_resolved = false
-	_scrap_amount = scrap_amount if scrap_amount >= 0 else randi_range(min_scrap_reward, max_scrap_reward)
-
+	_card = card
+	title_label.text = "%s\n+%d Rongsokan" % [title, scrap_gained]
 	for child in card_row.get_children():
 		child.queue_free()
-	for card in _pick_random_cards(card_pool, 3):
-		var wrapper := Control.new()
-		wrapper.custom_minimum_size = Vector2(110, 150)
-		card_row.add_child(wrapper)          
-
+	if card:
+		var holder := Control.new()
+		holder.custom_minimum_size = Vector2(110, 150)
+		card_row.add_child(holder)
 		var ui : CardUI = card_ui_scene.instantiate()
-		wrapper.add_child(ui)                
 		ui.preview_mode = true
+		holder.add_child(ui)
 		ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		ui.setup(card)                       
-
-		var overlay := Button.new()
-		overlay.flat = true
-		overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		overlay.focus_mode = Control.FOCUS_NONE
-		overlay.pressed.connect(_choose_card.bind(card))
-		wrapper.add_child(overlay)
-
-	scrap_button.text = "Take %d Scrap" % _scrap_amount
-	title_label.text = "Victory! Choose a Reward"
+		ui.setup(card)
+	take_button.visible = card != null
+	take_button.text = "Ambil"
+	skip_button.text = "Lewati" if card else "Lanjut"
 	show()
 
-func _pick_random_cards(pool : Array[CardResource], count : int) -> Array[CardResource]:
-	var options : Array[CardResource] = pool.duplicate()
-	options.shuffle()
-	var result : Array[CardResource] = []
-	for card in options:
-		if result.size() >= count:
-			break
-		result.append(card)
-	return result
-
-func _choose_card(card : CardResource) -> void:
-	if _resolved:
+func _on_take_pressed() -> void:
+	if _resolved or _card == null:
 		return
 	_resolved = true
-	card_chosen.emit(card) 
+	card_taken.emit(_card)
 	_close()
 
-func _on_scrap_pressed() -> void:
+func _on_skip_pressed() -> void:
 	if _resolved:
 		return
 	_resolved = true
-	RunManager.add_scrap(_scrap_amount)
-	scrap_chosen.emit(_scrap_amount)
+	if _card:
+		skipped.emit()
 	_close()
 
 func _close() -> void:
