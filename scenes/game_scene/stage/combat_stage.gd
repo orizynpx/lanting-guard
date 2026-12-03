@@ -74,7 +74,7 @@ func _ready() -> void:
 		HyacinthSystem.new(),
 		CurrentMotionSystem.new(_grid),
 		GridAttackSystem.new(_grid, projectile_spawner),
-		ProjectileSystem.new(),
+		ProjectileSystem.new(_grid),
 		ContactSystem.new(_grid),
 		MotionSystem.new(),
 		HealthSystem.new(),
