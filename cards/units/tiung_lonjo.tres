@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardResource" format=3]
+
+[ext_resource type="Texture2D" uid="uid://bax2qfxj5kaw6" path="res://assets/sprites/units/unit_ranger.png" id="9_tex"]
+[ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="3_cardreso"]
+
+[resource]
+script = ExtResource("3_cardreso")
+card_name = "Tiung Lonjo"
+card_id = "tiung_lonjo"
+type = 1
+texture = ExtResource("9_tex")
+description = ""
+shop_price = 60
+unit_scene = ExtResource("3_o7e7e")
+unit_max_health = 3
+unit_slot_cost = 3
+unit_attack_damage = 4
+unit_attack_pattern = ".XXX
+XJXXX
+XXXX"
+unit_attack_cooldown = 3.0
+unit_target_mode = 0
+unit_projectile = 0

@@ -48,6 +48,6 @@ func _add_line(text : String, size : int) -> void:
 	_list.add_child(label)
 
 func _on_gui_input(event : InputEvent) -> void:
-	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
+	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.is_pressed():
 		visible = false
 		accept_event()

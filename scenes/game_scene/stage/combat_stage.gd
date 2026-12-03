@@ -370,11 +370,15 @@ func _on_all_waves_cleared() -> void:
 		return
 	_game_over = true
 	_speed.reset()
-	if _setup.is_boss():
+	if _setup.is_boss() or _is_boss_node():
 		_win_run()
 		return
 	_scrap.collect(_setup.scrap_reward)
 	_reward.show_victory_reward(_reward_category(), _setup.scrap_reward)
+
+## True on the Sumber Pencemaran node, even while it still uses a fallback stage (no boss stage yet).
+func _is_boss_node() -> bool:
+	return RunManager.has_active_run() and int(RunManager.get_current_node().get("type", -1)) == MapGenerator.NodeType.BOSS
 
 ## Pencemaran Besar gives a jukung, Pencemaran an item.
 func _reward_category() -> int:

@@ -12,6 +12,16 @@ rawan salah nama properti. EditorScript memakai kelas aslinya (`TrashDefinition`
 jadi properti yang salah langsung muncul sebagai error di Output.
 
 **Branch:** `feature/fase-8-importer-konten`
+
+> **Catatan implementasi (sudah diterapkan di repo).**
+> - Spreadsheet ada di `data/source/` (Fase 0) dan sudah punya kolom terstruktur Fase 0.3 serta sheet
+>   `Peristiwa Opsi`, jadi importer tidak lagi menebak dari teks.
+> - Selain `tools/import_data.gd` (dijalankan di editor), ada `tools/json_to_tres.py` yang menulis `.tres`
+>   yang sama tanpa membuka Godot. Konten di repo dibuat dengan script ini.
+> - Jukung baru memakai sprite placeholder lama (`unit_wall`, `unit_ranger`) sampai aset baru ada.
+> - Selama stage Boss belum diisi, node Sumber Pencemaran memakai stage Hard dan tetap mengakhiri run
+>   (commit `fix(run): boss node uses a hard stage ...`).
+
 **Butuh:** Fase 2 (semua resource), Fase 4 (efek Barang), Fase 5 (modul), Fase 6 (efek Peristiwa,
 `EventOptionResource` baru).
 

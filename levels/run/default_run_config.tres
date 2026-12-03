@@ -1,33 +1,50 @@
 [gd_resource type="Resource" script_class="RunConfig" format=3 uid="uid://cfm4mav3oldo2"]
 
-[ext_resource type="Script" uid="uid://e6u8ip5ysdy3" path="res://levels/run/run_config.gd" id="1_q5xdy"]
-[ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="2_o1gm6"]
-[ext_resource type="Resource" uid="uid://b8ybvjsitwb7k" path="res://cards/units/jukung_striker.tres" id="4_bnqko"]
-[ext_resource type="Resource" uid="uid://bjlhf83jeqx15" path="res://cards/units/jukung_sumpit.tres" id="5_as33y"]
-[ext_resource type="Resource" uid="uid://ccnhm50hxqfga" path="res://cards/items/lunta.tres" id="6_8k62b"]
-[ext_resource type="Resource" uid="uid://gip7dij4f5nm" path="res://cards/items/palu.tres" id="7_pkuob"]
-[ext_resource type="Resource" uid="uid://b0d2kcymyygvh" path="res://cards/items/bola_lumpur.tres" id="8_dlkas"]
-[ext_resource type="Resource" uid="uid://c4mwtwwqpqcnl" path="res://cards/units/sudur_sumpit.tres" id="9_isbvc"]
-[ext_resource type="Script" path="res://levels/combat/combat_stage_definition.gd" id="10_stagedef"]
-[ext_resource type="Resource" path="res://cards/items/ububan.tres" id="12_ububan"]
-[ext_resource type="Resource" path="res://levels/combat/stages/easy_a.tres" id="11_easya"]
-[ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="20_moddef"]
-[ext_resource type="Resource" path="res://levels/run/modules/pagar_besi.tres" id="21_mod"]
-[ext_resource type="Resource" path="res://levels/run/modules/nozzle_impor.tres" id="22_mod"]
-[ext_resource type="Resource" path="res://levels/run/modules/power_supply_unit.tres" id="23_mod"]
-[ext_resource type="Resource" path="res://levels/run/modules/air_conditioner.tres" id="24_mod"]
-[ext_resource type="Resource" path="res://levels/run/modules/tandon_air.tres" id="25_mod"]
-[ext_resource type="Resource" path="res://levels/run/modules/recycling_bin.tres" id="26_mod"]
-[ext_resource type="Resource" path="res://levels/run/modules/pasta_termal.tres" id="27_mod"]
-[ext_resource type="Script" path="res://levels/resources/event_resource.gd" id="30_evdef"]
-[ext_resource type="Resource" path="res://levels/resources/events/sekawanan_ikan.tres" id="31_ev"]
-[ext_resource type="Resource" path="res://levels/resources/events/kuli_nganggur.tres" id="32_ev"]
-[ext_resource type="Resource" path="res://levels/resources/events/anak_anak_pengumpul_rongsokan.tres" id="33_ev"]
-[ext_resource type="Resource" path="res://levels/resources/events/peracik_jamu.tres" id="34_ev"]
+[ext_resource type="Script" path="res://levels/run/run_config.gd" id="1_runconfi"]
+[ext_resource type="Resource" path="res://cards/units/sudur_sumpit.tres" id="2_sudursum"]
+[ext_resource type="Resource" path="res://cards/units/patai_parang.tres" id="3_pataipar"]
+[ext_resource type="Resource" path="res://cards/items/bola_lumpur.tres" id="4_bolalump"]
+[ext_resource type="Resource" path="res://cards/items/lunta.tres" id="5_lunta"]
+[ext_resource type="Resource" path="res://cards/items/ububan.tres" id="6_ububan"]
+[ext_resource type="Resource" path="res://cards/items/palu.tres" id="7_palu"]
+[ext_resource type="Resource" path="res://cards/items/senter.tres" id="8_senter"]
+[ext_resource type="Resource" path="res://cards/items/dapra.tres" id="9_dapra"]
+[ext_resource type="Resource" path="res://cards/items/dayung.tres" id="10_dayung"]
+[ext_resource type="Resource" path="res://cards/items/kait_tarik_tambang.tres" id="11_kaittari"]
+[ext_resource type="Resource" path="res://cards/items/rakit_bambu.tres" id="12_rakitbam"]
+[ext_resource type="Resource" path="res://cards/items/jamu.tres" id="13_jamu"]
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="14_cardreso"]
+[ext_resource type="Resource" path="res://levels/combat/stages/easy_a.tres" id="15_easya"]
+[ext_resource type="Resource" path="res://levels/combat/stages/easy_b.tres" id="16_easyb"]
+[ext_resource type="Resource" path="res://levels/combat/stages/medium_a.tres" id="17_mediuma"]
+[ext_resource type="Resource" path="res://levels/combat/stages/medium_b.tres" id="18_mediumb"]
+[ext_resource type="Resource" path="res://levels/combat/stages/hard_a.tres" id="19_harda"]
+[ext_resource type="Resource" path="res://levels/combat/stages/hard_b.tres" id="20_hardb"]
+[ext_resource type="Script" path="res://levels/combat/combat_stage_definition.gd" id="21_combatst"]
+[ext_resource type="Resource" path="res://cards/units/tambangan_mandau.tres" id="22_tambanga"]
+[ext_resource type="Resource" path="res://cards/units/tiung_lonjo.tres" id="23_tiunglon"]
+[ext_resource type="Resource" path="res://cards/units/getek_katapel.tres" id="24_getekkat"]
+[ext_resource type="Resource" path="res://cards/units/pinisi_talawang.tres" id="25_pinisita"]
+[ext_resource type="Resource" path="res://levels/run/modules/pagar_besi.tres" id="26_pagarbes"]
+[ext_resource type="Resource" path="res://levels/run/modules/nozzle_impor.tres" id="27_nozzleim"]
+[ext_resource type="Resource" path="res://levels/run/modules/power_supply_unit.tres" id="28_powersup"]
+[ext_resource type="Resource" path="res://levels/run/modules/air_conditioner.tres" id="29_aircondi"]
+[ext_resource type="Resource" path="res://levels/run/modules/tandon_air.tres" id="30_tandonai"]
+[ext_resource type="Resource" path="res://levels/run/modules/recycling_bin.tres" id="31_recyclin"]
+[ext_resource type="Resource" path="res://levels/run/modules/pasta_termal.tres" id="32_pastater"]
+[ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="33_housemod"]
+[ext_resource type="Resource" path="res://levels/resources/events/sekawanan_ikan.tres" id="34_sekawana"]
+[ext_resource type="Resource" path="res://levels/resources/events/kuli_nganggur.tres" id="35_kulingan"]
+[ext_resource type="Resource" path="res://levels/resources/events/anak_anak_pengumpul_rongsokan.tres" id="36_anakanak"]
+[ext_resource type="Resource" path="res://levels/resources/events/peracik_jamu.tres" id="37_peracikj"]
+[ext_resource type="Script" path="res://levels/resources/event_resource.gd" id="38_eventres"]
 
 [resource]
-script = ExtResource("1_q5xdy")
-starting_deck = Array[ExtResource("2_o1gm6")]([ExtResource("9_isbvc"), ExtResource("4_bnqko"), ExtResource("8_dlkas"), ExtResource("6_8k62b"), ExtResource("6_8k62b"), ExtResource("12_ububan")])
-stages = Array[ExtResource("10_stagedef")]([ExtResource("11_easya")])
-module_pool = Array[ExtResource("20_moddef")]([ExtResource("21_mod"), ExtResource("22_mod"), ExtResource("23_mod"), ExtResource("24_mod"), ExtResource("25_mod"), ExtResource("26_mod"), ExtResource("27_mod")])
-event_pool = Array[ExtResource("30_evdef")]([ExtResource("31_ev"), ExtResource("32_ev"), ExtResource("33_ev"), ExtResource("34_ev")])
+script = ExtResource("1_runconfi")
+starting_deck = Array[ExtResource("14_cardreso")]([ExtResource("2_sudursum"), ExtResource("3_pataipar"), ExtResource("4_bolalump"), ExtResource("5_lunta"), ExtResource("5_lunta"), ExtResource("6_ububan")])
+starting_hp = 100
+stages = Array[ExtResource("21_combatst")]([ExtResource("15_easya"), ExtResource("16_easyb"), ExtResource("17_mediuma"), ExtResource("18_mediumb"), ExtResource("19_harda"), ExtResource("20_hardb")])
+item_pool = Array[ExtResource("14_cardreso")]([ExtResource("4_bolalump"), ExtResource("5_lunta"), ExtResource("6_ububan"), ExtResource("7_palu"), ExtResource("8_senter"), ExtResource("9_dapra"), ExtResource("10_dayung"), ExtResource("11_kaittari"), ExtResource("12_rakitbam")])
+jukung_pool = Array[ExtResource("14_cardreso")]([ExtResource("2_sudursum"), ExtResource("3_pataipar"), ExtResource("22_tambanga"), ExtResource("23_tiunglon"), ExtResource("24_getekkat"), ExtResource("25_pinisita")])
+module_pool = Array[ExtResource("33_housemod")]([ExtResource("26_pagarbes"), ExtResource("27_nozzleim"), ExtResource("28_powersup"), ExtResource("29_aircondi"), ExtResource("30_tandonai"), ExtResource("31_recyclin"), ExtResource("32_pastater")])
+event_pool = Array[ExtResource("38_eventres")]([ExtResource("34_sekawana"), ExtResource("35_kulingan"), ExtResource("36_anakanak"), ExtResource("37_peracikj")])
