@@ -203,6 +203,8 @@ func _build_controllers() -> void:
 
 	_tap = CardTapSelection.new()
 	pause_button.pressed.connect(_on_pause_pressed)
+	SafeArea.changed.connect(_on_safe_area_changed)
+	_on_safe_area_changed(SafeArea.mirrored)
 
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
@@ -270,11 +272,15 @@ func _unhandled_input(event : InputEvent) -> void:
 
 func _screen_to_world(pos : Vector2) -> Vector2:
 	var scale := Vector2(world_viewport.size) / world_viewport_container.size
-	return (pos - world_viewport_container.global_position) * scale
+	return (pos - world_viewport_container.global_position) * scale - world_node.position
 
 func _world_to_screen(pos : Vector2) -> Vector2:
 	var scale := world_viewport_container.size / Vector2(world_viewport.size)
-	return pos * scale + world_viewport_container.global_position
+	return (pos + world_node.position) * scale + world_viewport_container.global_position
+
+## Camera hole on the right: move the whole river 8 px left so it clears the 16 px right padding.
+func _on_safe_area_changed(mirrored : bool) -> void:
+	world_node.position.x = -float(SafeArea.PAD_LEFT - SafeArea.PAD_RIGHT) if mirrored else 0.0
 ## Phase
 
 func _on_phase_button_pressed() -> void:

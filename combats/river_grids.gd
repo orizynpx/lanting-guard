@@ -8,7 +8,7 @@ signal arus_changed
 const LEFT := Vector2i(-1, 0)
 const CELL_SIZE := Vector2(24, 20)
 const VIEW_HEIGHT := 144.0
-const ORIGIN_X := 100.0
+const ORIGIN_X := 96.0
 
 var rows : int
 var cols : int
