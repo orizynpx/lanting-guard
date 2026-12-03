@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrashDefinition" format=3]
+
+[ext_resource type="Script" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
+[ext_resource type="Script" path="res://entities/trash/traits/water_hyacinth_trait.gd" id="2_waterhya"]
+[ext_resource type="Script" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
+
+[sub_resource type="Resource" id="Resource_001"]
+script = ExtResource("2_waterhya")
+
+[resource]
+script = ExtResource("1_trashdef")
+display_name = "Eceng Gondok"
+max_health = 3
+speed_mult = 1.0
+traits = Array[ExtResource("3_trashtra")]([SubResource("Resource_001")])

@@ -14,3 +14,12 @@ extends Resource
 @export var energy_regen_seconds : float = 4.0
 ## Maximum Slot Jukung (GDD: 5).
 @export var starting_max_slots : int = 5
+
+@export_group("Content pools")
+@export var stages : Array[CombatStageDefinition] = []
+## Item cards offered after a Pencemaran and at the Pasar.
+@export var item_pool : Array[CardResource] = []
+## Jukung blueprints offered after a Pencemaran Besar and at the Pasar.
+@export var jukung_pool : Array[CardResource] = []
+@export var module_pool : Array[HouseModuleDefinition] = []
+@export var event_pool : Array[EventResource] = []

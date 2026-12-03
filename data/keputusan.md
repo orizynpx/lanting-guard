@@ -20,3 +20,5 @@ bersama tim; jika berbeda dari default, ubah data/kode yang disebut di kolom **D
 | 13 | HP Peristiwa | Peristiwa tidak bisa membuat HP rumah di bawah 1 | `HpEventEffect` | |
 | 14 | Overflow | Progres kembali 0 tiap akhir gelombang; memakai Energi saat Overflow membatalkannya untuk sisa pertarungan | `EnergyEconomy` | |
 | 15 | Kecepatan | Build rilis 1x/2x; 4x/16x hanya build debug | `GameSpeedController` | |
+
+| 16 | Ledakan Aki Mobil | 2 damage ke jukung dalam radius 1 tile | `ExplodeTrait` | |
