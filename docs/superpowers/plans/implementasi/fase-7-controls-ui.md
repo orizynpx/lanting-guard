@@ -10,6 +10,16 @@
 - **Orientasi** Sensor Landscape.
 
 **Branch:** `feature/fase-7-controls-ui`
+
+> **Catatan implementasi (sudah diterapkan di repo).** Beberapa langkah disesuaikan dengan scene yang ada:
+> - 7.1: handler kartu dilepas = `_on_card_play_requested`; ketukan kedua memanggil `_play_selected_card`.
+> - 7.2: `PauseButton` diletakkan di baris status (`HBoxContainer`), di kiri `SpeedButton`, bukan di-anchor
+>   ke kanan atas. `PauseMenuController` ditambahkan langsung di `combat_stage.tscn`.
+> - 7.3: nomor gelombang berikutnya = `_wave_spawner.current_wave + 1`.
+> - 7.4: tidak ada script `SafeAreaMargins` baru; `scenes/utilities/safe_area_margin_container.gd` (yang
+>   sudah dipakai HUD) diubah untuk memakai autoload `SafeArea`. `_screen_to_world` dikurangi
+>   `world_node.position`, `_world_to_screen` ditambah `world_node.position`.
+
 **Butuh:** Fase 3 (`WaveSpawner.upcoming_wave()`), Fase 4 (`CardPlayController`).
 
 > **Catatan nama.** Panduan ini memakai nama yang sudah ada di `combat_stage.gd` dari fase sebelumnya
