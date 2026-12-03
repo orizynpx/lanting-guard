@@ -1,6 +1,8 @@
 extends Control
+## Peristiwa: illustration, title, dialogue and 2–4 options. Hovering an option shows the cards it gives.
 
-@export var event_pool : Array[EventResource] = []
+## Used only when this scene runs without a run (F6).
+@export var fallback_pool : Array[EventResource] = []
 
 @onready var title_label : Label = %TitleLabel
 @onready var description_label : Label = %DescriptionLabel
@@ -19,96 +21,63 @@ func _ready() -> void:
 	_event = _pick_event()
 	_display_event()
 
-## Setup
-
 func _pick_event() -> EventResource:
-	if event_pool.is_empty():
-		return null
-	var total : float = 0.0
-	for event in event_pool:
-		total += maxf(event.weight, 0.0)
-	if total <= 0.0:
-		return event_pool[randi() % event_pool.size()]
-
-	var roll : float = randf() * total
-	var accum : float = 0.0
-	for event in event_pool:
-		accum += maxf(event.weight, 0.0)
-		if roll <= accum:
-			return event
-	return event_pool.back()
+	if RunManager.has_active_run():
+		var path : String = RunManager.get_current_node().get("event", "")
+		if not path.is_empty():
+			return load(path)
+		var pool := RunManager.get_config().event_pool
+		if not pool.is_empty():
+			return pool[randi_range(0, pool.size() - 1)]
+	if not fallback_pool.is_empty():
+		return fallback_pool[randi_range(0, fallback_pool.size() - 1)]
+	return null
 
 func _display_event() -> void:
 	if _event == null:
-		title_label.text = "Nothing Here"
-		description_label.text = "The area is quiet. There's nothing left to find."
+		title_label.text = "Sungai Tenang"
+		description_label.text = "Tidak ada yang terjadi di sini."
 		art_rect.visible = false
 		continue_button.visible = true
 		return
-
 	title_label.text = _event.event_name
 	description_label.text = _event.description
 	art_rect.visible = _event.texture != null
 	art_rect.texture = _event.texture
-
 	for child in options_row.get_children():
 		child.queue_free()
-	for i in range(_event.options.size()):
+	for i in _event.options.size():
 		var option : EventOptionResource = _event.options[i]
 		var button := Button.new()
-		button.text = _option_label(option)
-		button.disabled = option.scrap_cost > RunManager.get_scrap()
+		var effects_text := option.describe_effects()
+		button.text = option.option_text if effects_text.is_empty() else "%s (%s)" % [option.option_text, effects_text]
+		button.tooltip_text = _tooltip(option)
+		button.disabled = not option.can_choose()
 		button.pressed.connect(_on_option_pressed.bind(i))
 		options_row.add_child(button)
 
-func _option_label(option : EventOptionResource) -> String:
-	if option.scrap_cost > 0:
-		return "%s (-%d Scrap)" % [option.option_text, option.scrap_cost]
-	return option.option_text
-
-## Resolution 
+## Card details for options that give a card (hover).
+func _tooltip(option : EventOptionResource) -> String:
+	var lines : PackedStringArray = []
+	for effect in option.effects:
+		if effect is ReplaceItemEventEffect and effect.card:
+			lines.append("%s — %s" % [effect.card.card_name, effect.card.description])
+	return "\n".join(lines)
 
 func _on_option_pressed(index : int) -> void:
 	if _resolved or _event == null:
 		return
 	var option : EventOptionResource = _event.options[index]
-	if option.scrap_cost > 0 and not RunManager.spend_scrap(option.scrap_cost):
+	if not option.can_choose():
 		return
 	_resolved = true
-
-	if randf() <= option.success_chance:
-		_apply_outcome(option.success_scrap_delta, option.success_hp_delta, option.success_card_reward_pool, option.success_removes_random_card)
-		result_label.text = option.success_text
-	else:
-		_apply_outcome(option.failure_scrap_delta, option.failure_hp_delta, [], option.failure_removes_random_card)
-		result_label.text = option.failure_text
-
+	for effect in option.effects:
+		if effect:
+			effect.apply()
+	result_label.text = option.post_text
 	for child in options_row.get_children():
 		child.queue_free()
 	continue_button.visible = true
-
-func _apply_outcome(scrap_delta : int, hp_delta : int, card_pool : Array[CardResource], removes_random_card : bool) -> void:
-	if scrap_delta > 0:
-		RunManager.add_scrap(scrap_delta)
-	elif scrap_delta < 0:
-		RunManager.spend_scrap(mini(-scrap_delta, RunManager.get_scrap()))
-
-	if hp_delta > 0:
-		RunManager.heal(hp_delta)
-	elif hp_delta < 0:
-		RunManager.apply_damage(-hp_delta)
-
-	if not card_pool.is_empty():
-		var available := RunManager.filter_ownable_cards(card_pool)
-		if not available.is_empty():
-			var card : CardResource = available[randi() % available.size()]
-			RunManager.add_card(card)
-
-	if removes_random_card:
-		var deck := RunManager.get_deck()
-		if not deck.is_empty():
-			var card : CardResource = deck[randi() % deck.size()]
-			RunManager.remove_card(card)
 
 func _on_continue_pressed() -> void:
 	CombatSceneTransitions.go_to_map()

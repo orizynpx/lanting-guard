@@ -19,9 +19,15 @@
 [ext_resource type="Resource" path="res://levels/run/modules/tandon_air.tres" id="25_mod"]
 [ext_resource type="Resource" path="res://levels/run/modules/recycling_bin.tres" id="26_mod"]
 [ext_resource type="Resource" path="res://levels/run/modules/pasta_termal.tres" id="27_mod"]
+[ext_resource type="Script" path="res://levels/resources/event_resource.gd" id="30_evdef"]
+[ext_resource type="Resource" path="res://levels/resources/events/sekawanan_ikan.tres" id="31_ev"]
+[ext_resource type="Resource" path="res://levels/resources/events/kuli_nganggur.tres" id="32_ev"]
+[ext_resource type="Resource" path="res://levels/resources/events/anak_anak_pengumpul_rongsokan.tres" id="33_ev"]
+[ext_resource type="Resource" path="res://levels/resources/events/peracik_jamu.tres" id="34_ev"]
 
 [resource]
 script = ExtResource("1_q5xdy")
 starting_deck = Array[ExtResource("2_o1gm6")]([ExtResource("9_isbvc"), ExtResource("4_bnqko"), ExtResource("8_dlkas"), ExtResource("6_8k62b"), ExtResource("6_8k62b"), ExtResource("12_ububan")])
 stages = Array[ExtResource("10_stagedef")]([ExtResource("11_easya")])
 module_pool = Array[ExtResource("20_moddef")]([ExtResource("21_mod"), ExtResource("22_mod"), ExtResource("23_mod"), ExtResource("24_mod"), ExtResource("25_mod"), ExtResource("26_mod"), ExtResource("27_mod")])
+event_pool = Array[ExtResource("30_evdef")]([ExtResource("31_ev"), ExtResource("32_ev"), ExtResource("33_ev"), ExtResource("34_ev")])

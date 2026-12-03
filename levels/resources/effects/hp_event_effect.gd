@@ -6,3 +6,9 @@ extends EventEffect
 
 func describe() -> String:
 	return "%+d HP" % amount
+
+func apply() -> void:
+	if amount > 0:
+		RunManager.heal(amount)
+	elif amount < 0:
+		RunManager.apply_damage(mini(-amount, RunManager.get_hp() - 1))

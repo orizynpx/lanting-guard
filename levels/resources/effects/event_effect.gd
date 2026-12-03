@@ -5,3 +5,10 @@ extends Resource
 ## Text shown under the option, e.g. "-10 HP".
 func describe() -> String:
 	return ""
+
+## False if the option cannot be chosen now (e.g. not enough Rongsokan).
+func can_apply() -> bool:
+	return true
+
+func apply() -> void:
+	pass
