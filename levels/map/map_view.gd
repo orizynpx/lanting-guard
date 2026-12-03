@@ -136,7 +136,7 @@ func _redraw_lines(reachable : Array, visited : Array) -> void:
 				"from": from_pos,
 				"to": to_pos,
 				"color": available_line_color if is_hot else line_color,
-				"width": line_width,
+				"width": line_width + (2.0 if is_hot else 0.0),
 			})
 	content.set_lines(lines)
 

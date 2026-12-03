@@ -6,8 +6,21 @@ const AVAILABLE_COLOR := Color(1, 1, 1, 1)
 const CURRENT_COLOR := Color(1.0, 0.95, 0.55, 1.0)
 const VISITED_COLOR := Color(0.6, 0.6, 0.6, 1.0)
 const LOCKED_COLOR := Color(1, 1, 1, 0.35)
-const TRIANGLE_COLOR := Color(0.85, 0.25, 0.2, 0.9)
-const WAVE_COLOR := Color(0.55, 0.8, 1.0, 1.0)
+## Pixel art palette taken from the map and HUD icons, so the drawn shapes sit with the sprites.
+const OUTLINE_COLOR := Color8(20, 16, 19)
+const TRIANGLE_COLOR := Color8(223, 62, 35)
+const TRIANGLE_SHADE := Color8(115, 23, 45)
+const TRIANGLE_LIGHT := Color8(240, 120, 80)
+const WAVE_COLOR := Color8(139, 190, 230)
+const WAVE_SHADOW := Color8(20, 16, 19, 150)
+## Screen px per art pixel on the map: the 12 px icons are drawn at 48 px (x4).
+const PX := 4.0
+## Pencemaran Besar backdrop: 17x15 art px warning triangle (outline, fill, light edge, shaded base).
+const TRIANGLE_SIZE := Vector2i(17, 15)
+## One wave line, 9x2 art px ('#' = pixel).
+const WAVE_ROWS := [".##...##.", "#..#.#..#"]
+
+static var _triangle_texture : ImageTexture
 ## Combat modifier badge in the top-right corner of a Pencemaran Besar node (12 px icon, x2).
 const MODIFIER_BADGE_SCALE := 2.0
 
@@ -84,20 +97,56 @@ func set_state(is_available : bool, is_visited : bool, is_current : bool) -> voi
 	else:
 		modulate = LOCKED_COLOR
 
-## Drawn behind the icon (children are drawn after this).
+## Drawn behind the icon (children are drawn after this). Everything snaps to the PX grid, no
+## anti-aliasing, so the shapes read as pixel art next to the sprites.
 func _draw() -> void:
-	var center := size * 0.5
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if node_type == MapGenerator.NodeType.ELITE:
-		var r := minf(size.x, size.y) * 0.55
-		draw_colored_polygon(PackedVector2Array([
-			center + Vector2(0, -r),
-			center + Vector2(r * 0.95, r * 0.7),
-			center + Vector2(-r * 0.95, r * 0.7),
-		]), TRIANGLE_COLOR)
+		var tex := _triangle()
+		var tri_size := Vector2(TRIANGLE_SIZE) * PX
+		var top_left := ((size - tri_size) * 0.5 / PX).floor() * PX + Vector2(0, PX)
+		draw_texture_rect(tex, Rect2(top_left, tri_size), false)
+	# Wave lines stacked above the icon, one per wave.
+	var wave_width := float(WAVE_ROWS[0].length()) * PX
+	var left := floorf((size.x - wave_width) * 0.5 / PX) * PX
 	for i in _wave_count:
-		var y := size.y * 0.15 + i * 6.0
-		var points := PackedVector2Array()
-		for step in 9:
-			var x := size.x * 0.1 + step * size.x * 0.1
-			points.append(Vector2(x, y + sin(step * 1.6) * 2.0))
-		draw_polyline(points, WAVE_COLOR, 2.0)
+		var top := -PX * (3.0 * (_wave_count - i)) + PX
+		_draw_pixels(WAVE_ROWS, Vector2(left, top + PX), WAVE_SHADOW)
+		_draw_pixels(WAVE_ROWS, Vector2(left, top), WAVE_COLOR)
+
+func _draw_pixels(rows : Array, origin : Vector2, color : Color) -> void:
+	for y in rows.size():
+		var row : String = rows[y]
+		for x in row.length():
+			if row[x] == "#":
+				draw_rect(Rect2(origin + Vector2(x, y) * PX, Vector2(PX, PX)), color)
+
+## Built once: a 17x15 triangle with a dark outline, light left edge and shaded bottom rows.
+static func _triangle() -> ImageTexture:
+	if _triangle_texture:
+		return _triangle_texture
+	var w := TRIANGLE_SIZE.x
+	var h := TRIANGLE_SIZE.y
+	var image := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+	var mid := w / 2
+	var inside := func(x : int, y : int) -> bool:
+		if y < 0 or y >= h:
+			return false
+		var half := int(round(float(y) * float(mid) / float(h - 1)))
+		return absi(x - mid) <= half
+	for y in h:
+		for x in w:
+			if not inside.call(x, y):
+				continue
+			var edge : bool = not inside.call(x - 1, y) or not inside.call(x + 1, y) \
+				or not inside.call(x, y - 1) or y == h - 1
+			var color := TRIANGLE_COLOR
+			if edge:
+				color = OUTLINE_COLOR
+			elif not inside.call(x - 2, y) or not inside.call(x, y - 2):
+				color = TRIANGLE_LIGHT
+			elif y >= h - 4:
+				color = TRIANGLE_SHADE
+			image.set_pixel(x, y, color)
+	_triangle_texture = ImageTexture.create_from_image(image)
+	return _triangle_texture
