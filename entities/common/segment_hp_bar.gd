@@ -34,6 +34,9 @@ const HEIGHT := 3
 const BOTTOM_GAP := 2
 
 var style : Style = Style.BOAT
+## Sampah Tebal: the last `bonus` segments are extra HP from the modifier and are tinted grey.
+var bonus : int = 0
+const BONUS_TINT := Color(0.62, 0.66, 0.78)
 var _world : ECSWorld
 var _entity_id := -1
 var _current := -1
@@ -80,11 +83,12 @@ func _draw() -> void:
 		return
 	for i in count:
 		var is_filled := i < filled
+		var tint := BONUS_TINT if is_filled and i >= count - bonus else Color.WHITE
 		if i == 0:
-			draw_texture(_piece("left", is_filled), Vector2(x, y))
+			draw_texture(_piece("left", is_filled), Vector2(x, y), tint)
 		else:
 			var px := x + LEFT_WIDTH + SEGMENT_WIDTH * (i - 1)
-			draw_texture(_piece("right" if i == count - 1 else "middle", is_filled), Vector2(px, y))
+			draw_texture(_piece("right" if i == count - 1 else "middle", is_filled), Vector2(px, y), tint)
 
 func _piece(part : String, is_filled : bool) -> Texture2D:
 	return FILLED[style][part] if is_filled else EMPTY[part]
