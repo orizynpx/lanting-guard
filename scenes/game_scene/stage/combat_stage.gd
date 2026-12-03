@@ -165,6 +165,8 @@ func _build_controllers() -> void:
 	
 	_energy = EnergyEconomy.new()
 	_energy.energy_changed.connect(_hud_show_energy)
+	_energy.overflow_changed.connect(func(value : int, capacity : int) -> void: _hud.show_overflow(value, capacity))
+	_energy.overflow_bonus_slots.connect(func(amount : int) -> void: _slots.add_bonus(amount))
 
 	_slots = SlotEconomy.new()
 	_slots.slots_changed.connect(_hud_show_slots)

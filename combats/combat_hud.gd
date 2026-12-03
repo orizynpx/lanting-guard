@@ -9,6 +9,8 @@ var _energy_label: Label
 var _slot_label : Label
 var _phase_label : Label
 var _phase_button : Button
+var _overflow : int = 0
+var _last_energy : Vector2i = Vector2i.ZERO
 
 func _init(
 	health_label : Label,
@@ -41,9 +43,21 @@ func show_wave(wave : int, total_waves : int) -> void:
 func show_scrap(amount : int) -> void:
 	_scrap_label.text = "Scrap: %d" % amount
 
-func show_energy(current: int, max_energy : int) -> void:
-	if _energy_label:
-		_energy_label.text = "Energy: %d/%d" % [current, max_energy]
+func show_energy(current : int, max_energy : int) -> void:
+	_last_energy = Vector2i(current, max_energy)
+	_refresh_energy()
+
+func show_overflow(value : int, _capacity : int) -> void:
+	_overflow = value
+	_refresh_energy()
+
+func _refresh_energy() -> void:
+	if _energy_label == null:
+		return
+	var text := "Energi: %d/%d" % [_last_energy.x, _last_energy.y]
+	if _overflow > 0:
+		text += " (+%d)" % _overflow
+	_energy_label.text = text
 
 func show_phase(phase : int) -> void:
 	if phase == CombatPhaseController.Phase.PREPARATION:

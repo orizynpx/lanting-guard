@@ -31,3 +31,8 @@ func lose(cost : int) -> void:
 	used_slots = maxi(0, used_slots - cost)
 	max_slots = maxi(0, max_slots - cost)
 	slots_changed.emit(used_slots, max_slots)
+
+## Temporary extra slots until the combat ends (Overflow, Overclocking).
+func add_bonus(amount : int) -> void:
+	max_slots += amount
+	slots_changed.emit(used_slots, max_slots)
