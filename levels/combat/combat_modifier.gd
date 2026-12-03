@@ -22,6 +22,17 @@ const DESCRIPTIONS := {
 	Kind.HAMA_BERLEBIHAN: "Sebagian sampah datang terbungkus perisai eceng gondok.",
 }
 
+## 12x12 icons. Sungai Sempit has no icon yet: it shows its name only.
+const ICONS := {
+	Kind.SAMPAH_TEBAL: preload("res://assets/sprites/maps/node_modifier/SampahTebal.png"),
+	Kind.ALIRAN_DERAS: preload("res://assets/sprites/maps/node_modifier/AliranDeras.png"),
+	Kind.LEBIH_BANYAK_ARUS: preload("res://assets/sprites/maps/node_modifier/LebihBanyakArus.png"),
+	Kind.HAMA_BERLEBIHAN: preload("res://assets/sprites/maps/node_modifier/HamaBerlebihan.png"),
+}
+
+static func icon(kind : int) -> Texture2D:
+	return ICONS.get(kind)
+
 ## Every kind a Pencemaran Besar can roll.
 static func rollable() -> Array[int]:
 	return [Kind.SAMPAH_TEBAL, Kind.ALIRAN_DERAS, Kind.LEBIH_BANYAK_ARUS, Kind.SUNGAI_SEMPIT, Kind.HAMA_BERLEBIHAN]

@@ -553,11 +553,18 @@ func _build_wave_tracker() -> void:
 		chip.theme_type_variation = &"PanelDark"
 		chip.custom_minimum_size = Vector2(0, 12 * PixelArt.SCALE)
 		chip.size_flags_vertical = Control.SIZE_SHRINK_END
+		var row := HBoxContainer.new()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation", PixelArt.SCALE)
+		chip.add_child(row)
+		var modifier_icon := CombatModifier.icon(_setup.modifier)
+		if modifier_icon:
+			row.add_child(PixelArt.make_rect(modifier_icon, modifier_icon.get_size() * PixelArt.SCALE))
 		var label := Label.new()
 		label.theme_type_variation = &"LabelSmall"
 		label.text = CombatModifier.LABELS[_setup.modifier]
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		chip.add_child(label)
+		row.add_child(label)
 		_wave_tracker.add_child(chip)
 		Tooltips.attach(chip, { "title": CombatModifier.LABELS[_setup.modifier], "body": CombatModifier.DESCRIPTIONS[_setup.modifier] })
 	_place_wave_tracker.call_deferred()

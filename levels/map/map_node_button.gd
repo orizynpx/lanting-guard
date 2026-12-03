@@ -8,6 +8,8 @@ const VISITED_COLOR := Color(0.6, 0.6, 0.6, 1.0)
 const LOCKED_COLOR := Color(1, 1, 1, 0.35)
 const TRIANGLE_COLOR := Color(0.85, 0.25, 0.2, 0.9)
 const WAVE_COLOR := Color(0.55, 0.8, 1.0, 1.0)
+## Combat modifier badge in the top-right corner of a Pencemaran Besar node (12 px icon, x2).
+const MODIFIER_BADGE_SCALE := 2.0
 
 const ICON_TEXTURES := {
 	MapGenerator.NodeType.COMBAT: preload("res://assets/sprites/ui/hud/icon_trash_bag.png"),
@@ -24,6 +26,7 @@ const ICON_TEXTURES := {
 
 var node_type : int = 0
 var _wave_count : int = 0
+var _modifier_badge : TextureRect
 
 func setup(type : int, info : Dictionary = {}) -> void:
 	node_type = type
@@ -41,6 +44,7 @@ func setup(type : int, info : Dictionary = {}) -> void:
 	# Touch-friendly tooltip (hover or tap) instead of the desktop-only tooltip_text.
 	tooltip_text = ""
 	Tooltips.attach(self, { "title": MapGenerator.node_type_label(type), "body": "\n".join(lines) })
+	_show_modifier_badge(CombatModifier.icon(modifier))
 	if icon_rect:
 		icon_rect.texture = ICON_TEXTURES.get(type)
 		# Whole-number scale keeps the pixel art crisp; the boss icon is drawn larger.
@@ -49,6 +53,25 @@ func setup(type : int, info : Dictionary = {}) -> void:
 			var room := 64.0 if type == MapGenerator.NodeType.BOSS else 48.0
 			icon_rect.custom_minimum_size = tex_size * maxf(1.0, floorf(room / maxf(tex_size.x, tex_size.y)))
 	queue_redraw()
+
+func _show_modifier_badge(texture : Texture2D) -> void:
+	if _modifier_badge:
+		_modifier_badge.queue_free()
+		_modifier_badge = null
+	if texture == null:
+		return
+	_modifier_badge = TextureRect.new()
+	_modifier_badge.texture = texture
+	_modifier_badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_modifier_badge.stretch_mode = TextureRect.STRETCH_SCALE
+	_modifier_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_modifier_badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_modifier_badge.size = texture.get_size() * MODIFIER_BADGE_SCALE
+	_modifier_badge.position = Vector2(size.x - _modifier_badge.size.x * 0.6, -_modifier_badge.size.y * 0.4)
+	add_child(_modifier_badge)
+	resized.connect(func() -> void:
+		if is_instance_valid(_modifier_badge):
+			_modifier_badge.position = Vector2(size.x - _modifier_badge.size.x * 0.6, -_modifier_badge.size.y * 0.4))
 
 func set_state(is_available : bool, is_visited : bool, is_current : bool) -> void:
 	disabled = not is_available
