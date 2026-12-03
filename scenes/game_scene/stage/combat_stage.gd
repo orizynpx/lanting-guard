@@ -37,6 +37,8 @@ signal level_changed(level_path : String)
 @onready var world_viewport_container : SubViewportContainer = %WorldViewportContainer
 @onready var world_node : Node2D = %World
 @onready var speed_button : Button = %SpeedButton
+@onready var pause_button : Button = %PauseButton
+@onready var trash_preview_panel : TrashPreviewPanel = %TrashPreviewPanel
 
 var world := ECSWorld.new()
 var systems : Array[ECSSystem] = []
@@ -60,6 +62,7 @@ var _slots : SlotEconomy
 var _hud : CombatHud
 var _reward : RewardCoordinator
 var _speed : GameSpeedController
+var _tap : CardTapSelection
 
 func _ready() -> void:
 	_setup = _build_setup()
@@ -198,9 +201,14 @@ func _build_controllers() -> void:
 	
 	_hud.set_modifier(_setup.modifier)
 
+	_tap = CardTapSelection.new()
+	pause_button.pressed.connect(_on_pause_pressed)
+	SafeArea.changed.connect(_on_safe_area_changed)
+	_on_safe_area_changed(SafeArea.mirrored)
+
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
-	speed_button.pressed.connect(_speed.cycle)
+	speed_button.pressed.connect(_on_speed_button_pressed)
 	_speed.reset()
 
 ## Energi, slot and scrap start from the run's stats (or the test config when run with F6).
@@ -238,6 +246,9 @@ func _unhandled_input(event : InputEvent) -> void:
 			if _card_play.has_pending():
 				_card_play.handle_pending_press(_screen_to_world(event.global_position))
 				return
+			if _tap.has_selection():
+				_play_selected_card(event.global_position)
+				return
 			_selection.handle_press(_screen_to_world(event.global_position))
 		else:
 			_selection.handle_release(_screen_to_world(event.global_position))
@@ -247,6 +258,9 @@ func _unhandled_input(event : InputEvent) -> void:
 		if event.pressed:
 			if _card_play.has_pending():
 				_card_play.handle_pending_press(_screen_to_world(event.position))
+				return
+			if _tap.has_selection():
+				_play_selected_card(event.position)
 				return
 			_selection.handle_press(_screen_to_world(event.position))
 		else:
@@ -258,11 +272,15 @@ func _unhandled_input(event : InputEvent) -> void:
 
 func _screen_to_world(pos : Vector2) -> Vector2:
 	var scale := Vector2(world_viewport.size) / world_viewport_container.size
-	return (pos - world_viewport_container.global_position) * scale
+	return (pos - world_viewport_container.global_position) * scale - world_node.position
 
 func _world_to_screen(pos : Vector2) -> Vector2:
 	var scale := world_viewport_container.size / Vector2(world_viewport.size)
-	return pos * scale + world_viewport_container.global_position
+	return (pos + world_node.position) * scale + world_viewport_container.global_position
+
+## Camera hole on the right: move the whole river 8 px left so it clears the 16 px right padding.
+func _on_safe_area_changed(mirrored : bool) -> void:
+	world_node.position.x = -float(SafeArea.PAD_LEFT - SafeArea.PAD_RIGHT) if mirrored else 0.0
 ## Phase
 
 func _on_phase_button_pressed() -> void:
@@ -270,6 +288,12 @@ func _on_phase_button_pressed() -> void:
 
 func _apply_phase(phase : int) -> void:
 	_hud.show_phase(phase)
+	_tap.clear()
+	if phase == CombatPhaseController.Phase.PREPARATION:
+		_speed.reset()
+	else:
+		trash_preview_panel.visible = false
+	_update_speed_button()
 	if phase == CombatPhaseController.Phase.PREPARATION:
 		_card_play.cancel_pending()
 		_unit_placement.clear_summons()
@@ -294,9 +318,24 @@ func _apply_phase(phase : int) -> void:
 ## Card plays
 
 func _on_card_play_requested(card : CardResource, drop_global_position : Vector2, card_ui : CardUI) -> void:
+	if _tap.is_tap(drop_global_position):
+		hand_ui.cancel_play(card_ui)
+		_range_preview.hide_range()
+		drop_preview.finish()
+		_tap.toggle(card, card_ui)
+		return
+	_tap.clear()
 	_card_play.handle_play(card, _screen_to_world(drop_global_position), card_ui)
 
+## Tap -> tap: plays the selected hand card at the tapped spot (same rules as a drag).
+func _play_selected_card(screen_position : Vector2) -> void:
+	var card := _tap.card()
+	var card_ui := _tap.card_ui()
+	_tap.clear()
+	_card_play.handle_play(card, _screen_to_world(screen_position), card_ui)
+
 func _on_card_drag_started(card : CardResource, global_position : Vector2) -> void:
+	_tap.drag_started(global_position)
 	if card.type == CardResource.CardType.UNIT:
 		_update_unit_card_preview(card, global_position)
 		return
@@ -387,8 +426,28 @@ func _hud_show_slots(used: int, max_slot: int):
 func _on_deck_label_pressed() -> void:
 	deck_view_ui.show_cards(_deck.get_all_cards())
 
-func _on_speed_changed(multiplier : float) -> void:
-	speed_button.text = "%dx" % int(multiplier)
+func _on_speed_changed(_multiplier : float) -> void:
+	_update_speed_button()
+
+## Preparation: shows the coming wave. Combat: cycles the speed.
+func _on_speed_button_pressed() -> void:
+	if _phase_controller.is_preparation():
+		var wave := _wave_spawner.upcoming_wave()
+		trash_preview_panel.show_wave(_wave_spawner.current_wave + 1, wave.trash_kinds() if wave else [])
+	else:
+		_speed.cycle()
+
+func _update_speed_button() -> void:
+	if _phase_controller == null or _speed == null:
+		return
+	speed_button.text = "Lihat Sampah" if _phase_controller.is_preparation() else "%dx" % int(_speed.current())
+
+## The template's PauseMenuController opens its menu on ui_cancel; the button sends the same action.
+func _on_pause_pressed() -> void:
+	var event := InputEventAction.new()
+	event.action = "ui_cancel"
+	event.pressed = true
+	Input.parse_input_event(event)
 
 ## Scene transitions
 
