@@ -139,9 +139,20 @@ func _spawn_grid_visuals() -> void:
 		stone_entity.setup(world, _grid, stone)
 
 func _build_setup() -> CombatSetup:
-	for problem in test_stage.validate():
+	var stage := test_stage
+	var modifier := int(test_modifier)
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	if RunManager.has_active_run():
+		var info := RunManager.get_current_node()
+		var path : String = info.get("stage", "")
+		if not path.is_empty():
+			stage = load(path)
+			modifier = int(info.get("modifier", CombatModifier.Kind.NONE))
+			rng.seed = RunManager.get_map_seed() + hash(RunManager.get_current_node_id())
+	for problem in stage.validate():
 		push_warning(problem)
-	return CombatSetup.from_stage(test_stage, test_modifier)
+	return CombatSetup.from_stage(stage, modifier, rng)
 
 func _build_controllers() -> void:
 	_phase_controller = CombatPhaseController.new()
@@ -186,6 +197,8 @@ func _build_controllers() -> void:
 	_reward.victory_confirmed.connect(func(path : String) -> void: level_won.emit(path))
 	_init_economies()
 	
+	_hud.set_modifier(_setup.modifier)
+
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
 	speed_button.pressed.connect(_speed.cycle)
@@ -319,8 +332,22 @@ func _on_all_waves_cleared() -> void:
 		return
 	_game_over = true
 	_speed.reset()
+	if _setup.is_boss():
+		_win_run()
+		return
 	_scrap.collect(_setup.scrap_reward)
-	_reward.show_victory_reward(reward_card_pool)
+	_reward.show_victory_reward(_reward_category(), _setup.scrap_reward)
+
+## Pencemaran Besar gives a jukung, Pencemaran an item.
+func _reward_category() -> int:
+	if RunManager.has_active_run() and int(RunManager.get_current_node().get("type", -1)) == MapGenerator.NodeType.ELITE:
+		return CombatStageDefinition.Category.PENCEMARAN_BESAR
+	return CombatStageDefinition.Category.PENCEMARAN
+
+func _win_run() -> void:
+	RunManager.end_run()
+	GameState.reset()
+	CombatSceneTransitions.go_to_victory()
 
 ## Entity lifecycle
 

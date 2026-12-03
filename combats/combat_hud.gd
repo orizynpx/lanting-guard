@@ -10,6 +10,7 @@ var _slot_label : Label
 var _phase_label : Label
 var _phase_button : Button
 var _overflow : int = 0
+var _wave_suffix : String = ""
 var _last_energy : Vector2i = Vector2i.ZERO
 
 func _init(
@@ -38,7 +39,10 @@ func show_deck(draw_count : int, discard_count : int) -> void:
 	_deck_label.text = "Deck: %d  Discard: %d" % [draw_count, discard_count]
 
 func show_wave(wave : int, total_waves : int) -> void:
-	_wave_label.text = "Wave %d / %d" % [wave, total_waves]
+	_wave_label.text = "Gelombang %d / %d%s" % [wave, total_waves, _wave_suffix]
+
+func set_modifier(kind : int) -> void:
+	_wave_suffix = "" if kind == CombatModifier.Kind.NONE else "  ·  %s" % CombatModifier.LABELS[kind]
 
 func show_scrap(amount : int) -> void:
 	_scrap_label.text = "Scrap: %d" % amount
