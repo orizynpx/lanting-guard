@@ -18,6 +18,7 @@ signal level_changed(level_path : String)
 @export var reward_card_pool : Array[CardResource] = []
 @export var stone_cells : Array[Vector2i] = [Vector2i(7, 0)]
 @export var grid_origin : Vector2 = Vector2(100, 32)
+@export var victory_scrap : int = 25
 
 ## Deck used when this scene runs without an active run (e.g. F6 testing).
 @export var test_run_config : RunConfig = preload("res://levels/run/default_run_config.tres")
@@ -164,7 +165,6 @@ func _build_controllers() -> void:
 
 	_lifecycle = EntityLifecycleHandler.new(world, _player_id, _deck, _unit_placement, _selection, _slots)
 	_lifecycle.player_died.connect(_on_player_died)
-	_lifecycle.scrap_awarded.connect(_on_scrap_awarded)
 	_selection.unit_retracted.connect(_lifecycle.retract_unit)
 
 	_hud = CombatHud.new(health_label, deck_label, wave_label, scrap_label, energy_label, slot_label, phase_label, phase_button)
@@ -283,6 +283,7 @@ func _on_all_waves_cleared() -> void:
 		return
 	_game_over = true
 	_speed.reset()
+	_scrap.collect(victory_scrap)
 	_reward.show_victory_reward(reward_card_pool)
 
 ## Entity lifecycle
@@ -293,9 +294,6 @@ func _on_player_died() -> void:
 	_game_over = true
 	_speed.reset()
 	call_deferred("emit_signal", "level_lost")
-
-func _on_scrap_awarded(amount : int) -> void:
-	_scrap.collect(amount)
 
 ## HUD
 
