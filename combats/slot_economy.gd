@@ -7,6 +7,8 @@ const DEFAULT_MAX_SLOTS : int = 5
 
 var max_slots : int = DEFAULT_MAX_SLOTS
 var used_slots : int = 0
+## Pasta Termal: sunk jukung that do not lock their slots this combat.
+var protected_losses : int = 0
 
 func initialize(starting_max_slots : int = DEFAULT_MAX_SLOTS) -> void:
 	max_slots = starting_max_slots
@@ -27,7 +29,12 @@ func release(cost : int) -> void:
 	used_slots = maxi(0, used_slots - cost)
 	slots_changed.emit(used_slots, max_slots)
 
+## A jukung sank: its slots stay locked until the combat ends, unless Pasta Termal protects it.
 func lose(cost : int) -> void:
+	if protected_losses > 0:
+		protected_losses -= 1
+		release(cost)
+		return
 	used_slots = maxi(0, used_slots - cost)
 	max_slots = maxi(0, max_slots - cost)
 	slots_changed.emit(used_slots, max_slots)

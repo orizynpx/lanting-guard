@@ -196,7 +196,8 @@ func _init_economies() -> void:
 	_scrap.initialize()
 	if RunManager.has_active_run():
 		_energy.initialize(RunManager.get_max_energy(), RunManager.get_wave_energy(), RunManager.get_energy_regen_seconds())
-		_slots.initialize(RunManager.get_max_slots())
+		_slots.initialize(RunManager.get_max_slots() + RunManager.take_next_combat_bonus_slots())
+		_slots.protected_losses = RunManager.module_value(HouseModuleDefinition.Effect.THERMAL_PASTE)
 	else:
 		_energy.initialize(test_run_config.starting_max_energy, test_run_config.starting_wave_energy, test_run_config.energy_regen_seconds)
 		_slots.initialize(test_run_config.starting_max_slots)
