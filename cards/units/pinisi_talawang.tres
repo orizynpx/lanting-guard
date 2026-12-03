@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardResource" format=3]
+
+[ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="2_cardreso"]
+
+[resource]
+script = ExtResource("2_cardreso")
+card_name = "Pinisi Talawang"
+card_id = "pinisi_talawang"
+type = 1
+description = ""
+shop_price = 60
+unit_scene = ExtResource("3_o7e7e")
+unit_max_health = 15
+unit_slot_cost = 2
+unit_attack_damage = 1
+unit_attack_pattern = ".JX"
+unit_attack_cooldown = 2.0
+unit_target_mode = 0
+unit_projectile = 0

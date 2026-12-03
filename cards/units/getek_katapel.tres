@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardResource" format=3]
+
+[ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="2_cardreso"]
+
+[resource]
+script = ExtResource("2_cardreso")
+card_name = "Getek Katapel"
+card_id = "getek_katapel"
+type = 1
+description = "Attack is lobbed (like a catapult), so does not fire in a straight line"
+shop_price = 60
+unit_scene = ExtResource("3_o7e7e")
+unit_max_health = 2
+unit_slot_cost = 4
+unit_attack_damage = 3
+unit_attack_pattern = ".XXX
+.XXXX
+.JXXXX
+.XXXX
+.XXX"
+unit_attack_cooldown = 4.0
+unit_target_mode = 1
+unit_projectile = 1
