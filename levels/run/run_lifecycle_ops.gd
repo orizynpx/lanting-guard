@@ -12,6 +12,8 @@ static func start_new_run(state : RunManager, config : RunConfig, run_seed : int
 	state.wave_energy = config.starting_wave_energy
 	state.energy_regen_seconds = config.energy_regen_seconds
 	state.max_slots = config.starting_max_slots
+	state.modules = []
+	state.next_combat_bonus_slots = 0
 	state.map_seed = run_seed if run_seed != -1 else randi()
 	state.map_data = MapGenerator.generate(state.map_seed)
 	state.current_node_id = ""
@@ -32,6 +34,8 @@ static func clear(state : RunManager) -> void:
 	state.wave_energy = 0
 	state.energy_regen_seconds = 0.0
 	state.max_slots = 0
+	state.modules = []
+	state.next_combat_bonus_slots = 0
 	state.map_data = {}
 	state.current_node_id = ""
 	state.visited_node_ids = []

@@ -14,6 +14,9 @@ const FILE_PATH : String = "res://levels/run/run_manager.gd"
 @export var wave_energy : int = 2
 @export var energy_regen_seconds : float = 4.0
 @export var max_slots : int = 5
+@export var modules : Array[HouseModuleDefinition] = []
+## Dermaga Overclocking: extra Slot Jukung for the next combat only.
+@export var next_combat_bonus_slots : int = 0
 
 @export var map_data : Dictionary = {}
 @export var current_node_id : String = ""
@@ -94,6 +97,44 @@ static func get_energy_regen_seconds() -> float:
 
 static func get_max_slots() -> int:
 	return _state().max_slots
+
+## House modules
+
+static func get_modules() -> Array[HouseModuleDefinition]:
+	return _state().modules
+
+static func owns_module(module_id : String) -> bool:
+	return RunModuleOps.owns(_state(), module_id)
+
+static func add_module(module : HouseModuleDefinition) -> bool:
+	var result := RunModuleOps.add(_state(), module)
+	if result:
+		GlobalState.save()
+	return result
+
+## Sum of `value` of every owned module with this effect (0 if none).
+static func module_value(effect : HouseModuleDefinition.Effect) -> int:
+	return RunModuleOps.total_value(_state(), effect)
+
+static func filter_unowned_modules(pool : Array[HouseModuleDefinition]) -> Array[HouseModuleDefinition]:
+	var result : Array[HouseModuleDefinition] = []
+	for module in pool:
+		if module and not owns_module(module.module_id):
+			result.append(module)
+	return result
+
+## Overclocking
+
+static func add_next_combat_bonus_slots(amount : int) -> void:
+	_state().next_combat_bonus_slots += amount
+	GlobalState.save()
+
+## Returns the bonus and clears it (called once when a combat starts).
+static func take_next_combat_bonus_slots() -> int:
+	var amount := _state().next_combat_bonus_slots
+	_state().next_combat_bonus_slots = 0
+	GlobalState.save()
+	return amount
 
 ## Deck
 

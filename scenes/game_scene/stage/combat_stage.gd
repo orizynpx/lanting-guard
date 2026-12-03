@@ -165,6 +165,8 @@ func _build_controllers() -> void:
 	
 	_energy = EnergyEconomy.new()
 	_energy.energy_changed.connect(_hud_show_energy)
+	_energy.overflow_changed.connect(func(value : int, capacity : int) -> void: _hud.show_overflow(value, capacity))
+	_energy.overflow_bonus_slots.connect(func(amount : int) -> void: _slots.add_bonus(amount))
 
 	_slots = SlotEconomy.new()
 	_slots.slots_changed.connect(_hud_show_slots)
@@ -194,7 +196,8 @@ func _init_economies() -> void:
 	_scrap.initialize()
 	if RunManager.has_active_run():
 		_energy.initialize(RunManager.get_max_energy(), RunManager.get_wave_energy(), RunManager.get_energy_regen_seconds())
-		_slots.initialize(RunManager.get_max_slots())
+		_slots.initialize(RunManager.get_max_slots() + RunManager.take_next_combat_bonus_slots())
+		_slots.protected_losses = RunManager.module_value(HouseModuleDefinition.Effect.THERMAL_PASTE)
 	else:
 		_energy.initialize(test_run_config.starting_max_energy, test_run_config.starting_wave_energy, test_run_config.energy_regen_seconds)
 		_slots.initialize(test_run_config.starting_max_slots)
