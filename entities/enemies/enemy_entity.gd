@@ -6,18 +6,18 @@ extends ECSEntity
 const SPRITE_OFFSET := Vector2(0, -4)
 const MARK_Y := -14.0
 const SHIELD_COLOR := Color(0.35, 0.85, 0.35, 1.0)
-## Hama Berlebihan / merged Eceng Gondok: green outline on the sprite while the shield lasts.
-const SHIELD_OUTLINE := preload("res://assets/shaders/sprite_outline.gdshader")
+## Hama Berlebihan / merged Eceng Gondok: the Eceng Gondok sprite floats behind the trash while the
+## shield lasts, so the trash looks tangled in it.
+const HYACINTH_TEXTURE := preload("res://assets/sprites/trash/EcengGondok.png")
 ## Aliran Deras: short streaks trailing behind fast trash.
 const STREAK_COLOR := Color(1, 1, 1, 0.55)
 ## Shield pips (one per remaining shield HP) sit just above the HP bar.
 const PIP_Y := 1.0
 
-static var _shield_material : ShaderMaterial
-
 var definition : TrashDefinition
 var _bob : EntityBob
 var _fast : bool = false
+var _hyacinth : Sprite2D
 var _time : float = 0.0
 
 func setup(ecs_world : ECSWorld, grid : RiverGrid, trash : TrashDefinition, row : int, hp_bonus : int = 0, speed_bonus : float = 0.0) -> void:
@@ -51,22 +51,21 @@ func _process(delta : float) -> void:
 	_time += delta
 	if _bob:
 		$Sprite2D.offset.y = _bob.step(delta)
-	_update_shield_outline()
+	_update_hyacinth()
 	queue_redraw()
 
-func _update_shield_outline() -> void:
+func _update_hyacinth() -> void:
 	if world == null or entity_id == -1:
 		return
 	var shielded := world.has_component(entity_id, HyacinthShieldComponent)
-	var sprite : Sprite2D = $Sprite2D
-	if shielded and sprite.material == null:
-		if _shield_material == null:
-			_shield_material = ShaderMaterial.new()
-			_shield_material.shader = SHIELD_OUTLINE
-			_shield_material.set_shader_parameter("outline_color", SHIELD_COLOR)
-		sprite.material = _shield_material
-	elif not shielded and sprite.material != null:
-		sprite.material = null
+	if shielded and _hyacinth == null:
+		_hyacinth = Sprite2D.new()
+		_hyacinth.texture = HYACINTH_TEXTURE
+		add_child(_hyacinth)
+		move_child(_hyacinth, $Sprite2D.get_index()) # drawn behind the trash
+	if _hyacinth:
+		_hyacinth.visible = shielded
+		_hyacinth.offset = $Sprite2D.offset
 
 func _draw() -> void:
 	if entity_id == -1 or world == null:

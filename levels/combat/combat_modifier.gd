@@ -19,7 +19,7 @@ const DESCRIPTIONS := {
 	Kind.ALIRAN_DERAS: "Arus lebih deras: semua sampah hanyut lebih cepat (ada garis arus di belakangnya).",
 	Kind.LEBIH_BANYAK_ARUS: "Ada satu jalur arus tambahan yang membawa sampah (arus berwarna oranye).",
 	Kind.SUNGAI_SEMPIT: "Sungai menyempit: 2 baris lebih sedikit untuk menempatkan jukung.",
-	Kind.HAMA_BERLEBIHAN: "Setiap sampah ke-3 terbungkus perisai eceng gondok (garis hijau; titik hijau = sisa perisai).",
+	Kind.HAMA_BERLEBIHAN: "Setiap sampah ke-3 terbungkus perisai eceng gondok (terlihat terjerat eceng gondok; titik hijau = sisa perisai).",
 }
 
 ## 12x12 icons. Sungai Sempit has no icon yet: it shows its name only.
