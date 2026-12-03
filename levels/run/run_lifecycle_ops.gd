@@ -15,7 +15,11 @@ static func start_new_run(state : RunManager, config : RunConfig, run_seed : int
 	state.modules = []
 	state.next_combat_bonus_slots = 0
 	state.map_seed = run_seed if run_seed != -1 else randi()
+	state.config_path = config.resource_path
 	state.map_data = MapGenerator.generate(state.map_seed)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = state.map_seed
+	StageAssigner.assign(state.map_data, config, rng)
 	state.current_node_id = ""
 	state.visited_node_ids = []
 	state.floor_index = 0
@@ -41,3 +45,4 @@ static func clear(state : RunManager) -> void:
 	state.visited_node_ids = []
 	state.floor_index = 0
 	state.map_seed = 0
+	state.config_path = ""

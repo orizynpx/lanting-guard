@@ -3,8 +3,10 @@ extends Resource
 
 const STATE_NAME : String = "RunManager"
 const FILE_PATH : String = "res://levels/run/run_manager.gd"
+const DEFAULT_CONFIG_PATH : String = "res://levels/run/default_run_config.tres"
 
 @export var in_progress : bool = false
+@export var config_path : String = ""
 @export var current_hp : int = 0
 @export var max_hp : int = 0
 @export var scrap : int = 0
@@ -184,6 +186,15 @@ static func upgrade_card(card : CardResource) -> CardResource:
 	return result
 
 ## Map progress
+
+## The RunConfig this run started from (pools for rewards, shop and events).
+static func get_config() -> RunConfig:
+	var path := _state().config_path
+	return load(path if not path.is_empty() else DEFAULT_CONFIG_PATH)
+
+## The map node the player is on (empty if none).
+static func get_current_node() -> Dictionary:
+	return _state().map_data.get("nodes", {}).get(_state().current_node_id, {})
 
 static func get_map_data() -> Dictionary:
 	return _state().map_data

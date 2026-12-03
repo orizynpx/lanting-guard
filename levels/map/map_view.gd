@@ -157,8 +157,6 @@ func _on_map_view_node_activated(node_id, node_type) -> void:
 			SceneLoader.load_scene("res://levels/workshop/workshop_stage.tscn")
 		MapGenerator.NodeType.EVENT:
 			SceneLoader.load_scene("res://levels/event/event_stage.tscn")
-		MapGenerator.NodeType.TREASURE:
-			SceneLoader.load_scene("res://levels/event/treasure_stage.tscn")
 
 #func _refresh_hud() -> void:
 	#_hud.show_scrap(RunManager.get_scrap())

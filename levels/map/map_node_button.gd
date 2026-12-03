@@ -12,7 +12,6 @@ const ICON_TEXTURES := {
 	MapGenerator.NodeType.MARKET: preload("res://assets/sprites/ui/map_icon_shop.png"),
 	MapGenerator.NodeType.WORKSHOP: preload("res://assets/sprites/ui/map_icon_port.png"),
 	MapGenerator.NodeType.EVENT: preload("res://assets/sprites/ui/map_icon_event.png"),
-	MapGenerator.NodeType.TREASURE: preload("res://assets/sprites/ui/map_icon_treasure.png"),
 	MapGenerator.NodeType.BOSS: preload("res://assets/sprites/ui/map_icon_boss_battle.png"),
 }
 
