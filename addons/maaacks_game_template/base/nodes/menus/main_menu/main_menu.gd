@@ -133,9 +133,4 @@ func _ensure_run_ready() -> void:
 		return
 
 func _start_fresh_run() -> void:
-	var seed_value = randi()
-	var starting_deck = run_config.starting_deck if run_config else []
-	var starting_hp = run_config.starting_hp if run_config else 100
-	RunManager.start_new_run(starting_deck, starting_hp, seed_value)
-	var map_data = MapGenerator.generate(seed_value)
-	RunManager.set_map_data(map_data)
+	RunManager.start_new_run(run_config)
