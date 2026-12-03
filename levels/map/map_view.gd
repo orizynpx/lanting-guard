@@ -17,6 +17,8 @@ signal node_activated(node_id : String, node_type : int)
 
 @onready var scroll : ScrollContainer = %Scroll
 @onready var content : MapCanvas = %Content
+## Parchment inside the scrolled content, so it moves with the map when the player scrolls.
+@onready var background : NinePatchRect = %Background
 
 var _map_data : Dictionary = {}
 var _positions : Dictionary = {}
@@ -39,7 +41,8 @@ func _ready() -> void:
 func display_map(map_data : Dictionary) -> void:
 	_map_data = map_data
 	for child in content.get_children():
-		child.queue_free()
+		if child != background:
+			child.queue_free()
 	_positions.clear()
 	_buttons.clear()
 
