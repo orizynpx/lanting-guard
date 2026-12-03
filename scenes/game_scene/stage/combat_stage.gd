@@ -171,14 +171,22 @@ func _build_controllers() -> void:
 
 	_reward = RewardCoordinator.new(reward_phase, _deck, next_level_path)
 	_reward.victory_confirmed.connect(func(path : String) -> void: level_won.emit(path))
-	_scrap.initialize()
-	_energy.initialize()
-	_slots.initialize()
+	_init_economies()
 	
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
 	speed_button.pressed.connect(_speed.cycle)
 	_speed.reset()
+
+## Energi, slot and scrap start from the run's stats (or the test config when run with F6).
+func _init_economies() -> void:
+	_scrap.initialize()
+	if RunManager.has_active_run():
+		_energy.initialize(RunManager.get_max_energy(), RunManager.get_wave_energy(), RunManager.get_energy_regen_seconds())
+		_slots.initialize(RunManager.get_max_slots())
+	else:
+		_energy.initialize(test_run_config.starting_max_energy, test_run_config.starting_wave_energy, test_run_config.energy_regen_seconds)
+		_slots.initialize(test_run_config.starting_max_slots)
 
 func _exit_tree() -> void:
 	ProjectMusicController.stop()
