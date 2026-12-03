@@ -1,0 +1,1011 @@
+{
+ "trash": [
+  {
+   "id": "botol_plastik",
+   "name": "Botol Plastik",
+   "max_health": 2,
+   "speed_mult": 1.4,
+   "trait": ""
+  },
+  {
+   "id": "kaleng_soda",
+   "name": "Kaleng Soda",
+   "max_health": 3,
+   "speed_mult": 1.4,
+   "trait": ""
+  },
+  {
+   "id": "trash_bag",
+   "name": "Trash Bag",
+   "max_health": 4,
+   "speed_mult": 1.0,
+   "trait": ""
+  },
+  {
+   "id": "botol_kaca",
+   "name": "Botol Kaca",
+   "max_health": 5,
+   "speed_mult": 0.8,
+   "trait": ""
+  },
+  {
+   "id": "tong_minyak",
+   "name": "Tong Minyak",
+   "max_health": 8,
+   "speed_mult": 0.4,
+   "trait": ""
+  },
+  {
+   "id": "kardus",
+   "name": "Kardus",
+   "max_health": 3,
+   "speed_mult": 1.0,
+   "trait": "energy_drop"
+  },
+  {
+   "id": "ban_mobil",
+   "name": "Ban Mobil",
+   "max_health": 8,
+   "speed_mult": 0.6,
+   "trait": ""
+  },
+  {
+   "id": "aki_mobil",
+   "name": "Aki Mobil",
+   "max_health": 4,
+   "speed_mult": 1.2,
+   "trait": "explode"
+  },
+  {
+   "id": "matras",
+   "name": "Matras",
+   "max_health": 6,
+   "speed_mult": 0.4,
+   "trait": ""
+  },
+  {
+   "id": "styrofoam",
+   "name": "Styrofoam",
+   "max_health": 2,
+   "speed_mult": 1.2,
+   "trait": ""
+  },
+  {
+   "id": "popok_bayi",
+   "name": "Popok Bayi",
+   "max_health": 3,
+   "speed_mult": 0.8,
+   "trait": ""
+  },
+  {
+   "id": "kayu_hanyut",
+   "name": "Kayu Hanyut",
+   "max_health": 8,
+   "speed_mult": 0.4,
+   "trait": ""
+  },
+  {
+   "id": "jaring_ikan_bekas",
+   "name": "Jaring Ikan Bekas",
+   "max_health": 3,
+   "speed_mult": 0.8,
+   "trait": "net"
+  },
+  {
+   "id": "limnoguard_rusak",
+   "name": "LimnoGuard Rusak",
+   "max_health": 8,
+   "speed_mult": 1.4,
+   "trait": "enrage"
+  },
+  {
+   "id": "eceng_gondok",
+   "name": "Eceng Gondok",
+   "max_health": 3,
+   "speed_mult": 1.0,
+   "trait": "water_hyacinth"
+  }
+ ],
+ "jukung": [
+  {
+   "id": "sudur_sumpit",
+   "name": "Sudur Sumpit",
+   "max_health": 4,
+   "slot_cost": 2,
+   "damage": 1,
+   "cooldown": 1.0,
+   "pattern": ".XX\n.JX\n.XX",
+   "target_mode": "SINGLE",
+   "projectile": "STRAIGHT",
+   "description": "",
+   "price": 60,
+   "starter": true
+  },
+  {
+   "id": "patai_parang",
+   "name": "Patai Parang",
+   "max_health": 10,
+   "slot_cost": 1,
+   "damage": 2,
+   "cooldown": 1.5,
+   "pattern": ".JX",
+   "target_mode": "AOE_TILE",
+   "projectile": "STRAIGHT",
+   "description": "",
+   "price": 60,
+   "starter": true
+  },
+  {
+   "id": "tambangan_mandau",
+   "name": "Tambangan Mandau",
+   "max_health": 4,
+   "slot_cost": 3,
+   "damage": 2,
+   "cooldown": 1.0,
+   "pattern": ".XX\nXJXX\n.XX",
+   "target_mode": "SINGLE",
+   "projectile": "STRAIGHT",
+   "description": "",
+   "price": 60,
+   "starter": false
+  },
+  {
+   "id": "tiung_lonjo",
+   "name": "Tiung Lonjo",
+   "max_health": 3,
+   "slot_cost": 3,
+   "damage": 4,
+   "cooldown": 3.0,
+   "pattern": ".XXX\nXJXXX\nXXXX",
+   "target_mode": "SINGLE",
+   "projectile": "STRAIGHT",
+   "description": "",
+   "price": 60,
+   "starter": false
+  },
+  {
+   "id": "getek_katapel",
+   "name": "Getek Katapel",
+   "max_health": 2,
+   "slot_cost": 4,
+   "damage": 3,
+   "cooldown": 4.0,
+   "pattern": ".XXX\n.XXXX\n.JXXXX\n.XXXX\n.XXX",
+   "target_mode": "AOE_TILE",
+   "projectile": "LOB",
+   "description": "Attack is lobbed (like a catapult), so does not fire in a straight line",
+   "price": 60,
+   "starter": false
+  },
+  {
+   "id": "pinisi_talawang",
+   "name": "Pinisi Talawang",
+   "max_health": 15,
+   "slot_cost": 2,
+   "damage": 1,
+   "cooldown": 2.0,
+   "pattern": ".JX",
+   "target_mode": "SINGLE",
+   "projectile": "STRAIGHT",
+   "description": "",
+   "price": 60,
+   "starter": false
+  }
+ ],
+ "items": [
+  {
+   "id": "bola_lumpur",
+   "name": "Bola Lumpur",
+   "energy_cost": 2,
+   "target": "TILE",
+   "effect": "mud_tile",
+   "value": -0.6,
+   "duration": 5.0,
+   "tile_duration": 8.0,
+   "description": "Mengubah satu tile menjadi lumpur, speed mult musuh yang melaluinya -0,6 selama 5 detik",
+   "price": 25,
+   "starter_count": 1,
+   "shop": true
+  },
+  {
+   "id": "lunta",
+   "name": "Lunta",
+   "energy_cost": 2,
+   "target": "TRASH",
+   "effect": "stun",
+   "value": null,
+   "duration": 4.0,
+   "tile_duration": null,
+   "description": "Stun musuh (musuh tidak bisa bergerak)",
+   "price": 25,
+   "starter_count": 2,
+   "shop": true
+  },
+  {
+   "id": "ububan",
+   "name": "Ububan",
+   "energy_cost": 1,
+   "target": "TRASH",
+   "effect": "push",
+   "value": 2.0,
+   "duration": null,
+   "tile_duration": null,
+   "description": "Mendorong (push back) musuh sebesar 2 tile",
+   "price": 25,
+   "starter_count": 1,
+   "shop": true
+  },
+  {
+   "id": "palu",
+   "name": "Palu",
+   "energy_cost": 3,
+   "target": "JUKUNG",
+   "effect": "heal",
+   "value": 2.0,
+   "duration": null,
+   "tile_duration": null,
+   "description": "Heal 2 HP jukung",
+   "price": 20,
+   "starter_count": 0,
+   "shop": true
+  },
+  {
+   "id": "senter",
+   "name": "Senter",
+   "energy_cost": 1,
+   "target": "TRASH",
+   "effect": "mark",
+   "value": 3.0,
+   "duration": 8.0,
+   "tile_duration": null,
+   "description": "Menandai 1 musuh. Jika musuh hancur ketika masih bertanda, pemain mendapat 3 Energi",
+   "price": 25,
+   "starter_count": 0,
+   "shop": true
+  },
+  {
+   "id": "dapra",
+   "name": "Dapra",
+   "energy_cost": 2,
+   "target": "JUKUNG",
+   "effect": "shield",
+   "value": 2.0,
+   "duration": 6.0,
+   "tile_duration": null,
+   "description": "Memberi +2 HP kepada jukung. Jika jukung menerima fatal damage, jukung tidak jadi hancur dan selamat dengan 1 HP",
+   "price": 25,
+   "starter_count": 0,
+   "shop": true
+  },
+  {
+   "id": "dayung",
+   "name": "Dayung",
+   "energy_cost": 2,
+   "target": "JUKUNG",
+   "effect": "move_jukung",
+   "value": 1.0,
+   "duration": null,
+   "tile_duration": null,
+   "description": "Memungkinkan pemain memindahkan satu jukung ke tile kosong di kiri, atas, kanan, ATAU bawahnya (1 tile on each direction)",
+   "price": 25,
+   "starter_count": 0,
+   "shop": true
+  },
+  {
+   "id": "kait_tarik_tambang",
+   "name": "Kait Tarik Tambang",
+   "energy_cost": 1,
+   "target": "TRASH",
+   "effect": "pull",
+   "value": 1.0,
+   "duration": null,
+   "tile_duration": null,
+   "description": "Menarik 1 musuh sehingga menjadi 1 tile lebih dekat",
+   "price": 25,
+   "starter_count": 0,
+   "shop": true
+  },
+  {
+   "id": "rakit_bambu",
+   "name": "Rakit Bambu",
+   "energy_cost": 4,
+   "target": "TILE",
+   "effect": "summon_raft",
+   "value": 7.0,
+   "duration": null,
+   "tile_duration": null,
+   "description": "Summon 1 Rakit Bambu (bamboo raft) yang secara entitas merupakan jukung tetapi tidak mempunyai damage, hanya HP sebanyak 7. Hancur ketika memasuki fase deployment (wave sebelumnya sudah selesai)",
+   "price": 25,
+   "starter_count": 0,
+   "shop": true
+  },
+  {
+   "id": "jamu",
+   "name": "Obat Kuat",
+   "energy_cost": 0,
+   "target": "PLAYER",
+   "effect": "jamu",
+   "value": 2.0,
+   "duration": 10.0,
+   "tile_duration": null,
+   "description": "Peroleh 2 Energi. Kecepatan regenerasi Energi menjadi setengah selama 10 detik.",
+   "price": 25,
+   "starter_count": 0,
+   "shop": false
+  }
+ ],
+ "modules": [
+  {
+   "id": "pagar_besi",
+   "name": "Pagar Besi",
+   "description": "HP maksimal rumah lanting +5.",
+   "effect": "MAX_HP",
+   "value": 5,
+   "price": 50
+  },
+  {
+   "id": "nozzle_impor",
+   "name": "Nozzle Impor",
+   "description": "🛶 Kapasitas +2.",
+   "effect": "MAX_SLOTS",
+   "value": 2,
+   "price": 50
+  },
+  {
+   "id": "power_supply_unit",
+   "name": "Power Supply Unit",
+   "description": "🛶 Kapasitas +4.",
+   "effect": "MAX_SLOTS",
+   "value": 4,
+   "price": 50
+  },
+  {
+   "id": "air_conditioner",
+   "name": "Air Conditioner",
+   "description": "Energi maksimal +2.",
+   "effect": "MAX_ENERGY",
+   "value": 2,
+   "price": 50
+  },
+  {
+   "id": "tandon_air",
+   "name": "Tandon Air",
+   "description": "Mulai tiap gelombang dengan 3 Energi.",
+   "effect": "WAVE_ENERGY",
+   "value": 1,
+   "price": 50
+  },
+  {
+   "id": "recycling_bin",
+   "name": "Tempat Sampah Daur Ulang",
+   "description": "+5 Rongsokan setiap melewati hadiah pertarungan.",
+   "effect": "SKIP_REWARD_SCRAP",
+   "value": 5,
+   "price": 50
+  },
+  {
+   "id": "pasta_termal",
+   "name": "Pasta Termal",
+   "description": "Jukung pertama yang karam tiap pertarungan tidak mengunci Kapasitas.",
+   "effect": "THERMAL_PASTE",
+   "value": 1,
+   "price": 50
+  }
+ ],
+ "stages": [
+  {
+   "id": "easy_a",
+   "name": "Easy A",
+   "tier": "EASY",
+   "spawn_interval": 2.0,
+   "scrap_reward": 10,
+   "stones": [
+    {
+     "row": 1,
+     "col": 3,
+     "dir": "DOWN"
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "dir": "UP"
+    }
+   ],
+   "waves": [
+    {
+     "arus": [
+      {
+       "row": 1,
+       "trash": [
+        "botol_plastik",
+        "kayu_hanyut",
+        "kaleng_soda"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 1,
+       "trash": [
+        "botol_plastik",
+        "ban_mobil",
+        "botol_kaca"
+       ]
+      },
+      {
+       "row": 3,
+       "trash": [
+        "kayu_hanyut",
+        "popok_bayi",
+        "botol_plastik"
+       ]
+      }
+     ]
+    }
+   ],
+   "categories": [
+    "PENCEMARAN"
+   ]
+  },
+  {
+   "id": "easy_b",
+   "name": "Easy B",
+   "tier": "EASY",
+   "spawn_interval": 2.0,
+   "scrap_reward": 10,
+   "stones": [
+    {
+     "row": 3,
+     "col": 3,
+     "dir": "UP"
+    }
+   ],
+   "waves": [
+    {
+     "arus": [
+      {
+       "row": 2,
+       "trash": [
+        "popok_bayi",
+        "botol_plastik",
+        "ban_mobil"
+       ]
+      },
+      {
+       "row": 3,
+       "trash": [
+        "kayu_hanyut",
+        "trash_bag",
+        "kaleng_soda"
+       ]
+      }
+     ]
+    }
+   ],
+   "categories": [
+    "PENCEMARAN"
+   ]
+  },
+  {
+   "id": "medium_a",
+   "name": "Medium A",
+   "tier": "MEDIUM",
+   "spawn_interval": 2.0,
+   "scrap_reward": 20,
+   "stones": [],
+   "waves": [
+    {
+     "arus": [
+      {
+       "row": 0,
+       "trash": [
+        "ban_mobil",
+        "kayu_hanyut",
+        "botol_plastik",
+        "trash_bag"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 4,
+       "trash": [
+        "matras",
+        "kayu_hanyut",
+        "kardus"
+       ]
+      },
+      {
+       "row": 3,
+       "trash": [
+        "tong_minyak",
+        "jaring_ikan_bekas",
+        "aki_mobil"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 2,
+       "trash": [
+        "kaleng_soda",
+        "matras",
+        "jaring_ikan_bekas",
+        "aki_mobil"
+       ]
+      },
+      {
+       "row": 3,
+       "trash": [
+        "tong_minyak",
+        "aki_mobil",
+        "botol_plastik",
+        "popok_bayi"
+       ]
+      },
+      {
+       "row": 4,
+       "trash": [
+        "limnoguard_rusak",
+        "kardus",
+        "tong_minyak",
+        "aki_mobil"
+       ]
+      }
+     ]
+    }
+   ],
+   "categories": [
+    "PENCEMARAN",
+    "PENCEMARAN_BESAR"
+   ]
+  },
+  {
+   "id": "medium_b",
+   "name": "Medium B",
+   "tier": "MEDIUM",
+   "spawn_interval": 2.0,
+   "scrap_reward": 20,
+   "stones": [
+    {
+     "row": 4,
+     "col": 3,
+     "dir": "UP"
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "dir": "UP"
+    }
+   ],
+   "waves": [
+    {
+     "arus": [
+      {
+       "row": 2,
+       "trash": [
+        "tong_minyak",
+        "aki_mobil",
+        "kayu_hanyut"
+       ]
+      },
+      {
+       "row": 3,
+       "trash": [
+        "ban_mobil",
+        "aki_mobil",
+        "styrofoam",
+        "botol_kaca"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 1,
+       "trash": [
+        "botol_plastik",
+        "limnoguard_rusak",
+        "kayu_hanyut"
+       ]
+      },
+      {
+       "row": 2,
+       "trash": [
+        "tong_minyak",
+        "jaring_ikan_bekas",
+        "aki_mobil",
+        "kaleng_soda"
+       ]
+      },
+      {
+       "row": 4,
+       "trash": [
+        "matras",
+        "aki_mobil",
+        "jaring_ikan_bekas",
+        "botol_plastik"
+       ]
+      }
+     ]
+    }
+   ],
+   "categories": [
+    "PENCEMARAN",
+    "PENCEMARAN_BESAR"
+   ]
+  },
+  {
+   "id": "hard_a",
+   "name": "Hard A",
+   "tier": "HARD",
+   "spawn_interval": 2.0,
+   "scrap_reward": 35,
+   "stones": [
+    {
+     "row": 4,
+     "col": 2,
+     "dir": "UP"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "dir": "DOWN"
+    }
+   ],
+   "waves": [
+    {
+     "arus": [
+      {
+       "row": 0,
+       "trash": [
+        "kardus",
+        "tong_minyak",
+        "jaring_ikan_bekas",
+        "aki_mobil",
+        "ban_mobil"
+       ]
+      },
+      {
+       "row": 4,
+       "trash": [
+        "kardus",
+        "kayu_hanyut",
+        "tong_minyak",
+        "aki_mobil",
+        "matras"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 1,
+       "trash": [
+        "jaring_ikan_bekas",
+        "aki_mobil",
+        "popok_bayi",
+        "kaleng_soda",
+        "kayu_hanyut"
+       ]
+      },
+      {
+       "row": 2,
+       "trash": [
+        "botol_plastik",
+        "tong_minyak",
+        "kardus",
+        "aki_mobil",
+        "ban_mobil",
+        "limnoguard_rusak"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 1,
+       "trash": [
+        "kayu_hanyut",
+        "tong_minyak",
+        "aki_mobil",
+        "ban_mobil"
+       ]
+      },
+      {
+       "row": 3,
+       "trash": [
+        "ban_mobil",
+        "jaring_ikan_bekas",
+        "matras",
+        "botol_plastik",
+        "limnoguard_rusak"
+       ]
+      },
+      {
+       "row": 4,
+       "trash": [
+        "kardus",
+        "kaleng_soda",
+        "trash_bag",
+        "popok_bayi",
+        "styrofoam"
+       ]
+      }
+     ]
+    }
+   ],
+   "categories": [
+    "PENCEMARAN_BESAR"
+   ]
+  },
+  {
+   "id": "hard_b",
+   "name": "Hard B",
+   "tier": "HARD",
+   "spawn_interval": 2.0,
+   "scrap_reward": 35,
+   "stones": [
+    {
+     "row": 1,
+     "col": 2,
+     "dir": "DOWN"
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "dir": "UP"
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "dir": "DOWN"
+    }
+   ],
+   "waves": [
+    {
+     "arus": [
+      {
+       "row": 0,
+       "trash": [
+        "aki_mobil",
+        "jaring_ikan_bekas",
+        "kardus",
+        "tong_minyak",
+        "aki_mobil",
+        "matras"
+       ]
+      },
+      {
+       "row": 1,
+       "trash": [
+        "botol_kaca",
+        "botol_plastik",
+        "ban_mobil",
+        "matras",
+        "trash_bag"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 1,
+       "trash": [
+        "tong_minyak",
+        "eceng_gondok",
+        "popok_bayi",
+        "kayu_hanyut",
+        "trash_bag",
+        "kaleng_soda"
+       ]
+      },
+      {
+       "row": 3,
+       "trash": [
+        "kardus",
+        "limnoguard_rusak",
+        "botol_plastik",
+        "tong_minyak",
+        "jaring_ikan_bekas",
+        "kardus"
+       ]
+      },
+      {
+       "row": 4,
+       "trash": [
+        "tong_minyak",
+        "aki_mobil",
+        "jaring_ikan_bekas",
+        "matras",
+        "botol_kaca"
+       ]
+      }
+     ]
+    },
+    {
+     "arus": [
+      {
+       "row": 0,
+       "trash": [
+        "tong_minyak",
+        "eceng_gondok",
+        "aki_mobil",
+        "styrofoam",
+        "ban_mobil",
+        "botol_kaca"
+       ]
+      },
+      {
+       "row": 2,
+       "trash": [
+        "tong_minyak",
+        "kardus",
+        "limnoguard_rusak",
+        "jaring_ikan_bekas",
+        "trash_bag",
+        "kaleng_soda"
+       ]
+      },
+      {
+       "row": 4,
+       "trash": [
+        "tong_minyak",
+        "eceng_gondok",
+        "kaleng_soda",
+        "matras",
+        "botol_plastik",
+        "botol_kaca",
+        "kayu_hanyut"
+       ]
+      }
+     ]
+    }
+   ],
+   "categories": [
+    "PENCEMARAN_BESAR"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "sekawanan_ikan",
+   "name": "Sekawanan Ikan",
+   "dialogue": "Di bantaran sungai, terlihat sekawanan ikan yang terjerat jaring.\n\nTerlihat beberapa sampah akan mengenai dan menyakiti mereka.",
+   "options": [
+    {
+     "label": "Selamatkan Ikan",
+     "effects": [
+      {
+       "type": "hp",
+       "amount": -5
+      },
+      {
+       "type": "replace_item",
+       "item": "lunta"
+      }
+     ],
+     "post_text": "Kawanan ikan selamat, tetapi Rumah Lanting bertabrakan dengan sampah. Galih memperoleh Lunta."
+    },
+    {
+     "label": "Tangkap Sampah",
+     "effects": [
+      {
+       "type": "hp",
+       "amount": -10
+      },
+      {
+       "type": "scrap",
+       "amount": 15
+      }
+     ],
+     "post_text": "Sampahnya kamu kumpulkan menjadi rongsokan, tetapi kawanan ikan tidak selamat."
+    }
+   ]
+  },
+  {
+   "id": "kuli_nganggur",
+   "name": "Kuli Nganggur",
+   "dialogue": "Galih tiba di sebuah desa.\n\nSeorang kuli menghampirinya.\n\n\"Saya bisa memperbaiki rumahmu. Tolonglah, saya butuh pekerjaan. 19 juta lapangan kerja belum tiba di desa ini.\"",
+   "options": [
+    {
+     "label": "Servis Rumah",
+     "effects": [
+      {
+       "type": "scrap",
+       "amount": -10
+      },
+      {
+       "type": "hp",
+       "amount": 10
+      }
+     ],
+     "post_text": "\"Makasih banyak, Mas. Akhirnya saya tidak nganggur untuk sehari.\""
+    },
+    {
+     "label": "Tolak",
+     "effects": [],
+     "post_text": "Galih menolak sambil berucap, \"Sorry ye, gue juga nganggur, nih.\""
+    }
+   ]
+  },
+  {
+   "id": "anak_anak_pengumpul_rongsokan",
+   "name": "Anak-Anak Pengumpul Rongsokan",
+   "dialogue": "Sekelompok anak kecil di tepi sungai bersorak melihat rumah lanting Galih lewat.\n\nMereka menawarkan salah satu temuan mereka ditukarkan dengan salah satu cetak biru jukung atau barang milik Galih.",
+   "options": [
+    {
+     "label": "Tukar Cetak Biru",
+     "effects": [
+      {
+       "type": "remove_blueprint"
+      },
+      {
+       "type": "scrap",
+       "amount": 25
+      }
+     ],
+     "post_text": ""
+    },
+    {
+     "label": "Tukar Barang",
+     "effects": [
+      {
+       "type": "swap_random_item"
+      }
+     ],
+     "post_text": ""
+    },
+    {
+     "label": "Tukar Rongsokan",
+     "effects": [
+      {
+       "type": "scrap",
+       "amount": -20
+      },
+      {
+       "type": "random_module"
+      }
+     ],
+     "post_text": ""
+    }
+   ]
+  },
+  {
+   "id": "peracik_jamu",
+   "name": "Peracik Jamu",
+   "dialogue": "Galih bertemu seorang peracik jamu dengan jukung yang eksentrik.",
+   "options": [
+    {
+     "label": "Beli Jamu",
+     "effects": [
+      {
+       "type": "scrap",
+       "amount": -15
+      },
+      {
+       "type": "replace_item",
+       "item": "jamu"
+      }
+     ],
+     "post_text": ""
+    },
+    {
+     "label": "Tolak",
+     "effects": [],
+     "post_text": ""
+    }
+   ]
+  }
+ ]
+}
