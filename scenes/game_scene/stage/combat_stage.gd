@@ -41,6 +41,12 @@ var _game_over : bool = false
 var _grid : RiverGrid
 var _setup : CombatSetup
 var _range_preview : RangePreview
+var _spawn_preview : SpawnPreview
+## World x offset from the safe area (camera hole on the right) and from the "Lihat Sampah" pan.
+var _safe_offset_x : float = 0.0
+var _camera_pan : float = 0.0
+var _pan_tween : Tween
+var _scouting : bool = false
 
 var _phase_controller : CombatPhaseController
 var _wave_spawner : WaveSpawner
@@ -123,6 +129,10 @@ func _ready() -> void:
 	_range_preview.grid = _grid
 	world_node.add_child(_range_preview)
 	world_node.move_child(_range_preview, 1)
+
+	_spawn_preview = SpawnPreview.new()
+	world_node.add_child(_spawn_preview)
+	trash_preview_panel.close_requested.connect(_close_trash_preview)
 
 	_deck = Deck.new(_get_starting_deck())
 	var config := _run_config()
@@ -324,7 +334,65 @@ func _world_to_screen(pos : Vector2) -> Vector2:
 
 ## Camera hole on the right: move the whole river 8 px left so it clears the 16 px right padding.
 func _on_safe_area_changed(mirrored : bool) -> void:
-	world_node.position.x = -float(SafeArea.PAD_LEFT - SafeArea.PAD_RIGHT) if mirrored else 0.0
+	_safe_offset_x = -float(SafeArea.PAD_LEFT - SafeArea.PAD_RIGHT) if mirrored else 0.0
+	_apply_world_offset()
+
+func _apply_world_offset() -> void:
+	world_node.position.x = _safe_offset_x - _camera_pan
+
+func _set_camera_pan(value : float) -> void:
+	_camera_pan = value
+	_apply_world_offset()
+
+## Lihat Sampah
+
+const PAN_SECONDS := 0.35
+
+func _toggle_trash_preview() -> void:
+	if _scouting:
+		_close_trash_preview()
+	else:
+		_open_trash_preview()
+
+## Pans right so the coming wave, queued per arus beyond the grid, is in view.
+func _open_trash_preview() -> void:
+	var wave := _wave_spawner.upcoming_wave()
+	_scouting = true
+	_tap.clear()
+	_selection.cancel_drag()
+	_spawn_preview.show_wave(_grid, wave)
+	trash_preview_panel.open(_wave_spawner.current_wave + 1)
+	var queue_right := _grid.origin.x + (_grid.cols + _spawn_preview.columns_needed()) * _grid.cell_size.x
+	var view_right := float(world_viewport.size.x - SafeArea.right())
+	var target := maxf(0.0, queue_right - view_right)
+	_pan_to(target, func() -> void:
+		if _scouting:
+			trash_preview_panel.place_targets(_spawn_preview, _grid.cell_size, _world_to_screen))
+
+## Pans back to the river; `instant` skips the animation (phase change, game over).
+func _close_trash_preview(instant : bool = false) -> void:
+	if not _scouting and _camera_pan == 0.0:
+		return
+	_scouting = false
+	trash_preview_panel.close()
+	Tooltips.hide_tooltip()
+	if instant:
+		if _pan_tween:
+			_pan_tween.kill()
+		_set_camera_pan(0.0)
+		_spawn_preview.clear()
+		return
+	_pan_to(0.0, func() -> void:
+		if not _scouting:
+			_spawn_preview.clear())
+
+func _pan_to(target : float, on_done : Callable) -> void:
+	if _pan_tween:
+		_pan_tween.kill()
+	_pan_tween = create_tween().set_ignore_time_scale(true)
+	_pan_tween.tween_method(_set_camera_pan, _camera_pan, target, PAN_SECONDS) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_pan_tween.tween_callback(on_done)
 ## Inventory shown in the pause menu (live deck, also when the scene runs without a run).
 func get_inventory_cards() -> Array[CardResource]:
 	return _deck.get_all_cards() if _deck else []
@@ -340,7 +408,7 @@ func _on_start_button_pressed() -> void:
 		return
 	_starting = true
 	start_button.visible = false
-	trash_preview_panel.close()
+	_close_trash_preview(true)
 	_tap.clear()
 	_card_play.cancel_pending()
 	_selection.cancel_drag()
@@ -378,7 +446,7 @@ func _apply_phase(phase : int) -> void:
 		start_button.visible = not _game_over
 		MusicDirector.play_calm()
 	else:
-		trash_preview_panel.close()
+		_close_trash_preview(true)
 		start_button.text = "Persiapan"
 		start_button.visible = debug
 		MusicDirector.play_combat(combat_music)
@@ -626,13 +694,12 @@ func _make_icon_button() -> Button:
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return button
 
-## Preparation: shows the kinds of trash in the coming wave. Combat: cycles 1x / 2x / 3x.
+## Preparation: pans to the coming wave queued beyond the grid. Combat: cycles 1x / 2x / 3x.
 func _on_action_button_pressed() -> void:
 	if _phase_controller.is_preparation():
 		if _starting:
 			return
-		var wave := _wave_spawner.upcoming_wave()
-		trash_preview_panel.toggle_wave(_wave_spawner.current_wave + 1, wave.trash_kinds() if wave else [])
+		_toggle_trash_preview()
 	else:
 		_speed.cycle()
 	Tooltips.refresh()
@@ -650,7 +717,7 @@ func _update_action_button() -> void:
 
 func _action_button_tooltip() -> Dictionary:
 	if _phase_controller == null or _phase_controller.is_preparation():
-		return { "title": "Lihat Sampah", "body": "Jenis sampah di gelombang berikutnya." }
+		return { "title": "Lihat Sampah", "body": "Geser ke kanan untuk melihat sampah gelombang berikutnya dan di baris mana ia datang." }
 	var speed := int(_speed.current())
 	return { "title": "Percepat", "body": "Kecepatan sekarang %dx. Ketuk untuk mengganti (1x, 2x, 3x)." % speed }
 
@@ -662,7 +729,7 @@ func _on_combat_won(_next_level_path : String) -> void:
 ## House HP reached 0: the game over screen offers a new run or the main menu.
 func _on_combat_lost() -> void:
 	Engine.time_scale = 1.0
-	trash_preview_panel.close()
+	_close_trash_preview(true)
 	start_button.visible = false
 	var floor_reached := 0
 	if RunManager.has_active_run():

@@ -1,95 +1,93 @@
 class_name TrashPreviewPanel
 extends Control
-## Wave detail (preparation phase): which kinds of trash the coming wave brings, without counts or
-## spawn lanes. Each trash can be hovered or tapped for its HP, speed and traits.
-## Closes on a tap outside the window, or when the detail button is pressed again.
+## Wave detail (preparation phase), shown on the arena itself: the camera pans right and the coming
+## wave waits in the river beyond the grid, one queue per arus row (SpawnPreview, in the world).
+## This layer adds a touch area over each shown trash (hover or tap: info panel with HP, speed and
+## traits) and closes the preview on a tap anywhere else, or when the detail button is pressed again.
 
-const TILE_SIZE := Vector2(110, 90)
+signal close_requested
+
+const COUNT_COLOR := Color(1, 1, 1, 0.9)
 
 var _title : Label
-var _grid : HFlowContainer
+var _hitboxes : Array[Control] = []
 
 func _ready() -> void:
 	visible = false
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	gui_input.connect(_on_gui_input)
-	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.03, 0.05, 0.45)
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	var center := CenterContainer.new()
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var window := PanelContainer.new()
-	window.mouse_filter = Control.MOUSE_FILTER_STOP # taps on the window do not close it
-	window.custom_minimum_size = Vector2(560, 0)
-	center.add_child(window)
-	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_theme_constant_override("separation", 10)
-	window.add_child(box)
 	_title = Label.new()
 	_title.theme_type_variation = &"LabelOnWood"
+	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(_title)
-	var subtitle := Label.new()
-	subtitle.theme_type_variation = &"LabelSmallOnWood"
-	subtitle.text = "Sampah yang akan datang"
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(subtitle)
-	_grid = HFlowContainer.new()
-	_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_grid.alignment = FlowContainer.ALIGNMENT_CENTER
-	_grid.add_theme_constant_override("h_separation", 10)
-	_grid.add_theme_constant_override("v_separation", 10)
-	_grid.custom_minimum_size.x = TILE_SIZE.x * 4 + 30
-	box.add_child(_grid)
+	_title.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_title.position.y = 24 * PixelArt.SCALE
+	add_child(_title)
 
-func show_wave(wave_number : int, trash_kinds : Array) -> void:
-	_title.text = "Gelombang %d" % wave_number
-	for child in _grid.get_children():
-		child.queue_free()
-	if trash_kinds.is_empty():
-		var none := Label.new()
-		none.theme_type_variation = &"LabelSmallOnWood"
-		none.text = "Tidak ada sampah."
-		_grid.add_child(none)
-	for def in trash_kinds:
-		if def is TrashDefinition:
-			_grid.add_child(_tile(def))
+## Shows the title right away; touch areas follow once the camera has arrived (`place_targets`).
+func open(wave_number : int) -> void:
+	_clear_targets()
+	_title.text = "Gelombang %d — sampah yang akan datang" % wave_number
+	_title.reset_size()
+	_title.position.x = (size.x - _title.size.x) * 0.5
 	visible = true
 
-func toggle_wave(wave_number : int, trash_kinds : Array) -> void:
-	if visible:
-		close()
-	else:
-		show_wave(wave_number, trash_kinds)
+## One touch area per shown trash, placed with `world_to_screen` (cell centre -> screen position).
+func place_targets(preview : SpawnPreview, cell_size : Vector2, world_to_screen : Callable) -> void:
+	_clear_targets()
+	if preview.entries.is_empty():
+		_title.text += "\nTidak ada sampah."
+	for i in preview.entries.size():
+		var entry : Dictionary = preview.entries[i]
+		var sprite : Sprite2D = entry["sprite"]
+		var top_left : Vector2 = world_to_screen.call(sprite.position - cell_size * 0.5)
+		var bottom_right : Vector2 = world_to_screen.call(sprite.position + cell_size * 0.5)
+		var box := Control.new()
+		box.position = top_left
+		box.size = bottom_right - top_left
+		box.mouse_filter = Control.MOUSE_FILTER_STOP # a tap on a trash shows its info, it does not close
+		box.mouse_entered.connect(preview.highlight.bind(i))
+		box.mouse_exited.connect(preview.highlight.bind(-1))
+		box.gui_input.connect(_on_target_input.bind(preview, i))
+		add_child(box)
+		Tooltips.attach(box, GameText.trash_tooltip(entry["definition"]))
+		_hitboxes.append(box)
+	for row in preview.hidden_counts:
+		var last := Vector2i(-1, row)
+		for entry in preview.entries:
+			if entry["cell"].y == row:
+				last = entry["cell"] if entry["cell"].x > last.x else last
+		var sprite_pos : Vector2 = Vector2.ZERO
+		for entry in preview.entries:
+			if entry["cell"] == last:
+				sprite_pos = (entry["sprite"] as Sprite2D).position
+		var label := Label.new()
+		label.theme_type_variation = &"LabelSmall"
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_theme_color_override("font_color", COUNT_COLOR)
+		label.text = "+%d" % preview.hidden_counts[row]
+		label.position = world_to_screen.call(sprite_pos + Vector2(cell_size.x * 0.5, -cell_size.y * 0.5))
+		add_child(label)
+		_hitboxes.append(label)
 
 func close() -> void:
+	_clear_targets()
 	visible = false
 
-func _tile(def : TrashDefinition) -> Control:
-	var tile := PanelContainer.new()
-	tile.theme_type_variation = &"PanelDark"
-	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_theme_constant_override("separation", 0)
-	tile.add_child(box)
-	box.add_child(PixelArt.make_rect(def.texture, TILE_SIZE))
-	var name_label := Label.new()
-	name_label.theme_type_variation = &"LabelSmall"
-	name_label.text = def.display_name
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(name_label)
-	Tooltips.attach(tile, GameText.trash_tooltip(def))
-	return tile
+func _clear_targets() -> void:
+	for box in _hitboxes:
+		if is_instance_valid(box):
+			box.queue_free()
+	_hitboxes.clear()
+
+func _on_target_input(event : InputEvent, preview : SpawnPreview, index : int) -> void:
+	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.is_pressed():
+		preview.highlight(index)
 
 func _on_gui_input(event : InputEvent) -> void:
 	var pressed : bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
 		or (event is InputEventScreenTouch and event.pressed)
 	if pressed:
-		close()
 		accept_event()
+		close_requested.emit()
