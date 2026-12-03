@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://iwh667iu311s"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://bjlhf83jeqx15"]
 
 [ext_resource type="Texture2D" uid="uid://cclp47m80x83f" path="res://assets/sprites/jukung/TiungLonjo.png" id="2_umruj"]
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_cardreso"]
@@ -9,7 +9,7 @@ script = ExtResource("3_cardreso")
 card_name = "Tiung Lonjo"
 card_id = "tiung_lonjo"
 texture = ExtResource("2_umruj")
-shop_price = 60
+shop_price = 25
 unit_scene = ExtResource("3_o7e7e")
 unit_max_health = 3
 unit_slot_cost = 3

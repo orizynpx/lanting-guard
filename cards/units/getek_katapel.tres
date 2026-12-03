@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://btprqa05tncxh"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dk8w1xhh8atdr"]
 
 [ext_resource type="Texture2D" uid="uid://bwwn5utcwum2d" path="res://assets/sprites/jukung/GetekKatapel.png" id="2_xeru7"]
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_cardreso"]
@@ -10,7 +10,7 @@ card_name = "Getek Katapel"
 card_id = "getek_katapel"
 texture = ExtResource("2_xeru7")
 description = "Attack is lobbed (like a catapult), so does not fire in a straight line"
-shop_price = 60
+shop_price = 30
 unit_scene = ExtResource("3_o7e7e")
 unit_max_health = 2
 unit_slot_cost = 4

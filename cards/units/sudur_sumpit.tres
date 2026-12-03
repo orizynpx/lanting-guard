@@ -9,8 +9,9 @@ script = ExtResource("3_cardreso")
 card_name = "Sudur Sumpit"
 card_id = "sudur_sumpit"
 texture = ExtResource("2_o7e7e")
-shop_price = 60
+shop_price = 0
 unit_scene = ExtResource("3_o7e7e")
+unit_max_health = 3
 unit_slot_cost = 2
 unit_attack_pattern = ".XX
 .JX

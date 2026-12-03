@@ -29,7 +29,15 @@ func process(world : ECSWorld, _delta : float) -> void:
 			if net:
 				StunSystem.apply(world, contact.target_id, net.stun_seconds)
 			TrashTraitOps.explode(world, _grid, id)
-		var damage := health.current
-		target_health.current = maxi(0, target_health.current - damage)
-		world.entity_damaged.emit(contact.target_id, damage)
-		health.current = 0
+		var trash_hp := health.current
+		if contact.is_base:
+			target_health.current = maxi(0, target_health.current - trash_hp)
+			world.entity_damaged.emit(contact.target_id, trash_hp)
+			health.current = 0
+			continue
+		var jukung_hp := target_health.current
+		target_health.current = maxi(0, jukung_hp - trash_hp)
+		health.current = maxi(0, trash_hp - jukung_hp)
+		world.entity_damaged.emit(contact.target_id, trash_hp)
+		world.entity_damaged.emit(id, jukung_hp)
+		world.remove_component(id, ContactComponent)

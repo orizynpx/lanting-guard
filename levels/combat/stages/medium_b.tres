@@ -65,4 +65,4 @@ categories = Array[int]([0, 1])
 tier = 1
 stones = Array[ExtResource("2_stonedef")]([SubResource("Resource_001"), SubResource("Resource_002")])
 waves = Array[ExtResource("11_wavedefi")]([SubResource("Resource_005"), SubResource("Resource_009")])
-scrap_reward = 20
+scrap_reward = 25

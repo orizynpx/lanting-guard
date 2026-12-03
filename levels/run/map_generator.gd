@@ -12,6 +12,15 @@ const NODE_TYPE_LABELS := {
 	NodeType.BOSS: "Sumber Pencemaran",
 }
 
+## Tipe yang tidak boleh muncul dua kali berturut-turut dalam satu jalur (induk -> anak).
+const NO_REPEAT_TYPES := [NodeType.MARKET, NodeType.WORKSHOP, NodeType.EVENT]
+## Lantai (0-based) yang wajib punya minimal satu Pasar Terapung (lantai ke-4).
+const MARKET_FLOOR := 3
+## Lantai (0-based) yang wajib punya minimal satu Pencemaran Besar (lantai ke-5).
+const ELITE_FLOOR := 4
+## Peluang sebuah node mendapat cabang kedua.
+const SECOND_BRANCH_CHANCE := 0.45
+
 static func node_type_label(type : int) -> String:
 	return NODE_TYPE_LABELS.get(type, "?")
 
@@ -28,20 +37,18 @@ static func generate(
 	var floor_node_ids : Array = []
 	var nodes : Dictionary = {}
 
+	# 1. Node per lantai (tipe ditentukan setelah cabang dibuat).
 	for floor_idx in range(floor_count):
 		var count : int = 1
-		if floor_idx == floor_count - 1:
-			count = 1
-		else:
+		if floor_idx != floor_count - 1:
 			count = rng.randi_range(min_nodes_per_floor, max_nodes_per_floor)
 
 		var ids : Array = []
 		for col in range(count):
 			var node_id : String = "f%d_n%d" % [floor_idx, col]
-			var type : int = _pick_node_type(floor_idx, floor_count, rng)
 			nodes[node_id] = {
 				"id": node_id,
-				"type": type,
+				"type": -1,
 				"floor": floor_idx,
 				"column": col,
 				"connections": [],
@@ -49,30 +56,15 @@ static func generate(
 			ids.append(node_id)
 		floor_node_ids.append(ids)
 
+	# 2. Cabang antar lantai: setiap node punya 1 sampai max_connections_per_node cabang.
 	for floor_idx in range(floor_count - 1):
-		var current_ids : Array = floor_node_ids[floor_idx]
-		var next_ids : Array = floor_node_ids[floor_idx + 1]
-		for node_id in current_ids:
-			var connection_count : int = 1
-			if next_ids.size() > 1 and rng.randf() < 0.45:
-				connection_count = mini(max_connections_per_node, next_ids.size())
-			var targets := _pick_nearby_targets(node_id, current_ids, next_ids, connection_count, rng)
-			nodes[node_id]["connections"] = targets
+		_connect_floors(nodes, floor_node_ids[floor_idx], floor_node_ids[floor_idx + 1], max_connections_per_node, rng)
 
-		var reached : Dictionary = {}
-		for node_id in current_ids:
-			for target_id in nodes[node_id]["connections"]:
-				reached[target_id] = true
-		for target_id in next_ids:
-			if not reached.has(target_id):
-				var source_id : String = current_ids[rng.randi_range(0, current_ids.size() - 1)]
-				nodes[source_id]["connections"].append(target_id)
+	# 3. Tipe node (butuh cabang untuk mencegah perulangan).
+	_assign_types(nodes, floor_node_ids, rng)
 
 	var start_ids : Array = floor_node_ids[0].duplicate()
 	var boss_id : String = floor_node_ids[floor_count - 1][0]
-	nodes[boss_id]["type"] = NodeType.BOSS
-	for node_id in start_ids:
-		nodes[node_id]["type"] = NodeType.COMBAT
 
 	return {
 		"seed": rng.seed,
@@ -82,42 +74,128 @@ static func generate(
 		"nodes": nodes,
 	}
 
-static func _pick_nearby_targets(node_id : String, current_ids : Array, next_ids : Array, count : int, rng : RandomNumberGenerator) -> Array:
-	var col : int = current_ids.find(node_id)
-	var ratio : float = float(col) / float(maxi(current_ids.size() - 1, 1))
-	var center_col : int = int(round(ratio * float(next_ids.size() - 1)))
+# --- Cabang ---
 
-	var candidates : Array = next_ids.duplicate()
-	candidates.sort_custom(func(a, b):
-		var a_col : int = next_ids.find(a)
-		var b_col : int = next_ids.find(b)
-		return absi(a_col - center_col) < absi(b_col - center_col)
-	)
+## Menyambung dua lantai tanpa garis yang bersilangan.
+## Setiap node di lantai ini mendapat rentang kolom berurutan [lo, hi] di lantai berikutnya
+## (1 sampai max_conn cabang). Rentang node sesudahnya dimulai di hi (berbagi node) atau hi + 1,
+## jadi urutan garis selalu searah (tidak menyilang) dan tidak ada node yang terlewat.
+static func _connect_floors(nodes : Dictionary, current_ids : Array, next_ids : Array, max_conn : int, rng : RandomNumberGenerator) -> void:
+	var n := current_ids.size()
+	var m := next_ids.size()
+	var k := maxi(1, max_conn)
+	if m > k * n:
+		# Slot cabang tidak cukup untuk menjangkau semua node: terpaksa menaikkan batas.
+		k = ceili(float(m) / float(n))
+		push_warning("MapGenerator: %d node tidak cukup untuk %d node berikutnya; batas cabang jadi %d." % [n, m, k])
 
-	var jitter_pool : Array = candidates.slice(0, mini(candidates.size(), maxi(count + 1, 2)))
-	_shuffle_with_rng(jitter_pool, rng)
+	var lo := 0
+	for i in n:
+		var remaining := n - 1 - i
+		# Pilihan yang masih memungkinkan semua node berikutnya terjangkau: [hi, next_lo].
+		var options : Array = []
+		for hi in range(lo, mini(lo + k, m)):
+			if remaining == 0:
+				if hi == m - 1:
+					options.append([hi, -1])
+				continue
+			for next_lo in [hi, hi + 1]:
+				if next_lo <= m - 1 and next_lo + k * remaining - 1 >= m - 1:
+					options.append([hi, next_lo])
+
+		# Utamakan 1 cabang; peluang SECOND_BRANCH_CHANCE untuk lebih dari 1.
+		var want_more := rng.randf() < SECOND_BRANCH_CHANCE
+		var preferred := options.filter(func(o): return (o[0] > lo) == want_more)
+		if not preferred.is_empty():
+			options = preferred
+
+		# Pilih yang paling sejajar dengan posisi node berikutnya supaya map tetap rapi.
+		var choice : Array = options[rng.randi_range(0, options.size() - 1)]
+		if remaining > 0:
+			var ideal := _column_on(i + 1, n, m)
+			var best : Array = []
+			var best_dist := 1 << 30
+			for o in options:
+				var dist := absi(int(o[1]) - ideal)
+				if dist < best_dist:
+					best_dist = dist
+					best = [o]
+				elif dist == best_dist:
+					best.append(o)
+			choice = best[rng.randi_range(0, best.size() - 1)]
+
+		var conns : Array = nodes[current_ids[i]]["connections"]
+		for t in range(lo, int(choice[0]) + 1):
+			conns.append(next_ids[t])
+		lo = int(choice[1])
+
+## Kolom yang sejajar di lantai lain (berdasarkan posisi relatif).
+static func _column_on(index : int, from_size : int, to_size : int) -> int:
+	if from_size <= 1:
+		return int(round((to_size - 1) / 2.0))
+	return int(round(float(index) / float(from_size - 1) * float(to_size - 1)))
+
+# --- Tipe node ---
+
+static func _assign_types(nodes : Dictionary, floor_node_ids : Array, rng : RandomNumberGenerator) -> void:
+	var floor_count := floor_node_ids.size()
+	var parents := _parents_of(nodes)
+
+	# Tipe tetap: lantai pertama Pencemaran, lantai sebelum boss Dermaga, lantai terakhir boss.
+	for node_id in floor_node_ids[0]:
+		nodes[node_id]["type"] = NodeType.COMBAT
+	if floor_count >= 3:
+		for node_id in floor_node_ids[floor_count - 2]:
+			nodes[node_id]["type"] = NodeType.WORKSHOP
+	nodes[floor_node_ids[floor_count - 1][0]]["type"] = NodeType.BOSS
+
+	# Node wajib.
+	_force_one(nodes, parents, floor_node_ids, MARKET_FLOOR, NodeType.MARKET, rng)
+	_force_one(nodes, parents, floor_node_ids, ELITE_FLOOR, NodeType.ELITE, rng)
+
+	# Sisanya acak, tanpa perulangan dengan induk maupun anak yang tipenya sudah ditetapkan.
+	for floor_idx in range(1, floor_count - 2):
+		for node_id in floor_node_ids[floor_idx]:
+			if int(nodes[node_id]["type"]) != -1:
+				continue
+			var banned := _neighbour_types(nodes, parents, node_id)
+			nodes[node_id]["type"] = _pick_node_type(floor_idx, banned, rng)
+
+## Menjadikan satu node acak di lantai itu bertipe `type`, tanpa melanggar aturan perulangan.
+static func _force_one(nodes : Dictionary, parents : Dictionary, floor_node_ids : Array, floor_idx : int, type : int, rng : RandomNumberGenerator) -> void:
+	if floor_idx < 1 or floor_idx > floor_node_ids.size() - 3:
+		return
+	var candidates : Array = []
+	for node_id in floor_node_ids[floor_idx]:
+		if int(nodes[node_id]["type"]) == -1 and not _neighbour_types(nodes, parents, node_id).has(type):
+			candidates.append(node_id)
+	if candidates.is_empty():
+		push_warning("MapGenerator: tidak bisa menaruh %s di lantai %d." % [node_type_label(type), floor_idx + 1])
+		return
+	nodes[candidates[rng.randi_range(0, candidates.size() - 1)]]["type"] = type
+
+## Tipe anti-perulangan yang sudah dipakai induk atau anak node ini.
+static func _neighbour_types(nodes : Dictionary, parents : Dictionary, node_id : String) -> Array:
 	var result : Array = []
-	for i in range(mini(count, jitter_pool.size())):
-		if not result.has(jitter_pool[i]):
-			result.append(jitter_pool[i])
-	if result.is_empty() and not candidates.is_empty():
-		result.append(candidates[0])
+	var neighbours : Array = []
+	neighbours.append_array(parents.get(node_id, []))
+	neighbours.append_array(nodes[node_id]["connections"])
+	for other_id in neighbours:
+		var t : int = int(nodes[other_id]["type"])
+		if NO_REPEAT_TYPES.has(t) and not result.has(t):
+			result.append(t)
 	return result
 
-static func _shuffle_with_rng(array : Array, rng : RandomNumberGenerator) -> void:
-	for i in range(array.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var tmp = array[i]
-		array[i] = array[j]
-		array[j] = tmp
+static func _parents_of(nodes : Dictionary) -> Dictionary:
+	var parents : Dictionary = {}
+	for node_id in nodes:
+		for child_id in nodes[node_id]["connections"]:
+			if not parents.has(child_id):
+				parents[child_id] = []
+			parents[child_id].append(node_id)
+	return parents
 
-static func _pick_node_type(floor_idx : int, floor_count : int, rng : RandomNumberGenerator) -> int:
-	if floor_idx == 0:
-		return NodeType.COMBAT
-	if floor_idx == floor_count - 1:
-		return NodeType.BOSS
-	if floor_idx == floor_count - 2:
-		return NodeType.WORKSHOP
+static func _pick_node_type(floor_idx : int, banned : Array, rng : RandomNumberGenerator) -> int:
 	var weights : Dictionary = {
 		NodeType.COMBAT: 45.0,
 		NodeType.ELITE: 0.0,
@@ -128,14 +206,20 @@ static func _pick_node_type(floor_idx : int, floor_count : int, rng : RandomNumb
 	if floor_idx >= 3:
 		weights[NodeType.ELITE] = 15.0 + float(floor_idx) * 1.5
 		weights[NodeType.COMBAT] = 40.0
+	for type in banned:
+		weights[type] = 0.0
 
 	var total : float = 0.0
 	for w in weights.values():
 		total += w
+	if total <= 0.0:
+		return NodeType.COMBAT
 	var roll : float = rng.randf() * total
 	var accum : float = 0.0
 	for type in weights.keys():
+		if weights[type] <= 0.0:
+			continue
 		accum += weights[type]
-		if roll <= accum:
+		if roll < accum:
 			return type
 	return NodeType.COMBAT

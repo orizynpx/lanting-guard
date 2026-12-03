@@ -328,7 +328,7 @@ shader_parameter/color_bands = 4
 script = ExtResource("2_ixa71")
 level_select_packed_scene = null
 confirm_new_game = true
-game_scene_path = "uid://cemgjn2pc32jy"
+game_scene_path = "uid://cfgkftkljcrx8"
 credits_packed_scene = ExtResource("4_vsp5b")
 
 [node name="MenuAnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1492532975]

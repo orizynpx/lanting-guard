@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bv86w05aqq3jj" path="res://levels/map/map_canvas.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://brmhxurtkng60" path="res://levels/map/map_node_button.tscn" id="3"]
 [ext_resource type="Texture2D" uid="uid://b43bca4345dfh" path="res://assets/sprites/ui/map_background.png" id="3_me3sr"]
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="pause_menu_ctl"]
+[ext_resource type="PackedScene" uid="uid://cv2igyd24o16q" path="res://scenes/windows/pause_menu_layer.tscn" id="pause_menu_layer"]
 
 [node name="MapView" type="Control" unique_id=772385787]
 layout_mode = 3
@@ -60,3 +62,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Scrap: 0"
+
+[node name="PauseMenuController" type="Node" parent="."]
+script = ExtResource("pause_menu_ctl")
+pause_menu_packed = ExtResource("pause_menu_layer")

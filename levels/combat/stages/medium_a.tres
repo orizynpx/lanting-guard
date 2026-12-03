@@ -65,4 +65,4 @@ display_name = "Medium A"
 categories = Array[int]([0, 1])
 tier = 1
 waves = Array[ExtResource("9_wavedefi")]([SubResource("Resource_002"), SubResource("Resource_005"), SubResource("Resource_009")])
-scrap_reward = 20
+scrap_reward = 25

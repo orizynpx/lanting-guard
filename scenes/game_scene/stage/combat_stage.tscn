@@ -34,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_nsbd3")
-next_level_path = "res://scenes/map/map_view.tscn"
+next_level_path = "res://levels/map/map_view.tscn"
 enemy_scene = ExtResource("2_1ha27")
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]

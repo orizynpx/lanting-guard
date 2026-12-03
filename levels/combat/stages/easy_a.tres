@@ -49,3 +49,4 @@ script = ExtResource("1_combatst")
 display_name = "Easy A"
 stones = Array[ExtResource("2_stonedef")]([SubResource("Resource_001"), SubResource("Resource_002")])
 waves = Array[ExtResource("8_wavedefi")]([SubResource("Resource_004"), SubResource("Resource_007")])
+scrap_reward = 15
