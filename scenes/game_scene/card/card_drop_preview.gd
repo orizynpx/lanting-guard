@@ -1,92 +1,69 @@
 class_name CardDropPreview
 extends Control
+## While an item card is dragged, highlights what it would hit: a tile, a trash or a jukung.
+
+const VALID := Color(0.35, 1.0, 0.45)
+const INVALID := Color(1.0, 0.3, 0.3)
 
 var world : ECSWorld
+var grid : RiverGrid
 var world_to_screen : Callable
-
-const LOCK_ON_SEARCH_RADIUS : float = 220.0
+var screen_to_world : Callable
 
 var _card : CardResource
-var _target_position : Vector2 = Vector2.ZERO
-var _locked_unit_id : int = -1
-
-const EFFECT_COLORS := {
-	CardResource.ItemEffectType.DAMAGE: Color(1.0, 0.28, 0.2),
-	CardResource.ItemEffectType.CROWD_CONTROL: Color(0.3, 0.65, 1.0),
-	CardResource.ItemEffectType.HEAL: Color(0.35, 1.0, 0.45),
-}
+var _screen_position : Vector2
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
 
-func begin(card : CardResource, global_position : Vector2) -> void:
+func begin(card : CardResource, screen_position : Vector2) -> void:
 	if card == null or card.type != CardResource.CardType.ITEM:
 		return
 	_card = card
 	visible = true
-	_update_target(global_position)
+	update_target(screen_position)
 
-func update_target(global_position : Vector2) -> void:
+func update_target(screen_position : Vector2) -> void:
 	if _card == null:
 		return
-	_update_target(global_position)
+	_screen_position = screen_position
+	queue_redraw()
 
 func finish() -> void:
 	_card = null
-	_locked_unit_id = -1
 	visible = false
 	queue_redraw()
 
-func _update_target(global_position : Vector2) -> void:
-	_target_position = global_position
-	if _card.item_effect_type == CardResource.ItemEffectType.HEAL:
-		_locked_unit_id = _find_lock_on_ally(global_position)
-	queue_redraw()
-
-func _find_lock_on_ally(pos : Vector2) -> int:
-	if world == null:
-		return -1
-	var closest_id := -1
-	var closest_distance := LOCK_ON_SEARCH_RADIUS
-	for id in world.query([TransformComponent, FactionComponent]):
-		var faction : FactionComponent = world.get_component(id, FactionComponent)
-		if faction.type != FactionComponent.FactionType.PLAYER:
-			continue
-		var xform : TransformComponent = world.get_component(id, TransformComponent)
-		var screen_pos : Vector2 = world_to_screen.call(xform.position)
-		var distance := screen_pos.distance_to(pos)
-		if distance < closest_distance:
-			closest_distance = distance
-			closest_id = id
-	return closest_id
-
 func _draw() -> void:
-	if _card == null:
+	if _card == null or world == null or grid == null:
 		return
-	match _card.item_effect_type:
-		CardResource.ItemEffectType.HEAL:
-			_draw_lock_on()
-		CardResource.ItemEffectType.CROWD_CONTROL:
-			_draw_area(_card.item_radius, EFFECT_COLORS[CardResource.ItemEffectType.CROWD_CONTROL])
-		_:
-			_draw_area(_card.item_radius, EFFECT_COLORS[CardResource.ItemEffectType.DAMAGE])
+	var world_pos : Vector2 = screen_to_world.call(_screen_position)
+	var cell := grid.world_to_cell(world_pos)
+	match _card.item_target:
+		CardResource.ItemTarget.TILE:
+			var ok := grid.is_in_bounds(cell) and not grid.is_stone(cell)
+			_draw_cell(cell, VALID if ok else INVALID)
+		CardResource.ItemTarget.TRASH:
+			var trash_id := ItemTargeting.find_trash(world, world_pos)
+			if trash_id != -1:
+				var xform : TransformComponent = world.get_component(trash_id, TransformComponent)
+				_draw_ring(world_to_screen.call(xform.position), VALID)
+			else:
+				_draw_ring(_screen_position, INVALID)
+		CardResource.ItemTarget.JUKUNG:
+			var ok := grid.boat_at(cell) != -1
+			_draw_cell(cell, VALID if ok else INVALID)
+		CardResource.ItemTarget.PLAYER:
+			_draw_ring(_screen_position, VALID)
 
-func _draw_area(radius : float, color : Color) -> void:
-	draw_circle(_target_position, radius, Color(color.r, color.g, color.b, 0.18))
-	draw_arc(_target_position, radius, 0.0, TAU, 48, color, 3.0, true)
+func _draw_cell(cell : Vector2i, color : Color) -> void:
+	var top_left : Vector2 = world_to_screen.call(grid.origin + Vector2(cell) * grid.cell_size)
+	var bottom_right : Vector2 = world_to_screen.call(grid.origin + Vector2(cell + Vector2i.ONE) * grid.cell_size)
+	var rect := Rect2(top_left, bottom_right - top_left)
+	draw_rect(rect, Color(color.r, color.g, color.b, 0.25))
+	draw_rect(rect, color, false, 3.0)
 
-func _draw_lock_on() -> void:
-	var color : Color = EFFECT_COLORS[CardResource.ItemEffectType.HEAL]
-	var center := _target_position
-	var found_unit := _locked_unit_id != -1 and world != null
-	if found_unit:
-		var xform : TransformComponent = world.get_component(_locked_unit_id, TransformComponent)
-		if xform:
-			center = world_to_screen.call(xform.position)
-		else:
-			found_unit = false
-	var lock_radius := 34.0 if found_unit else 12.0
-	draw_arc(center, lock_radius, 0.0, TAU, 32, color, 3.0, true)
-	draw_arc(center, lock_radius * 0.6, 0.0, TAU, 24, color, 2.0, true)
+func _draw_ring(center : Vector2, color : Color) -> void:
+	draw_arc(center, 30.0, 0.0, TAU, 32, color, 3.0, true)

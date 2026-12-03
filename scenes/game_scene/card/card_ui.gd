@@ -38,22 +38,15 @@ func setup(new_card : CardResource) -> void:
 	if name_label:
 		name_label.text = card.card_name
 	if type_label:
-		type_label.text = "UNIT" if card.type == CardResource.CardType.UNIT else "ITEM"
+		type_label.text = "JUKUNG" if card.type == CardResource.CardType.UNIT else "BARANG"
 	if art_rect and card.texture:
 		art_rect.texture = card.texture
 	if stat_label:
 		if card.type == CardResource.CardType.UNIT:
-			var cost_suffix := "  Slot %d  Scrap %d" % [card.unit_slot_cost, card.scrap_cost]
-			stat_label.text = "HP %d  DMG %d%s" % [card.unit_max_health, card.unit_attack_damage, cost_suffix]
+			stat_label.text = "HP %d  DMG %d  Slot %d" % [card.unit_max_health, card.unit_attack_damage, card.unit_slot_cost]
 		else:
-			var cost_suffix := " Energy %d" % card.energy_cost
-			match card.item_effect_type:
-				CardResource.ItemEffectType.HEAL:
-					stat_label.text = "HEAL %d%s" % [card.item_heal_amount, cost_suffix]
-				CardResource.ItemEffectType.CROWD_CONTROL:
-					stat_label.text = "SLOW %d%%  AoE %d%s" % [int((1.0 - card.item_slow_multiplier) * 100), int(card.item_radius), cost_suffix]
-				_:
-					stat_label.text = "DMG %d  AoE %d%s" % [card.item_damage, int(card.item_radius), cost_suffix]
+			var effect_text := card.item_effect.describe() if card.item_effect else ""
+			stat_label.text = "%s  Energi %d" % [effect_text, card.energy_cost]
 
 func set_playable(playable : bool) -> void:
 	_playable = playable

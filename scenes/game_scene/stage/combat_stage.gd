@@ -108,6 +108,8 @@ func _ready() -> void:
 	hand_ui.card_play_requested.connect(_on_card_play_requested)
 	drop_preview.world = world
 	drop_preview.world_to_screen = _world_to_screen
+	drop_preview.screen_to_world = _screen_to_world
+	drop_preview.grid = _grid
 	hand_ui.card_drag_started.connect(_on_card_drag_started)
 	hand_ui.card_drag_updated.connect(_on_card_drag_updated)
 	hand_ui.card_drag_ended.connect(_on_card_drag_ended)
