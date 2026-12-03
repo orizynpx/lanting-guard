@@ -38,6 +38,7 @@ signal level_changed(level_path : String)
 @onready var world_node : Node2D = %World
 @onready var speed_button : Button = %SpeedButton
 @onready var pause_button : Button = %PauseButton
+@onready var trash_preview_panel : TrashPreviewPanel = %TrashPreviewPanel
 
 var world := ECSWorld.new()
 var systems : Array[ECSSystem] = []
@@ -205,7 +206,7 @@ func _build_controllers() -> void:
 
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
-	speed_button.pressed.connect(_speed.cycle)
+	speed_button.pressed.connect(_on_speed_button_pressed)
 	_speed.reset()
 
 ## Energi, slot and scrap start from the run's stats (or the test config when run with F6).
@@ -282,6 +283,11 @@ func _on_phase_button_pressed() -> void:
 func _apply_phase(phase : int) -> void:
 	_hud.show_phase(phase)
 	_tap.clear()
+	if phase == CombatPhaseController.Phase.PREPARATION:
+		_speed.reset()
+	else:
+		trash_preview_panel.visible = false
+	_update_speed_button()
 	if phase == CombatPhaseController.Phase.PREPARATION:
 		_card_play.cancel_pending()
 		_unit_placement.clear_summons()
@@ -414,8 +420,21 @@ func _hud_show_slots(used: int, max_slot: int):
 func _on_deck_label_pressed() -> void:
 	deck_view_ui.show_cards(_deck.get_all_cards())
 
-func _on_speed_changed(multiplier : float) -> void:
-	speed_button.text = "%dx" % int(multiplier)
+func _on_speed_changed(_multiplier : float) -> void:
+	_update_speed_button()
+
+## Preparation: shows the coming wave. Combat: cycles the speed.
+func _on_speed_button_pressed() -> void:
+	if _phase_controller.is_preparation():
+		var wave := _wave_spawner.upcoming_wave()
+		trash_preview_panel.show_wave(_wave_spawner.current_wave + 1, wave.trash_kinds() if wave else [])
+	else:
+		_speed.cycle()
+
+func _update_speed_button() -> void:
+	if _phase_controller == null or _speed == null:
+		return
+	speed_button.text = "Lihat Sampah" if _phase_controller.is_preparation() else "%dx" % int(_speed.current())
 
 ## The template's PauseMenuController opens its menu on ui_cancel; the button sends the same action.
 func _on_pause_pressed() -> void:
