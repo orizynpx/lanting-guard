@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://c8deckviewui1" path="res://scenes/game_scene/card/deck_view_ui.tscn" id="12_aoe3c"]
 [ext_resource type="PackedScene" uid="uid://cs0hgm4wcbotb" path="res://levels/reward/reward_phase.tscn" id="13_1ha27"]
 [ext_resource type="Shader" uid="uid://de12vmk41fy1m" path="res://assets/shaders/water_background.gdshader" id="14_water"]
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="15_pausectl"]
+[ext_resource type="PackedScene" uid="uid://cv2igyd24o16q" path="res://scenes/windows/pause_menu_layer.tscn" id="16_pausemenu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_combat_water"]
 shader = ExtResource("14_water")
@@ -84,6 +86,10 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("10_6mew0")
 
+[node name="PauseMenuController" type="Node" parent="." unique_id=1685173288]
+script = ExtResource("15_pausectl")
+pause_menu_packed = ExtResource("16_pausemenu")
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=12315797]
 
 [node name="SafeAreaMarginContainer" parent="HUD" unique_id=1572284943 instance=ExtResource("10_gjaof")]
@@ -147,6 +153,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Deck: 0  Discard: 0"
 flat = true
+
+[node name="PauseButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=937901798]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "II"
 
 [node name="SpeedButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=937901797]
 unique_name_in_owner = true

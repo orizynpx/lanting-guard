@@ -37,6 +37,7 @@ signal level_changed(level_path : String)
 @onready var world_viewport_container : SubViewportContainer = %WorldViewportContainer
 @onready var world_node : Node2D = %World
 @onready var speed_button : Button = %SpeedButton
+@onready var pause_button : Button = %PauseButton
 
 var world := ECSWorld.new()
 var systems : Array[ECSSystem] = []
@@ -200,6 +201,7 @@ func _build_controllers() -> void:
 	_hud.set_modifier(_setup.modifier)
 
 	_tap = CardTapSelection.new()
+	pause_button.pressed.connect(_on_pause_pressed)
 
 	_speed = GameSpeedController.new()
 	_speed.speed_changed.connect(_on_speed_changed)
@@ -414,6 +416,13 @@ func _on_deck_label_pressed() -> void:
 
 func _on_speed_changed(multiplier : float) -> void:
 	speed_button.text = "%dx" % int(multiplier)
+
+## The template's PauseMenuController opens its menu on ui_cancel; the button sends the same action.
+func _on_pause_pressed() -> void:
+	var event := InputEventAction.new()
+	event.action = "ui_cancel"
+	event.pressed = true
+	Input.parse_input_event(event)
 
 ## Scene transitions
 
