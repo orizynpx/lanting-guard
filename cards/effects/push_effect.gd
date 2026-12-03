@@ -11,4 +11,4 @@ func describe() -> String:
 func apply(context : ItemContext) -> bool:
 	if context.target_id == -1:
 		return false
-	return TrashMoveOps.shift(context.world, context.grid, context.target_id, -tiles)
+	return TrashMoveOps.shift(context.world, context.grid, context.target_id, tiles)
