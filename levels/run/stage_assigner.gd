@@ -36,6 +36,9 @@ static func _assign_stage(info : Dictionary, config : RunConfig, category : int,
 	var candidates := _stages(config, category, tier)
 	if candidates.is_empty():
 		candidates = _stages(config, category, -1)
+	if candidates.is_empty() and category == CombatStageDefinition.Category.SUMBER_PENCEMARAN:
+		# No boss stage in the data yet (decision 10): use the hardest stage there is.
+		candidates = _stages(config, CombatStageDefinition.Category.PENCEMARAN_BESAR, CombatStageDefinition.Tier.HARD)
 	if candidates.is_empty():
 		push_warning("Tidak ada stage untuk kategori %d" % category)
 		return
