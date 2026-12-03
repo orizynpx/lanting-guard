@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://tye8jaxc42fu"]
+
+[ext_resource type="Script" uid="uid://d3ovv1lwtx2qr" path="res://ui/run_hud/run_hud.gd" id="1_fkkim"]
+[ext_resource type="PackedScene" uid="uid://m3mm7ngil71s" path="res://scenes/utilities/safe_area_margin_container.tscn" id="2_1q8us"]
+
+[node name="RunHud" type="Control" unique_id=22076587]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_fkkim")
+
+[node name="SafeAreaMarginContainer" parent="." unique_id=1572284943 instance=ExtResource("2_1q8us")]
+layout_mode = 1
+mouse_filter = 2
+
+[node name="RightMargin" type="MarginContainer" parent="SafeAreaMarginContainer" unique_id=1629479067]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="SafeAreaMarginContainer/RightMargin" unique_id=1333249465]
+layout_mode = 2
+
+[node name="Padding" type="MarginContainer" parent="SafeAreaMarginContainer/RightMargin/PanelContainer" unique_id=2043032500]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="HBox" type="HBoxContainer" parent="SafeAreaMarginContainer/RightMargin/PanelContainer/Padding" unique_id=852692277]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HealthLabel" type="Label" parent="SafeAreaMarginContainer/RightMargin/PanelContainer/Padding/HBox" unique_id=1993602091]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "HP: 0/0"
+vertical_alignment = 1
+
+[node name="ScrapLabel" type="Label" parent="SafeAreaMarginContainer/RightMargin/PanelContainer/Padding/HBox" unique_id=736054159]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Scrap: 0"
+vertical_alignment = 1
+
+[node name="LeftMargin" type="MarginContainer" parent="SafeAreaMarginContainer" unique_id=1629479068]
+layout_mode = 1
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="PauseButton" type="Button" parent="SafeAreaMarginContainer/LeftMargin" unique_id=921514105]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Pause"
+theme_override_font_sizes/font_size = 18
+text = "II"

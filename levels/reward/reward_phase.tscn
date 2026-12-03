@@ -48,9 +48,9 @@ layout_mode = 2
 theme_override_constants/separation = 18
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=537009274]
+theme_type_variation = &"LabelLarge"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "Victory! Choose a Reward"
 horizontal_alignment = 1
 

@@ -26,12 +26,12 @@ func _ready() -> void:
 func show_wave(wave_number : int, trash_kinds : Array) -> void:
 	for child in _list.get_children():
 		child.queue_free()
-	_add_line("Gelombang %d" % wave_number, 14)
+	_add_line("Gelombang %d" % wave_number)
 	if trash_kinds.is_empty():
-		_add_line("Tidak ada sampah.", 12)
+		_add_line("Tidak ada sampah.", SMALL)
 	for def in trash_kinds:
-		_add_line("%s — HP %d, kecepatan %.1f%s" % [def.display_name, def.max_health, def.speed_mult, _traits(def)], 12)
-	_add_line("(ketuk untuk menutup)", 10)
+		_add_line("%s — HP %d, kecepatan %.1f%s" % [def.display_name, def.max_health, def.speed_mult, _traits(def)], SMALL)
+	_add_line("(ketuk untuk menutup)", SMALL)
 	visible = true
 
 func _traits(def : TrashDefinition) -> String:
@@ -41,10 +41,13 @@ func _traits(def : TrashDefinition) -> String:
 			parts.append(TRAIT_TEXT[t.get_script().get_global_name()])
 	return "" if parts.is_empty() else ", " + ", ".join(parts)
 
-func _add_line(text : String, size : int) -> void:
+## Variasi theme (main_theme.tres) untuk teks kecil.
+const SMALL := &"LabelSmall"
+
+func _add_line(text : String, variation : StringName = &"") -> void:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", size)
+	label.theme_type_variation = variation
 	_list.add_child(label)
 
 func _on_gui_input(event : InputEvent) -> void:

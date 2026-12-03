@@ -13,15 +13,15 @@ extends ECSEntity
 var _selected : bool = false
 var _drag_invalid : bool = false
 
-const HEALTH_BAR_WIDTH := 14
-const HEALTH_BAR_HEIGHT := 2.0
-const HEALTH_BAR_Y_OFFSET := -12.0
+## Sprites are 40x28 with the 24x20 cell at (8, 8), like boulders: drawn 4 px above the cell centre.
+const SPRITE_OFFSET := Vector2(0, -4)
 ## Drawn when the unit has no texture (Rakit Bambu placeholder).
 const PLACEHOLDER_SIZE := Vector2(16, 10)
 const PLACEHOLDER_COLOR := Color(0.75, 0.6, 0.3, 1.0)
 
 func setup(ecs_world : ECSWorld) -> void:
 	$Sprite2D.texture = texture
+	$Sprite2D.offset = SPRITE_OFFSET
 	_register(ecs_world)
 	world.add_component(entity_id, HealthComponent.new(max_health, max_health))
 	world.add_component(entity_id, FactionComponent.new(FactionComponent.FactionType.PLAYER))
@@ -29,6 +29,9 @@ func setup(ecs_world : ECSWorld) -> void:
 	var aoe := target_mode == CardResource.TargetMode.AOE_TILE
 	var lob := projectile == CardResource.ProjectileKind.LOB
 	world.add_component(entity_id, GridAttackComponent.new(AttackPattern.parse(attack_pattern), attack_damage, attack_cooldown, aoe, lob))
+	var hp_bar := SegmentHpBar.new()
+	add_child(hp_bar)
+	hp_bar.setup(world, entity_id, SegmentHpBar.Style.BOAT)
 	queue_redraw()
 
 func move_to(target_position : Vector2) -> void:
@@ -86,11 +89,3 @@ func _draw() -> void:
 		var indicator_color := Color(1, 0.25, 0.25, 0.35) if _drag_invalid else Color(1, 1, 0, 0.35)
 		draw_circle(Vector2.ZERO, 10.0, indicator_color)
 
-	var health : HealthComponent = world.get_component(entity_id, HealthComponent)
-	if health == null:
-		return
-	var top_left := Vector2(-HEALTH_BAR_WIDTH * 0.5, HEALTH_BAR_Y_OFFSET)
-	var ratio : float = clampf(float(health.current) / float(maxi(health.max, 1)), 0.0, 1.0)
-	draw_rect(Rect2(top_left, Vector2(HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT)), Color(0, 0, 0, 0.6))
-	draw_rect(Rect2(top_left, Vector2(HEALTH_BAR_WIDTH * ratio, HEALTH_BAR_HEIGHT)), Color(0.25, 0.9, 0.35, 1.0))
-	draw_rect(Rect2(top_left, Vector2(HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT)), Color(0, 0, 0, 1.0), false, 1.0)

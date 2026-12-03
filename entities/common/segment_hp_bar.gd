@@ -1,0 +1,82 @@
+class_name SegmentHpBar
+extends Node2D
+## HP bar made of one segment per max HP, so tougher boats and trash get longer bars.
+## Pieces: left (4 px, includes the left outline) for the first HP, right (3 px, includes the right
+## outline) for the last HP, middle (3 px) for every HP in between. Width = 3 * max + 1.
+## Horizontally centred on the owner (the cell centre); its bottom edge sits BOTTOM_GAP px above the
+## bottom edge of the owner's cell. Drawn one z level above its owner so sprites never hide it.
+
+enum Style { BOAT, TRASH }
+
+const DIR := "res://assets/sprites/hp/"
+const EMPTY := {
+	"left": preload(DIR + "boat_hp_segment_left_empty.png"),
+	"middle": preload(DIR + "boat_hp_segment_middle_empty.png"),
+	"right": preload(DIR + "boat_hp_segment_right_empty.png"),
+}
+const FILLED := {
+	Style.BOAT: {
+		"left": preload(DIR + "boat_hp_segment_left_filled.png"),
+		"middle": preload(DIR + "boat_hp_segment_middle_filled.png"),
+		"right": preload(DIR + "boat_hp_segment_right_filled.png"),
+	},
+	Style.TRASH: {
+		"left": preload(DIR + "trash_hp_segment_left_filled.png"),
+		"middle": preload(DIR + "trash_hp_segment_middle_filled.png"),
+		"right": preload(DIR + "trash_hp_segment_right_filled.png"),
+	},
+}
+const LEFT_WIDTH := 4
+const SEGMENT_WIDTH := 3
+const HEIGHT := 3
+## Gap (px) between the bar's bottom edge and the cell's bottom edge.
+const BOTTOM_GAP := 2
+
+var style : Style = Style.BOAT
+var _world : ECSWorld
+var _entity_id := -1
+var _current := -1
+var _max := -1
+
+func setup(ecs_world : ECSWorld, entity_id : int, bar_style : Style) -> void:
+	_world = ecs_world
+	_entity_id = entity_id
+	style = bar_style
+	z_index = 1
+
+func _process(_delta : float) -> void:
+	if _world == null:
+		return
+	var health : HealthComponent = _world.get_component(_entity_id, HealthComponent)
+	if health == null:
+		return
+	if health.current != _current or health.max != _max:
+		_current = health.current
+		_max = health.max
+		queue_redraw()
+
+func _draw() -> void:
+	if _max <= 0:
+		return
+	var count := _max
+	var filled := clampi(_current, 0, count)
+	var width := LEFT_WIDTH if count == 1 else SEGMENT_WIDTH * count + 1
+	var y := RiverGrid.CELL_SIZE.y * 0.5 - BOTTOM_GAP - HEIGHT
+	var x := -floorf(width * 0.5)
+	if count == 1:
+		# One HP: the left piece without its shading column, closed by the right piece's outline.
+		var tex : Texture2D = _piece("left", filled >= 1)
+		draw_texture_rect_region(tex, Rect2(x, y, 3, HEIGHT), Rect2(0, 0, 3, HEIGHT))
+		var cap : Texture2D = _piece("right", filled >= 1)
+		draw_texture_rect_region(cap, Rect2(x + 3, y, 1, HEIGHT), Rect2(2, 0, 1, HEIGHT))
+		return
+	for i in count:
+		var is_filled := i < filled
+		if i == 0:
+			draw_texture(_piece("left", is_filled), Vector2(x, y))
+		else:
+			var px := x + LEFT_WIDTH + SEGMENT_WIDTH * (i - 1)
+			draw_texture(_piece("right" if i == count - 1 else "middle", is_filled), Vector2(px, y))
+
+func _piece(part : String, is_filled : bool) -> Texture2D:
+	return FILLED[style][part] if is_filled else EMPTY[part]

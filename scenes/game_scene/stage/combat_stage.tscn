@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="15_pausectl"]
 [ext_resource type="PackedScene" uid="uid://cv2igyd24o16q" path="res://scenes/windows/pause_menu_layer.tscn" id="16_pausemenu"]
 [ext_resource type="Script" path="res://ui/trash_preview_panel.gd" id="17_trashprev"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arena/bg_arena.png" id="18_arena_bg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_combat_water"]
 shader = ExtResource("14_water")
@@ -76,6 +77,13 @@ render_target_update_mode = 4
 [node name="World" type="Node2D" parent="WorldViewportContainer/WorldViewport" unique_id=500000003]
 unique_name_in_owner = true
 texture_filter = 1
+y_sort_enabled = true
+
+[node name="ArenaBackground" type="Sprite2D" parent="WorldViewportContainer/WorldViewport/World"]
+unique_name_in_owner = true
+z_index = -10
+position = Vector2(160, 72)
+texture = ExtResource("18_arena_bg")
 
 [node name="Player" parent="WorldViewportContainer/WorldViewport/World" unique_id=1601606335 instance=ExtResource("9_pojro")]
 unique_name_in_owner = true
@@ -119,49 +127,51 @@ layout_mode = 2
 alignment = 2
 
 [node name="HealthLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1847131792]
+theme_type_variation = &"LabelSmall"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
 text = "HP"
 
 [node name="ScrapLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1744445825]
+theme_type_variation = &"LabelSmall"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
 text = "Scrap: 0"
 
 [node name="EnergyLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1134466543]
+theme_type_variation = &"LabelSmall"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
 text = "Energy: 0"
 
 [node name="SlotLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=720124512]
+theme_type_variation = &"LabelSmall"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
 text = "Slots : 0/0"
 
 [node name="WaveLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1148670224]
+theme_type_variation = &"LabelSmall"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
 text = "Wave 0/0"
 
 [node name="DeckLabel" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1847131793]
+theme_type_variation = &"ButtonSmall"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
 text = "Deck: 0  Discard: 0"
 flat = true
 
 [node name="PauseButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=937901798]
+theme_type_variation = &"ButtonSmall"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 text = "II"
 
 [node name="SpeedButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=937901797]
+theme_type_variation = &"ButtonSmall"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Speed"
@@ -174,7 +184,6 @@ theme_override_constants/separation = 12
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
 text = "Preparation Phase"
 vertical_alignment = 1
 

@@ -17,16 +17,12 @@ signal node_activated(node_id : String, node_type : int)
 
 @onready var scroll : ScrollContainer = %Scroll
 @onready var content : MapCanvas = %Content
-@onready var scrap_label : Label = %ScrapLabel
 
 var _map_data : Dictionary = {}
 var _positions : Dictionary = {}
 var _buttons : Dictionary = {}
-#var _hud : MapHud = %Hud
 
 func _ready() -> void:
-	#_refresh_hud()
-
 	var data := RunManager.get_map_data()
 	node_activated.connect(_on_map_view_node_activated)
 	if not data.is_empty():
@@ -159,7 +155,3 @@ func _on_map_view_node_activated(node_id, node_type) -> void:
 			SceneLoader.load_scene("res://levels/workshop/workshop_stage.tscn")
 		MapGenerator.NodeType.EVENT:
 			SceneLoader.load_scene("res://levels/event/event_stage.tscn")
-
-#func _refresh_hud() -> void:
-	#_hud.show_scrap(RunManager.get_scrap())
-	#_hud.show_deck(RunManager.get_deck().size())

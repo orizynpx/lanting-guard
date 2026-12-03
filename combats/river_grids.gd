@@ -7,8 +7,10 @@ signal arus_changed
 
 const LEFT := Vector2i(-1, 0)
 const CELL_SIZE := Vector2(24, 20)
-const VIEW_HEIGHT := 144.0
-const ORIGIN_X := 96.0
+## Gameplay view before upscale (320x144 -> 1600x720).
+const VIEW_SIZE := Vector2(320, 144)
+## Gap between the grid's bottom edge and the bottom unsafe area.
+const GRID_BOTTOM_GAP := 12.0
 
 var rows : int
 var cols : int
@@ -24,13 +26,17 @@ var _arus_cells : Dictionary = {} # Vector2i -> true
 var _boat_cells : Dictionary = {} # Vector2i -> entity_id
 var _boat_by_id : Dictionary = {} # entity_id -> Vector2i
 
-## The grid is centred vertically in the 320x144 view, so a 3-row river (Sungai Sempit) moves down.
+## Anchored on the bottom-right cell: its right edge touches the right unsafe area (SafeArea.PAD_RIGHT)
+## and its bottom edge sits GRID_BOTTOM_GAP above the bottom unsafe area (SafeArea.PAD_BOTTOM).
+## With 9x5 cells of 24x20 the grid is 216x100 px at (96, 28). Fewer rows keep the same bottom edge.
 func _init(rows : int = 5, cols : int = 9, cell_size : Vector2 = CELL_SIZE, base_speed : float = 0.5) -> void:
 	self.rows = rows
 	self.cols = cols
 	self.cell_size = cell_size
 	self.base_speed = base_speed
-	origin = Vector2(ORIGIN_X, (VIEW_HEIGHT - rows * cell_size.y) / 2.0)
+	origin = Vector2(
+		VIEW_SIZE.x - SafeArea.PAD_RIGHT - cols * cell_size.x,
+		VIEW_SIZE.y - SafeArea.PAD_BOTTOM - GRID_BOTTOM_GAP - rows * cell_size.y)
 
 ## Geometry
 

@@ -131,6 +131,14 @@ func _ready() -> void:
 	_update_deck_label()
 
 func _spawn_grid_visuals() -> void:
+	var arena_tiles := ArenaTiles.new()
+	arena_tiles.grid = _grid
+	arena_tiles.z_index = -5 # above ArenaBackground (-10), below everything else
+	world_node.add_child(arena_tiles)
+	var arus_currents := ArusCurrents.new()
+	arus_currents.grid = _grid
+	arus_currents.z_index = -4 # above ArenaTiles (-5), below boulders, units and trash
+	world_node.add_child(arus_currents)
 	var debug_view := RiverGridDebugView.new()
 	debug_view.grid = _grid
 	world_node.add_child(debug_view)

@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://db1y7saqaraea"]
+
+[ext_resource type="Script" uid="uid://d1rleqb3jrh4b" path="res://levels/event/event_stage.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="pause_menu_ctl"]
+[ext_resource type="PackedScene" uid="uid://cv2igyd24o16q" path="res://scenes/windows/pause_menu_layer.tscn" id="pause_menu_layer"]
+[ext_resource type="PackedScene" uid="uid://tye8jaxc42fu" path="res://ui/run_hud/run_hud.tscn" id="run_hud"]
+
+[node name="EventStage" type="Control" unique_id=1781233995]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=271487938]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.1, 0.09, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=872760083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=59045256]
+custom_minimum_size = Vector2(600, 520)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=906808702]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1644116287]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=600320387]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Event"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ArtRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=353562514]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DescriptionLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1761002778]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="OptionsRow" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1745034886]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ResultLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=234162548]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1682368043]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+
+[node name="RunHud" parent="." instance=ExtResource("run_hud")]
+layout_mode = 1
+
+[node name="PauseMenuController" type="Node" parent="."]
+script = ExtResource("pause_menu_ctl")
+pause_menu_packed = ExtResource("pause_menu_layer")

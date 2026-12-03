@@ -63,12 +63,12 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="TitleLabel" type="Label" parent="SafeAreaMarginContainer/MenuContainer/TitleMargin/TitleContainer" unique_id=359406872]
+theme_type_variation = &"LabelLarge"
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 67.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 48
 text = "Lanting Guard"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -88,7 +88,6 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 34.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 24
 text = "Subtitle"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -161,6 +160,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="VersionLabel" type="Label" parent="SafeAreaMarginContainer/VersionMargin/VersionContainer" unique_id=793266470]
+theme_type_variation = &"LabelSmall"
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

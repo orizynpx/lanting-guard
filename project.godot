@@ -50,6 +50,10 @@ enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg", "res://addons/maa
 
 Base=""
 
+[gui]
+
+theme/custom="res://assets/themes/main_theme.tres"
+
 [internationalization]
 
 locale/translations=PackedStringArray("res://addons/maaacks_game_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.fr.translation")

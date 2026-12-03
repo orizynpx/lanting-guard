@@ -161,6 +161,25 @@ static func _assign_types(nodes : Dictionary, floor_node_ids : Array, rng : Rand
 			var banned := _neighbour_types(nodes, parents, node_id)
 			nodes[node_id]["type"] = _pick_node_type(floor_idx, banned, rng)
 
+	# Minimal satu Peristiwa per map.
+	_ensure_at_least_one(nodes, floor_node_ids, NodeType.EVENT, rng)
+
+## Jika map belum punya `type`, ubah satu node Pencemaran acak (bukan di lantai tetap) menjadi `type`.
+## Hanya dipanggil untuk tipe anti-perulangan; karena tipe itu belum ada sama sekali, tidak ada perulangan baru.
+static func _ensure_at_least_one(nodes : Dictionary, floor_node_ids : Array, type : int, rng : RandomNumberGenerator) -> void:
+	var candidates : Array = []
+	for floor_idx in range(1, floor_node_ids.size() - 2):
+		for node_id in floor_node_ids[floor_idx]:
+			var t := int(nodes[node_id]["type"])
+			if t == type:
+				return
+			if t == NodeType.COMBAT:
+				candidates.append(node_id)
+	if candidates.is_empty():
+		push_warning("MapGenerator: tidak ada node yang bisa dijadikan %s." % node_type_label(type))
+		return
+	nodes[candidates[rng.randi_range(0, candidates.size() - 1)]]["type"] = type
+
 ## Menjadikan satu node acak di lantai itu bertipe `type`, tanpa melanggar aturan perulangan.
 static func _force_one(nodes : Dictionary, parents : Dictionary, floor_node_ids : Array, floor_idx : int, type : int, rng : RandomNumberGenerator) -> void:
 	if floor_idx < 1 or floor_idx > floor_node_ids.size() - 3:
