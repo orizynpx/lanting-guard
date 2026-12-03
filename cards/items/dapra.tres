@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
 [ext_resource type="Script" uid="uid://bk6j0gms6sjn6" path="res://cards/effects/shield_effect.gd" id="2_shieldef"]
+[ext_resource type="Texture2D" uid="uid://dcpn3kxw315n1" path="res://assets/sprites/items/Dapra.png" id="3_3iadx"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_shieldef")
@@ -11,6 +12,7 @@ script = ExtResource("1_cardreso")
 card_name = "Dapra"
 card_id = "dapra"
 type = 0
+texture = ExtResource("3_3iadx")
 description = "Pasang ke satu jukung: +2 HP, dan selama 6 detik jukung itu tidak bisa karam (bertahan dengan 1 HP)."
 energy_cost = 2
 shop_price = 25

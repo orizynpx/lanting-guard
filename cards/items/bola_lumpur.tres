@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://b0d2kcymyygvh"]
 
-[ext_resource type="Texture2D" uid="uid://btfefavra6jq5" path="res://assets/sprites/cards/card_symbol_bola_lumpur.png" id="2_744fk"]
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="2_cardreso"]
+[ext_resource type="Texture2D" uid="uid://n4gyjuo3x7ty" path="res://assets/sprites/items/BolaLumpur.png" id="3_33l2h"]
 [ext_resource type="Script" uid="uid://c2q7w0u4obf21" path="res://cards/effects/mud_tile_effect.gd" id="3_mudtilee"]
 
 [sub_resource type="Resource" id="Resource_001"]
@@ -12,7 +12,7 @@ script = ExtResource("2_cardreso")
 card_name = "Bola Lumpur"
 card_id = "bola_lumpur"
 type = 0
-texture = ExtResource("2_744fk")
+texture = ExtResource("3_33l2h")
 description = "Lempar ke petak sungai: petak itu jadi lumpur selama 8 detik. Sampah yang melewatinya melambat selama 5 detik."
 energy_cost = 2
 shop_price = 25

@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
 [ext_resource type="Script" uid="uid://byubxyw5bu0nh" path="res://cards/effects/jamu_effect.gd" id="2_jamueffe"]
+[ext_resource type="Texture2D" uid="uid://bts6g6gt2uqsl" path="res://assets/sprites/items/Jamu.png" id="3_kt0w5"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_jamueffe")
 
 [resource]
 script = ExtResource("1_cardreso")
-card_name = "Obat Kuat"
+card_name = "Jamu"
 card_id = "jamu"
 type = 0
+texture = ExtResource("3_kt0w5")
 description = "Langsung dapat 2 Energi, tapi Energi terisi setengah kali lebih lambat selama 10 detik."
 energy_cost = 0
 shop_price = 25

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
 [ext_resource type="Script" uid="uid://dhu8gcgw26arx" path="res://cards/effects/push_effect.gd" id="2_pusheffe"]
+[ext_resource type="Texture2D" uid="uid://bksvxyxm3legv" path="res://assets/sprites/cards/Ububan.png" id="3_4336f"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_pusheffe")
@@ -11,6 +12,7 @@ script = ExtResource("1_cardreso")
 card_name = "Ububan"
 card_id = "ububan"
 type = 0
+texture = ExtResource("3_4336f")
 description = "Tiup satu sampah mundur 2 petak menjauhi rumah lanting."
 shop_price = 25
 item_effect = SubResource("Resource_001")

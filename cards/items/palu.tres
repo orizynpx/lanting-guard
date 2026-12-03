@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://gip7dij4f5nm"]
 
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="2_cardreso"]
-[ext_resource type="Texture2D" uid="uid://8ygtgynnmo1r" path="res://assets/sprites/cards/card_symbol_palureka.png" id="2_gf7rf"]
+[ext_resource type="Texture2D" uid="uid://d0c5foa6eb2h7" path="res://assets/sprites/items/Palu.png" id="3_a5fek"]
 [ext_resource type="Script" uid="uid://beg86yecd51qe" path="res://cards/effects/heal_jukung_effect.gd" id="3_healjuku"]
 
 [sub_resource type="Resource" id="Resource_001"]
@@ -12,7 +12,7 @@ script = ExtResource("2_cardreso")
 card_name = "Palu"
 card_id = "palu"
 type = 0
-texture = ExtResource("2_gf7rf")
+texture = ExtResource("3_a5fek")
 description = "Perbaiki satu jukung: pulihkan 2 HP."
 energy_cost = 3
 shop_price = 20
