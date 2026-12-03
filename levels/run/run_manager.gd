@@ -11,7 +11,6 @@ const DEFAULT_CONFIG_PATH : String = "res://levels/run/default_run_config.tres"
 @export var max_hp : int = 0
 @export var scrap : int = 0
 @export var deck : Array[CardResource] = []
-@export var card_removals : int = 0
 @export var max_energy : int = 4
 @export var wave_energy : int = 2
 @export var energy_regen_seconds : float = 4.0
@@ -164,25 +163,6 @@ static func filter_ownable_cards(pool : Array[CardResource]) -> Array[CardResour
 	for card in pool:
 		if can_add_card(card):
 			result.append(card)
-	return result
-
-## Shop
-
-static func get_card_removals() -> int:
-	return _state().card_removals
-
-static func remove_card(card : CardResource) -> bool:
-	var result := RunShopOps.remove_card(_state(), card)
-	if result:
-		GlobalState.save()
-	return result
-
-## Workshop
-
-static func upgrade_card(card : CardResource) -> CardResource:
-	var result := RunWorkshopOps.upgrade_card(_state(), card)
-	if result:
-		GlobalState.save()
 	return result
 
 ## Map progress

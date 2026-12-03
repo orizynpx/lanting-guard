@@ -7,7 +7,6 @@ static func start_new_run(state : RunManager, config : RunConfig, run_seed : int
 	state.current_hp = config.starting_hp
 	state.scrap = 0
 	state.deck = RunDeckOps.dedupe_unit_cards(config.starting_deck)
-	state.card_removals = 0
 	state.max_energy = config.starting_max_energy
 	state.wave_energy = config.starting_wave_energy
 	state.energy_regen_seconds = config.energy_regen_seconds
@@ -33,7 +32,6 @@ static func clear(state : RunManager) -> void:
 	state.max_hp = 0
 	state.scrap = 0
 	state.deck = []
-	state.card_removals = 0
 	state.max_energy = 0
 	state.wave_energy = 0
 	state.energy_regen_seconds = 0.0
