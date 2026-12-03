@@ -192,7 +192,6 @@ func _get_starting_deck() -> Array[CardResource]:
 func _physics_process(delta : float) -> void:
 	if _game_over:
 		return
-	_unit_placement.heal_all_units()
 	_energy.process(delta)
 	for system in systems:
 		system.process(world, delta)
@@ -275,6 +274,7 @@ func _on_card_drag_ended(_card : CardResource) -> void:
 func _on_wave_cleared(_wave : int) -> void:
 	if _game_over:
 		return
+	_unit_placement.heal_all_units()
 	_phase_controller.set_phase(CombatPhaseController.Phase.PREPARATION)
 	phase_button.visible = true
 
