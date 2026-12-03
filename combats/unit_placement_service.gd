@@ -25,6 +25,8 @@ func place_unit(card : CardResource, drop_position : Vector2) -> int:
 	unit.attack_damage = card.unit_attack_damage
 	unit.attack_pattern = card.unit_attack_pattern
 	unit.attack_cooldown = card.unit_attack_cooldown
+	unit.target_mode = card.unit_target_mode
+	unit.projectile = card.unit_projectile
 	_parent.add_child(unit)
 	unit.position = _grid.cell_to_world(cell)
 	unit.texture = card.texture

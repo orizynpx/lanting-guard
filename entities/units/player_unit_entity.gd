@@ -6,6 +6,8 @@ extends ECSEntity
 @export var attack_damage : int = 10
 @export_multiline var attack_pattern : String = "JXXX" ## J = boat, X = hit cell (see AttackPattern)
 @export var attack_cooldown : float = 1.0
+@export var target_mode : CardResource.TargetMode = CardResource.TargetMode.SINGLE
+@export var projectile : CardResource.ProjectileKind = CardResource.ProjectileKind.STRAIGHT
 @export var texture: Texture2D
 
 var _selected : bool = false
@@ -21,7 +23,9 @@ func setup(ecs_world : ECSWorld) -> void:
 	world.add_component(entity_id, HealthComponent.new(max_health, max_health))
 	world.add_component(entity_id, FactionComponent.new(FactionComponent.FactionType.PLAYER))
 	world.add_component(entity_id, MotionComponent.new(move_speed, Vector2.ZERO, position))
-	world.add_component(entity_id, GridAttackComponent.new(AttackPattern.parse(attack_pattern), attack_damage, attack_cooldown))
+	var aoe := target_mode == CardResource.TargetMode.AOE_TILE
+	var lob := projectile == CardResource.ProjectileKind.LOB
+	world.add_component(entity_id, GridAttackComponent.new(AttackPattern.parse(attack_pattern), attack_damage, attack_cooldown, aoe, lob))
 	queue_redraw()
 
 func move_to(target_position : Vector2) -> void:

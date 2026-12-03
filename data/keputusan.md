@@ -22,3 +22,4 @@ bersama tim; jika berbeda dari default, ubah data/kode yang disebut di kolom **D
 | 15 | Kecepatan | Build rilis 1x/2x; 4x/16x hanya build debug | `GameSpeedController` | |
 
 | 16 | Ledakan Aki Mobil | 2 damage ke jukung dalam radius 1 tile | `ExplodeTrait` | |
+| 17 | Lebih Banyak Arus | +1 arus di setiap gelombang; isi sampahnya menyalin arus lain di gelombang itu | `CombatModifierOps` | |

@@ -1,6 +1,13 @@
 class_name ContactSystem
 extends ECSSystem
-## Trash touching a boat or the base deals its current HP as damage and is destroyed.
+## Trash touching a jukung or the base deals its current HP as damage and is destroyed.
+## - A lone Eceng Gondok sinks without damage.
+## - Jaring Ikan Bekas stuns the jukung it hits; Aki Mobil explodes on hitting a jukung.
+
+var _grid : RiverGrid
+
+func _init(grid : RiverGrid) -> void:
+	_grid = grid
 
 func process(world : ECSWorld, _delta : float) -> void:
 	for id in world.query([ContactComponent, HealthComponent]):
@@ -11,9 +18,17 @@ func process(world : ECSWorld, _delta : float) -> void:
 			continue
 		var target_health : HealthComponent = world.get_component(contact.target_id, HealthComponent)
 		if target_health == null:
-			# Target (e.g. a boat) is already gone: let the trash keep flowing.
+			# Target (e.g. a jukung) is already gone: let the trash keep flowing.
 			world.remove_component(id, ContactComponent)
 			continue
+		if world.has_component(id, WaterHyacinthComponent):
+			health.current = 0
+			continue
+		if not contact.is_base:
+			var net : NetComponent = world.get_component(id, NetComponent)
+			if net:
+				StunSystem.apply(world, contact.target_id, net.stun_seconds)
+			TrashTraitOps.explode(world, _grid, id)
 		var damage := health.current
 		target_health.current = maxi(0, target_health.current - damage)
 		world.entity_damaged.emit(contact.target_id, damage)

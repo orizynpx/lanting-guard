@@ -1,13 +1,14 @@
 class_name RiverGrid
 extends RefCounted
-## River grid: geometry, stone/boat occupancy and the current (flow) of every cell.
-## Cells are Vector2i(column, row). Row 0 is the top. Column -1 is the base (rumah lanting).
+## River grid: geometry, boulders, boat occupancy, the current of every cell and the arus of the
+## active wave. Cells are Vector2i(column, row). Row 0 is the top. Column -1 is the base.
+
+signal arus_changed
 
 const LEFT := Vector2i(-1, 0)
-const UP := Vector2i(0, -1)
-const DOWN := Vector2i(0, 1)
-const DOWN_LEFT := Vector2i(-1, 1)
-const UP_LEFT := Vector2i(-1, -1)
+const CELL_SIZE := Vector2(24, 20)
+const VIEW_HEIGHT := 144.0
+const ORIGIN_X := 100.0
 
 var rows : int
 var cols : int
@@ -16,17 +17,20 @@ var origin : Vector2
 var base_speed : float ## tiles per second
 var base_entity_id : int = -1
 
-var _stones : Dictionary = {} # Vector2i -> true
+var _stones : Dictionary = {} # Vector2i -> Vector2i bend (0,-1) up or (0,1) down
 var _flow : Dictionary = {} # Vector2i -> Vector2i (cells not listed flow LEFT)
+var _arus_rows : Array[int] = []
+var _arus_cells : Dictionary = {} # Vector2i -> true
 var _boat_cells : Dictionary = {} # Vector2i -> entity_id
 var _boat_by_id : Dictionary = {} # entity_id -> Vector2i
 
-func _init(rows : int = 4, cols : int = 9, cell_size : Vector2 = Vector2(24, 20), origin : Vector2 = Vector2(100, 32), base_speed : float = 0.5) -> void:
+## The grid is centred vertically in the 320x144 view, so a 3-row river (Sungai Sempit) moves down.
+func _init(rows : int = 5, cols : int = 9, cell_size : Vector2 = CELL_SIZE, base_speed : float = 0.5) -> void:
 	self.rows = rows
 	self.cols = cols
 	self.cell_size = cell_size
-	self.origin = origin
 	self.base_speed = base_speed
+	origin = Vector2(ORIGIN_X, (VIEW_HEIGHT - rows * cell_size.y) / 2.0)
 
 ## Geometry
 
@@ -44,14 +48,16 @@ func world_to_cell(pos : Vector2) -> Vector2i:
 ## Center of the base column (-1), spanning all rows.
 func base_position() -> Vector2:
 	return Vector2(origin.x - cell_size.x * 0.5, origin.y + rows * cell_size.y * 0.5)
-	
-## Stones and currents
 
-func set_stones(cells : Array[Vector2i]) -> void:
+## Boulders and currents
+
+func set_stones(stones : Array[StoneDefinition]) -> void:
 	_stones.clear()
-	for cell in cells:
-		_stones[cell] = true
+	for stone in stones:
+		if stone:
+			_stones[stone.cell] = stone.direction_vector()
 	_rebuild_flow()
+	_rebuild_arus()
 
 func is_stone(cell : Vector2i) -> bool:
 	return _stones.has(cell)
@@ -59,17 +65,17 @@ func is_stone(cell : Vector2i) -> bool:
 func flow_at(cell : Vector2i) -> Vector2i:
 	return _flow.get(cell, LEFT)
 
-## The cell right of a stone sends trash diagonally past the stone: down-left if the stone is in
-## the top half, up-left otherwise. If that cell is blocked, try the other diagonal; if both are
-## blocked, keep LEFT.
+## The cell right of a boulder sends trash diagonally past it, up or down as the boulder says.
+## If that cell is blocked, the other diagonal; if both are blocked, LEFT.
 func _rebuild_flow() -> void:
 	_flow.clear()
 	for stone : Vector2i in _stones:
 		var target := stone + Vector2i(1, 0)
 		if not _is_open(target):
 			continue
-		var preferred := DOWN_LEFT if stone.y < rows / 2 else UP_LEFT
-		var fallback := UP_LEFT if preferred == DOWN_LEFT else DOWN_LEFT
+		var bend : Vector2i = _stones[stone]
+		var preferred := Vector2i(-1, bend.y)
+		var fallback := Vector2i(-1, -bend.y)
 		if _is_open(target + preferred):
 			_flow[target] = preferred
 		elif _is_open(target + fallback):
@@ -77,6 +83,33 @@ func _rebuild_flow() -> void:
 
 func _is_open(cell : Vector2i) -> bool:
 	return is_in_bounds(cell) and not is_stone(cell)
+
+## Arus of the active wave
+
+func set_arus_rows(arus_rows : Array[int]) -> void:
+	_arus_rows = arus_rows.duplicate()
+	_rebuild_arus()
+	arus_changed.emit()
+
+func get_arus_rows() -> Array[int]:
+	return _arus_rows.duplicate()
+
+## True if the cell is on an arus (bent by boulders). Cells right of the grid count for arus rows.
+func is_arus_cell(cell : Vector2i) -> bool:
+	if cell.x >= cols:
+		return _arus_rows.has(cell.y)
+	return _arus_cells.has(cell)
+
+## Each arus starts at the right edge of its row and follows the current to the base.
+func _rebuild_arus() -> void:
+	_arus_cells.clear()
+	for row in _arus_rows:
+		var cell := Vector2i(cols - 1, row)
+		var steps := 0
+		while is_in_bounds(cell) and not is_stone(cell) and steps < cols * rows:
+			_arus_cells[cell] = true
+			cell += flow_at(cell)
+			steps += 1
 
 ## Boats
 
@@ -99,16 +132,3 @@ func can_place_boat(cell : Vector2i, ignore_entity_id : int = -1) -> bool:
 		return false
 	var occupant := boat_at(cell)
 	return occupant == -1 or occupant == ignore_entity_id
-
-## Spawning
-
-## Rows whose last column is not a stone. Falls back to every row so waves can't stall.
-func spawn_rows() -> Array[int]:
-	var result : Array[int] = []
-	for row in rows:
-		if not is_stone(Vector2i(cols - 1, row)):
-			result.append(row)
-	if result.is_empty():
-		for row in rows:
-			result.append(row)
-	return result
