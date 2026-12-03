@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardResource" format=3]
+
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" path="res://cards/effects/shield_effect.gd" id="2_shieldef"]
+
+[sub_resource type="Resource" id="Resource_001"]
+script = ExtResource("2_shieldef")
+bonus_hp = 2
+seconds = 6.0
+
+[resource]
+script = ExtResource("1_cardreso")
+card_name = "Dapra"
+card_id = "dapra"
+type = 0
+description = "Memberi +2 HP kepada jukung. Jika jukung menerima fatal damage, jukung tidak jadi hancur dan selamat dengan 1 HP"
+energy_cost = 2
+shop_price = 25
+item_target = 2
+item_effect = SubResource("Resource_001")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardResource" format=3]
+
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" path="res://cards/effects/push_effect.gd" id="2_pusheffe"]
+
+[sub_resource type="Resource" id="Resource_001"]
+script = ExtResource("2_pusheffe")
+tiles = 2
+
+[resource]
+script = ExtResource("1_cardreso")
+card_name = "Ububan"
+card_id = "ububan"
+type = 0
+description = "Mendorong (push back) musuh sebesar 2 tile"
+energy_cost = 1
+shop_price = 25
+item_target = 1
+item_effect = SubResource("Resource_001")

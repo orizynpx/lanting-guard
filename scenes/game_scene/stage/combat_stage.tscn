@@ -5,9 +5,8 @@
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_6mew0"]
 [ext_resource type="Resource" uid="uid://b8ybvjsitwb7k" path="res://cards/units/jukung_striker.tres" id="4_dfy8o"]
 [ext_resource type="Resource" uid="uid://bjlhf83jeqx15" path="res://cards/units/jukung_sumpit.tres" id="5_vi1cd"]
-[ext_resource type="Resource" uid="uid://eqttexr50hjj" path="res://cards/items/hujan_damak.tres" id="6_oe8jj"]
 [ext_resource type="Script" uid="uid://bc7u4jeva5705" path="res://scenes/game_scene/tutorial_manager.gd" id="7_0blov"]
-[ext_resource type="Resource" uid="uid://gip7dij4f5nm" path="res://cards/items/palureka.tres" id="7_vi1cd"]
+[ext_resource type="Resource" uid="uid://gip7dij4f5nm" path="res://cards/items/palu.tres" id="7_vi1cd"]
 [ext_resource type="PackedScene" uid="uid://dpfqgt58nq4hm" path="res://scenes/game_scene/tutorials/tutorial_1.tscn" id="8_b4aor"]
 [ext_resource type="Resource" uid="uid://ccnhm50hxqfga" path="res://cards/items/lunta.tres" id="8_oe8jj"]
 [ext_resource type="PackedScene" uid="uid://dvjsli6hvr27" path="res://entities/house/player_entity.tscn" id="9_pojro"]
@@ -39,7 +38,7 @@ mouse_filter = 2
 script = ExtResource("1_nsbd3")
 next_level_path = "res://scenes/map/map_view.tscn"
 enemy_scene = ExtResource("2_1ha27")
-reward_card_pool = Array[ExtResource("3_6mew0")]([ExtResource("6_oe8jj"), ExtResource("4_dfy8o"), ExtResource("5_vi1cd"), ExtResource("7_vi1cd"), ExtResource("8_oe8jj")])
+reward_card_pool = Array[ExtResource("3_6mew0")]([ExtResource("4_dfy8o"), ExtResource("5_vi1cd"), ExtResource("7_vi1cd"), ExtResource("8_oe8jj")])
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
 unique_name_in_owner = true

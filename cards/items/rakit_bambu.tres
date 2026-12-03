@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardResource" format=3]
+
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" path="res://cards/effects/summon_raft_effect.gd" id="2_summonra"]
+
+[sub_resource type="Resource" id="Resource_001"]
+script = ExtResource("2_summonra")
+health = 7
+
+[resource]
+script = ExtResource("1_cardreso")
+card_name = "Rakit Bambu"
+card_id = "rakit_bambu"
+type = 0
+description = "Summon 1 Rakit Bambu (bamboo raft) yang secara entitas merupakan jukung tetapi tidak mempunyai damage, hanya HP sebanyak 7. Hancur ketika memasuki fase deployment (wave sebelumnya sudah selesai)"
+energy_cost = 4
+shop_price = 25
+item_target = 0
+item_effect = SubResource("Resource_001")

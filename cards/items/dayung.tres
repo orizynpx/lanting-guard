@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardResource" format=3]
+
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="1_cardreso"]
+[ext_resource type="Script" path="res://cards/effects/move_jukung_effect.gd" id="2_movejuku"]
+
+[sub_resource type="Resource" id="Resource_001"]
+script = ExtResource("2_movejuku")
+distance = 1
+
+[resource]
+script = ExtResource("1_cardreso")
+card_name = "Dayung"
+card_id = "dayung"
+type = 0
+description = "Memungkinkan pemain memindahkan satu jukung ke tile kosong di kiri, atas, kanan, ATAU bawahnya (1 tile on each direction)"
+energy_cost = 2
+shop_price = 25
+item_target = 2
+item_effect = SubResource("Resource_001")
