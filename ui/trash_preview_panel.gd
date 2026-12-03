@@ -38,11 +38,18 @@ func place_targets(preview : SpawnPreview, cell_size : Vector2, world_to_screen 
 	_clear_targets()
 	if preview.entries.is_empty():
 		_title.text += "\nTidak ada sampah."
-	for i in preview.entries.size():
+	# Back to front (by y), so the trash drawn in front also gets the tap.
+	var order : Array = range(preview.entries.size())
+	order.sort_custom(func(a : int, b : int) -> bool:
+		return (preview.entries[a]["sprite"] as Sprite2D).position.y < (preview.entries[b]["sprite"] as Sprite2D).position.y)
+	for i in order:
 		var entry : Dictionary = preview.entries[i]
 		var sprite : Sprite2D = entry["sprite"]
-		var top_left : Vector2 = world_to_screen.call(sprite.position - cell_size * 0.5)
-		var bottom_right : Vector2 = world_to_screen.call(sprite.position + cell_size * 0.5)
+		# Trash overlaps in the crowd: a box a bit smaller than a cell, later (front) trash on top.
+		var half := cell_size * 0.35
+		var centre := sprite.position + SpawnPreview.SPRITE_OFFSET
+		var top_left : Vector2 = world_to_screen.call(centre - half)
+		var bottom_right : Vector2 = world_to_screen.call(centre + half)
 		var box := Control.new()
 		box.position = top_left
 		box.size = bottom_right - top_left
