@@ -7,3 +7,9 @@ extends ItemEffect
 
 func describe() -> String:
 	return "Tandai: +%d Energi" % energy_reward
+
+func apply(context : ItemContext) -> bool:
+	if context.target_id == -1:
+		return false
+	context.world.add_component(context.target_id, MarkComponent.new(energy_reward, seconds))
+	return true

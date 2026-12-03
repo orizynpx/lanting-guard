@@ -5,14 +5,14 @@
 [ext_resource type="Resource" uid="uid://b8ybvjsitwb7k" path="res://cards/units/jukung_striker.tres" id="4_bnqko"]
 [ext_resource type="Resource" uid="uid://bjlhf83jeqx15" path="res://cards/units/jukung_sumpit.tres" id="5_as33y"]
 [ext_resource type="Resource" uid="uid://ccnhm50hxqfga" path="res://cards/items/lunta.tres" id="6_8k62b"]
-[ext_resource type="Resource" uid="uid://gip7dij4f5nm" path="res://cards/items/palureka.tres" id="7_pkuob"]
+[ext_resource type="Resource" uid="uid://gip7dij4f5nm" path="res://cards/items/palu.tres" id="7_pkuob"]
 [ext_resource type="Resource" uid="uid://b0d2kcymyygvh" path="res://cards/items/bola_lumpur.tres" id="8_dlkas"]
-[ext_resource type="Resource" uid="uid://eqttexr50hjj" path="res://cards/items/hujan_damak.tres" id="9_g2kuf"]
 [ext_resource type="Resource" uid="uid://c4mwtwwqpqcnl" path="res://cards/units/sudur_sumpit.tres" id="9_isbvc"]
 [ext_resource type="Script" path="res://levels/combat/combat_stage_definition.gd" id="10_stagedef"]
+[ext_resource type="Resource" path="res://cards/items/ububan.tres" id="12_ububan"]
 [ext_resource type="Resource" path="res://levels/combat/stages/easy_a.tres" id="11_easya"]
 
 [resource]
 script = ExtResource("1_q5xdy")
-starting_deck = Array[ExtResource("2_o1gm6")]([ExtResource("4_bnqko"), ExtResource("5_as33y"), ExtResource("6_8k62b"), ExtResource("7_pkuob"), ExtResource("8_dlkas"), ExtResource("9_g2kuf"), ExtResource("9_isbvc")])
+starting_deck = Array[ExtResource("2_o1gm6")]([ExtResource("9_isbvc"), ExtResource("4_bnqko"), ExtResource("8_dlkas"), ExtResource("6_8k62b"), ExtResource("6_8k62b"), ExtResource("12_ububan")])
 stages = Array[ExtResource("10_stagedef")]([ExtResource("11_easya")])

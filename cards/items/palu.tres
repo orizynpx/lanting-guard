@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://gip7dij4f5nm"]
+
+[ext_resource type="Texture2D" uid="uid://8ygtgynnmo1r" path="res://assets/sprites/cards/card_symbol_palureka.png" id="2_gf7rf"]
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="2_cardreso"]
+[ext_resource type="Script" path="res://cards/effects/heal_jukung_effect.gd" id="3_healjuku"]
+
+[sub_resource type="Resource" id="Resource_001"]
+script = ExtResource("3_healjuku")
+amount = 2
+
+[resource]
+script = ExtResource("2_cardreso")
+card_name = "Palu"
+card_id = "palu"
+type = 0
+texture = ExtResource("2_gf7rf")
+description = "Heal 2 HP jukung"
+energy_cost = 3
+shop_price = 20
+item_target = 2
+item_effect = SubResource("Resource_001")

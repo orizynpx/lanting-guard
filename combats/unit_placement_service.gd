@@ -1,7 +1,11 @@
 class_name UnitPlacementService
 extends RefCounted
 
+const RAFT_SCENE := preload("res://entities/units/player_unit_entity.tscn")
+
 var placed_unit_ids : Array[int] = []
+## Rakit Bambu: summoned jukung that cost no slot and vanish at the next preparation phase.
+var summoned_ids : Array[int] = []
 var placed_unit_cards : Dictionary = {} # entity_id -> CardResource
 
 var _world : ECSWorld
@@ -62,6 +66,10 @@ func find_unit_at(position : Vector2) -> int:
 
 ## Called when a placed unit dies or is retracted. Frees its cell and returns its card.
 func release_unit(entity_id : int) -> CardResource:
+	if entity_id in summoned_ids:
+		summoned_ids.erase(entity_id)
+		_grid.remove_boat(entity_id)
+		return null
 	if entity_id not in placed_unit_ids:
 		return null
 	_grid.remove_boat(entity_id)
@@ -69,6 +77,32 @@ func release_unit(entity_id : int) -> CardResource:
 	var card : CardResource = placed_unit_cards.get(entity_id)
 	placed_unit_cards.erase(entity_id)
 	return card
+
+func summon_raft(cell : Vector2i, health : int, texture : Texture2D) -> int:
+	if not _grid.can_place_boat(cell):
+		return -1
+	var raft : PlayerUnitEntity = RAFT_SCENE.instantiate()
+	raft.max_health = health
+	raft.attack_damage = 0
+	raft.attack_pattern = "J"
+	raft.texture = texture
+	_parent.add_child(raft)
+	raft.position = _grid.cell_to_world(cell)
+	raft.setup(_world)
+	_world.add_component(raft.entity_id, GridPositionComponent.new(cell, cell))
+	_grid.place_boat(cell, raft.entity_id)
+	summoned_ids.append(raft.entity_id)
+	return raft.entity_id
+
+## Removes every summoned raft (called when a preparation phase starts).
+func clear_summons() -> void:
+	for id in summoned_ids.duplicate():
+		_grid.remove_boat(id)
+		var node := _world.get_node(id)
+		_world.destroy_entity(id)
+		if node and is_instance_valid(node):
+			node.queue_free()
+	summoned_ids.clear()
 
 ## Restores every placed boat to full HP (called after a wave is cleared).
 func heal_all_units() -> void:

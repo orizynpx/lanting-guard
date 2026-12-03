@@ -43,3 +43,5 @@ func _draw() -> void:
 	draw_rect(Rect2(top_left, Vector2(HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT)), Color(0, 0, 0, 1.0), false, 1.0)
 	if world.has_component(entity_id, HyacinthShieldComponent):
 		draw_arc(Vector2.ZERO, 9.0, 0.0, TAU, 16, SHIELD_COLOR, 1.0)
+	if world.has_component(entity_id, MarkComponent):
+		draw_circle(Vector2(0, HEALTH_BAR_Y_OFFSET - 4), 1.5, Color(1, 0.9, 0.2))

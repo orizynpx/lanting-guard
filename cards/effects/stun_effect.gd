@@ -6,3 +6,9 @@ extends ItemEffect
 
 func describe() -> String:
 	return "Stun %d dtk" % int(seconds)
+
+func apply(context : ItemContext) -> bool:
+	if context.target_id == -1:
+		return false
+	StunSystem.apply(context.world, context.target_id, seconds)
+	return true

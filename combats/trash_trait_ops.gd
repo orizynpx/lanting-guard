@@ -26,4 +26,7 @@ static func on_destroyed(world : ECSWorld, grid : RiverGrid, trash_id : int, ene
 	var drop : EnergyDropComponent = world.get_component(trash_id, EnergyDropComponent)
 	if drop and randf() < drop.chance:
 		energy.gain(drop.amount)
+	var mark : MarkComponent = world.get_component(trash_id, MarkComponent)
+	if mark:
+		energy.gain(mark.energy_reward)
 	explode(world, grid, trash_id)
