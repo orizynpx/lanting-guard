@@ -159,7 +159,8 @@ func _item_effect(current : ItemEffect, row : Dictionary) -> ItemEffect:
 		_errors += 1
 		push_error("Import: unknown item effect '%s'" % row["effect"])
 		return current
-	var effect : ItemEffect = current if current and current.get_script() == scripts[row["effect"]] else scripts[row["effect"]].new()
+	# Untyped on purpose: each effect class has its own fields.
+	var effect = current if current and current.get_script() == scripts[row["effect"]] else scripts[row["effect"]].new()
 	var value = row["value"]
 	var duration = row["duration"]
 	match row["effect"]:
