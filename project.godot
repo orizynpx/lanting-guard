@@ -16,7 +16,7 @@ warnings/check_invalid_track_paths=false
 
 config/name="Lanting Guard"
 run/main_scene="uid://bmdu0uuqgqkx0"
-config/features=PackedStringArray("4.7", "Mobile")
+config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [audio]
@@ -38,9 +38,13 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/handheld/orientation=4
 
+[dotnet]
+
+project/assembly_name="Lanting Guard"
+
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/maaacks_game_template/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg")
 
 [global_group]
 
