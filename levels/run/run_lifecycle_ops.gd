@@ -1,22 +1,22 @@
 class_name RunLifecycleOps
 extends RefCounted
 
-static func start_new_run(
-	state : RunManager,
-	starting_deck : Array[CardResource],
-	starting_hp : int,
-	run_seed : int
-) -> void:
+static func start_new_run(state : RunManager, config : RunConfig, run_seed : int) -> void:
 	state.in_progress = true
-	state.max_hp = starting_hp
-	state.current_hp = starting_hp
+	state.max_hp = config.starting_hp
+	state.current_hp = config.starting_hp
 	state.scrap = 0
-	state.deck = RunDeckOps.dedupe_unit_cards(starting_deck)
-	state.map_data = {}
+	state.deck = RunDeckOps.dedupe_unit_cards(config.starting_deck)
+	state.card_removals = 0
+	state.max_energy = config.starting_max_energy
+	state.wave_energy = config.starting_wave_energy
+	state.energy_regen_seconds = config.energy_regen_seconds
+	state.max_slots = config.starting_max_slots
+	state.map_seed = run_seed if run_seed != -1 else randi()
+	state.map_data = MapGenerator.generate(state.map_seed)
 	state.current_node_id = ""
 	state.visited_node_ids = []
 	state.floor_index = 0
-	state.map_seed = run_seed if run_seed != -1 else randi()
 
 static func end(state : RunManager) -> void:
 	state.in_progress = false
@@ -27,6 +27,11 @@ static func clear(state : RunManager) -> void:
 	state.max_hp = 0
 	state.scrap = 0
 	state.deck = []
+	state.card_removals = 0
+	state.max_energy = 0
+	state.wave_energy = 0
+	state.energy_regen_seconds = 0.0
+	state.max_slots = 0
 	state.map_data = {}
 	state.current_node_id = ""
 	state.visited_node_ids = []

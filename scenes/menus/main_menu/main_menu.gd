@@ -6,7 +6,6 @@ extends MainMenu
 @export var level_select_packed_scene: PackedScene
 ## If true, have the player confirm before starting a new game if a game is in progress.
 @export var confirm_new_game : bool = true
-## Starting deck and HP for a new run.
 @onready var continue_game_button = %ContinueGameButton
 @onready var level_select_button = %LevelSelectButton
 @onready var new_game_confirmation = %NewGameConfirmation
@@ -19,6 +18,7 @@ func new_game() -> void:
 	if confirm_new_game and continue_game_button.visible:
 		new_game_confirmation.show()
 	else:
+		_start_fresh_run()
 		GameState.reset()
 		load_game_scene()
 
@@ -33,7 +33,6 @@ func _show_continue_if_set() -> void:
 
 func _ready() -> void:
 	super._ready()
-	run_config = preload("res://levels/run/default_run_config.tres")
 	_add_level_select_if_set()
 	_show_continue_if_set()
 
@@ -47,9 +46,10 @@ func _on_level_select_button_pressed() -> void:
 		level_select_scene.connect("level_selected", load_game_scene)
 
 func _on_new_game_confirmation_confirmed() -> void:
+	_start_fresh_run()
 	GameState.reset()
 	load_game_scene()
 
-func _start_new_run() -> void:
-	GameState.reset()
-	RunManager.start_new_run(run_config.starting_deck, run_config.starting_hp)
+## Starts a run with a generated map (overrides the template's version, which lives in an ignored addon).
+func _start_fresh_run() -> void:
+	RunManager.start_new_run(run_config if run_config else load("res://levels/run/default_run_config.tres"))

@@ -10,6 +10,10 @@ const FILE_PATH : String = "res://levels/run/run_manager.gd"
 @export var scrap : int = 0
 @export var deck : Array[CardResource] = []
 @export var card_removals : int = 0
+@export var max_energy : int = 4
+@export var wave_energy : int = 2
+@export var energy_regen_seconds : float = 4.0
+@export var max_slots : int = 5
 
 @export var map_data : Dictionary = {}
 @export var current_node_id : String = ""
@@ -25,8 +29,9 @@ static func _state() -> RunManager:
 static func has_active_run() -> bool:
 	return GlobalState.has_state(STATE_NAME) and _state().in_progress
 
-static func start_new_run(starting_deck : Array[CardResource], starting_hp : int = 100, run_seed : int = -1) -> void:
-	RunLifecycleOps.start_new_run(_state(), starting_deck, starting_hp, run_seed)
+## Starts a run from `config` and generates its map.
+static func start_new_run(config : RunConfig, run_seed : int = -1) -> void:
+	RunLifecycleOps.start_new_run(_state(), config, run_seed)
 	GlobalState.save()
 
 static func end_run() -> void:
@@ -75,6 +80,20 @@ static func spend_scrap(amount : int) -> bool:
 	var result := RunScrapOps.spend(_state(), amount)
 	GlobalState.save()
 	return result
+
+## Combat stats
+
+static func get_max_energy() -> int:
+	return _state().max_energy
+
+static func get_wave_energy() -> int:
+	return _state().wave_energy
+
+static func get_energy_regen_seconds() -> float:
+	return _state().energy_regen_seconds
+
+static func get_max_slots() -> int:
+	return _state().max_slots
 
 ## Deck
 

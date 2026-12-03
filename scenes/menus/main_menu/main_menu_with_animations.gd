@@ -81,3 +81,7 @@ func _on_new_game_confirmation_confirmed() -> void:
 	_start_fresh_run()
 	GameState.reset()
 	load_game_scene()
+
+## Starts a run with a generated map (overrides the template's version, which lives in an ignored addon).
+func _start_fresh_run() -> void:
+	RunManager.start_new_run(run_config if run_config else load("res://levels/run/default_run_config.tres"))
