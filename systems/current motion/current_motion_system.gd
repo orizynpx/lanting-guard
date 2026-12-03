@@ -23,6 +23,9 @@ func process(world : ECSWorld, delta : float) -> void:
 		var shield : HyacinthShieldComponent = world.get_component(id, HyacinthShieldComponent)
 		if shield:
 			mult -= shield.speed_penalty
+		var speed_delta : SpeedDeltaComponent = world.get_component(id, SpeedDeltaComponent)
+		if speed_delta:
+			mult += speed_delta.delta
 		var speed := _grid.base_speed * maxf(mult, MIN_SPEED_MULT)
 		var slow : SlowComponent = world.get_component(id, SlowComponent)
 		if slow:

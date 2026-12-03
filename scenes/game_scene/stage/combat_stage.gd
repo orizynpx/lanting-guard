@@ -70,12 +70,15 @@ func _ready() -> void:
 	systems = [
 		SlowSystem.new(),
 		StunSystem.new(),
+		MarkSystem.new(),
+		MudTileSystem.new(_grid),
 		EnrageSystem.new(),
 		HyacinthSystem.new(),
 		CurrentMotionSystem.new(_grid),
 		GridAttackSystem.new(_grid, projectile_spawner),
 		ProjectileSystem.new(_grid),
 		ContactSystem.new(_grid),
+		JukungShieldSystem.new(),
 		MotionSystem.new(),
 		HealthSystem.new(),
 		RenderSyncSystem.new(),
@@ -164,7 +167,9 @@ func _build_controllers() -> void:
 	_slots = SlotEconomy.new()
 	_slots.slots_changed.connect(_hud_show_slots)
 
-	_card_play = CardPlayController.new(_phase_controller, _unit_placement, world, hand_ui, drop_zone, _scrap, _energy, _slots)
+	_card_play = CardPlayController.new(_phase_controller, _unit_placement, world, hand_ui, drop_zone, _scrap, _energy, _slots, _grid, world_node)
+	_card_play.destination_requested.connect(_on_item_destination_requested)
+	_card_play.destination_finished.connect(_range_preview.hide_range)
 
 	_lifecycle = EntityLifecycleHandler.new(world, _player_id, _deck, _unit_placement, _selection, _slots)
 	_lifecycle.player_died.connect(_on_player_died)
@@ -213,6 +218,9 @@ func _physics_process(delta : float) -> void:
 func _unhandled_input(event : InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
+			if _card_play.has_pending():
+				_card_play.handle_pending_press(_screen_to_world(event.global_position))
+				return
 			_selection.handle_press(_screen_to_world(event.global_position))
 		else:
 			_selection.handle_release(_screen_to_world(event.global_position))
@@ -220,6 +228,9 @@ func _unhandled_input(event : InputEvent) -> void:
 		_selection.handle_motion(_screen_to_world(event.global_position))
 	elif event is InputEventScreenTouch:
 		if event.pressed:
+			if _card_play.has_pending():
+				_card_play.handle_pending_press(_screen_to_world(event.position))
+				return
 			_selection.handle_press(_screen_to_world(event.position))
 		else:
 			_selection.handle_release(_screen_to_world(event.position))
@@ -243,6 +254,8 @@ func _on_phase_button_pressed() -> void:
 func _apply_phase(phase : int) -> void:
 	_hud.show_phase(phase)
 	if phase == CombatPhaseController.Phase.PREPARATION:
+		_card_play.cancel_pending()
+		_unit_placement.clear_summons()
 		_wave_spawner.preview_upcoming_wave()
 		_hud.show_wave(_wave_spawner.current_wave + 1, _wave_spawner.total_waves())
 		_energy.end_phase()
@@ -279,6 +292,9 @@ func _on_card_drag_updated(card : CardResource, global_position : Vector2) -> vo
 		_update_unit_card_preview(card, global_position)
 		return
 	drop_preview.update_target(global_position)
+
+func _on_item_destination_requested(origin_cell : Vector2i, offsets : Array[Vector2i]) -> void:
+	_range_preview.show_range(origin_cell, offsets)
 
 func _on_card_drag_ended(_card : CardResource) -> void:
 	_range_preview.hide_range()
