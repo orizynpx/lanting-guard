@@ -4,9 +4,12 @@ extends Control
 signal node_activated(node_id : String, node_type : int)
 
 @export var node_button_scene : PackedScene
-@export var floor_spacing : float = 220.0
+## Horizontal distance between floors (the map runs left to right, start on the left).
+@export var floor_spacing : float = 260.0
+## Space above the nodes (keeps them clear of the HUD) and below them.
 @export var top_margin : float = 110.0
-@export var side_margin : float = 70.0
+## Space before the first floor and after the boss.
+@export var side_margin : float = 90.0
 @export var default_node_size : Vector2 = Vector2(64, 64)
 @export var line_color : Color = Color(0.8, 0.78, 0.65, 0.5)
 @export var available_line_color : Color = Color(0.95, 0.8, 0.3, 0.95)
@@ -41,9 +44,9 @@ func display_map(map_data : Dictionary) -> void:
 	if floor_count == 0:
 		return
 
-	var content_width : float = maxf(scroll.size.x - side_margin * 2.0, 500.0)
-	var content_height : float = top_margin * 2.0 + floor_spacing * maxi(floor_count - 1, 0)
-	content.custom_minimum_size = Vector2(content_width + side_margin * 2.0, content_height)
+	var lane_height : float = maxf(scroll.size.y - top_margin * 2.0, 300.0)
+	var content_width : float = side_margin * 2.0 + floor_spacing * maxi(floor_count - 1, 0)
+	content.custom_minimum_size = Vector2(maxf(content_width, scroll.size.x), lane_height + top_margin * 2.0)
 	content.size = content.custom_minimum_size
 
 	for floor_idx in range(floor_count):
@@ -52,8 +55,8 @@ func display_map(map_data : Dictionary) -> void:
 		for col in range(count):
 			var node_id : String = ids[col]
 			var t : float = (float(col) + 0.5) / float(count)
-			var x : float = side_margin + t * content_width
-			var y : float = content_height - top_margin - float(floor_idx) * floor_spacing
+			var x : float = side_margin + float(floor_idx) * floor_spacing
+			var y : float = top_margin + t * lane_height
 			_positions[node_id] = Vector2(x, y)
 
 	for node_id in _positions.keys():
@@ -143,8 +146,8 @@ func _scroll_to_current() -> void:
 			target_id = starts[0]
 	if target_id.is_empty() or not _positions.has(target_id):
 		return
-	var target_y : float = _positions[target_id].y
-	scroll.scroll_vertical = int(clampf(target_y - scroll.size.y * 0.5, 0.0, content.size.y))
+	var target_x : float = _positions[target_id].x
+	scroll.scroll_horizontal = int(clampf(target_x - scroll.size.x * 0.5, 0.0, content.size.x))
 	
 func _on_map_view_node_activated(node_id, node_type) -> void:
 	match node_type:
