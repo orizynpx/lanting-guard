@@ -1,13 +1,15 @@
 [gd_resource type="Resource" script_class="CardResource" format=3]
 
+[ext_resource type="Texture2D" uid="uid://bax2qfxj5kaw6" path="res://assets/sprites/units/unit_ranger.png" id="9_tex"]
 [ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
-[ext_resource type="Script" path="res://cards/card_resource.gd" id="2_cardreso"]
+[ext_resource type="Script" path="res://cards/card_resource.gd" id="3_cardreso"]
 
 [resource]
-script = ExtResource("2_cardreso")
+script = ExtResource("3_cardreso")
 card_name = "Tambangan Mandau"
 card_id = "tambangan_mandau"
 type = 1
+texture = ExtResource("9_tex")
 description = ""
 shop_price = 60
 unit_scene = ExtResource("3_o7e7e")
