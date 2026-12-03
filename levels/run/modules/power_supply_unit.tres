@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="HouseModuleDefinition" format=3]
 
 [ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
+[ext_resource type="Texture2D" uid="uid://ci0v16vg8qtof" path="res://assets/sprites/base/PowerSupplyUnit.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_housemod")
 module_id = "power-supply-unit"
 display_name = "Power Supply Unit"
 description = "Slot Jukung +4 di setiap pertarungan."
+texture = ExtResource("2_icon")
 price = 50
 effect = 1
 value = 4

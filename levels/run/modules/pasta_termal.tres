@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="HouseModuleDefinition" format=3]
 
 [ext_resource type="Script" path="res://levels/run/house_module_definition.gd" id="1_housemod"]
+[ext_resource type="Texture2D" uid="uid://dpg34itc31vyw" path="res://assets/sprites/base/PastaTermal.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_housemod")
 module_id = "pasta-termal"
 display_name = "Pasta Termal"
 description = "Jukung pertama yang karam di setiap pertarungan tidak mengunci Slot Jukung-nya."
+texture = ExtResource("2_icon")
 price = 50
 effect = 5
 value = 1
