@@ -11,3 +11,5 @@ addons/
 # C# ignores
 *.csproj
 *.sln
+# Duplicate standalone Maaack addons that conflict with the template (kept for reference)
+_disabled_addons/

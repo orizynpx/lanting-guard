@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ce3hy0msrxamt" path="res://entities/enemies/enemy_entity.gd" id="1_5pyde"]
 [ext_resource type="Texture2D" uid="uid://bxhexkqnf0luo" path="res://assets/sprites/enemies/enemy_small.png" id="2_3h0us"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/entity_shadow.png" id="9_shadow"]
 [node name="EnemyEntity" type="Node2D" unique_id=1785037143]
 script = ExtResource("1_5pyde")
 
@@ -10,6 +11,9 @@ script = ExtResource("1_5pyde")
 visible = false
 color = Color(0.86, 0.22, 0.22, 1)
 polygon = PackedVector2Array(14, 0, -10, -10, -10, 10)
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("9_shadow")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=881383093]
 texture = ExtResource("2_3h0us")

@@ -3,6 +3,8 @@ extends Resource
 ## One kind of trash (sheet "Sampah").
 
 @export var display_name : String = ""
+## Player-facing text for tooltips (wave detail).
+@export_multiline var description : String = ""
 @export var max_health : int = 1
 ## 1.0 = 0.5 tile per second.
 @export var speed_mult : float = 1.0

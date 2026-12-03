@@ -1,0 +1,19 @@
+views:
+  - type: table
+    name: View
+    filters:
+      and:
+        - file.inFolder("21 Enemies")
+        - file.hasProperty("hp")
+    order:
+      - file.name
+      - hp
+      - speed_mult
+      - special
+      - desc
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      note.hp: 60
+      note.special: 228

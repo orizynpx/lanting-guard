@@ -1,6 +1,8 @@
 ---
-hp: 10
+max_hp: 5
 damage: 2
-attack_speed: 1
-desc: "How"
+attack_interval: 1
+attack_zone: "4 tiles around it"
+target_mode: SINGLE
+special:
 ---

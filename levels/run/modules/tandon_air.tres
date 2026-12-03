@@ -6,7 +6,7 @@
 script = ExtResource("1_housemod")
 module_id = "tandon-air"
 display_name = "Tandon Air"
-description = "Mulai tiap gelombang dengan 3 Energi."
+description = "Mulai setiap gelombang dengan 3 Energi."
 price = 50
 effect = 3
 value = 1

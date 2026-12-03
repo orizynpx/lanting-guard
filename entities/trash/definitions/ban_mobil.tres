@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Ban Mobil"
+description = "Ban bekas yang tebal dan lambat. Butuh banyak pukulan."
 max_health = 8
 speed_mult = 0.6
 texture = ExtResource("2_kym8f")

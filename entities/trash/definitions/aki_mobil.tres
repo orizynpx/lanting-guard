@@ -11,6 +11,7 @@ script = ExtResource("2_explodet")
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Aki Mobil"
+description = "Aki bekas yang bocor. Meledak saat menabrak jukung."
 max_health = 4
 speed_mult = 1.2
 texture = ExtResource("2_2ljr2")

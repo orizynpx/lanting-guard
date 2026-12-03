@@ -2,10 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://c6k5nnpbypshi" path="res://addons/maaacks_game_template/base/nodes/menus/main_menu/main_menu.tscn" id="1_sr523"]
 [ext_resource type="Script" uid="uid://dgfkbbu88mx4c" path="res://scenes/menus/main_menu/main_menu_with_animations.gd" id="2_ixa71"]
+[ext_resource type="Texture2D" uid="uid://be15e65om4pa4" path="res://assets/sprites/arena/bg_arena.png" id="4_sr523"]
 [ext_resource type="PackedScene" uid="uid://bk2vuwec8wlms" path="res://scenes/windows/main_menu_credits_window.tscn" id="4_vsp5b"]
 [ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_game_template/base/nodes/windows/confirmation_overlaid_window.tscn" id="5_6xh1d"]
-[ext_resource type="Shader" uid="uid://de12vmk41fy1m" path="res://assets/shaders/water_background.gdshader" id="6_water"]
-[ext_resource type="Texture2D" uid="uid://cwrw06b6tr3xb" path="res://assets/sprites/ui/ui_background.png" id="7_water_tex"]
 
 [sub_resource type="Animation" id="1"]
 resource_name = "Intro"
@@ -315,15 +314,6 @@ states/Start/position = Vector2(82, 123)
 transitions = ["Intro", "OpenMainMenu", SubResource("11"), "OpenMainMenu", "OpenSubMenu", SubResource("14"), "Start", "Intro", SubResource("AnimationNodeStateMachineTransition_j0orr"), "OpenSubMenu", "OpenMainMenu", SubResource("AnimationNodeStateMachineTransition_63dxc")]
 graph_offset = Vector2(-180.277, 49)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_menu_water"]
-shader = ExtResource("6_water")
-shader_parameter/deep_color = Color(0.02, 0.1, 0.2, 1)
-shader_parameter/shallow_color = Color(0.07, 0.4, 0.5, 1)
-shader_parameter/wave_speed = 0.4
-shader_parameter/wave_scale = 10.0
-shader_parameter/wave_strength = 0.045
-shader_parameter/color_bands = 4
-
 [node name="MainMenu" unique_id=589811630 instance=ExtResource("1_sr523")]
 script = ExtResource("2_ixa71")
 level_select_packed_scene = null
@@ -340,10 +330,22 @@ anim_player = NodePath("../MenuAnimationPlayer")
 parameters/conditions/intro_done = false
 
 [node name="BackgroundTextureRect" parent="." index="4" unique_id=1940176448]
-material = SubResource("ShaderMaterial_menu_water")
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -440.0
+offset_right = 960.0
+offset_bottom = 440.0
 mouse_filter = 2
-texture = ExtResource("7_water_tex")
+texture = ExtResource("4_sr523")
 stretch_mode = 0
+
+[node name="TitleLabel" parent="SafeAreaMarginContainer/MenuContainer/TitleMargin/TitleContainer" parent_id_path=PackedInt32Array(556427956) index="0" unique_id=359406872]
+theme_type_variation = &"LabelHuge"
 
 [node name="SubTitleMargin" parent="SafeAreaMarginContainer/MenuContainer" parent_id_path=PackedInt32Array(396616752) index="1" unique_id=1510335937]
 visible = false
@@ -351,16 +353,52 @@ visible = false
 [node name="MenuButtonsBoxContainer" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer" parent_id_path=PackedInt32Array(116448484) index="0" unique_id=2017477786]
 lock = true
 
+[node name="NewGameButton" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="0" unique_id=2044537792]
+text = "Mulai Baru"
+
 [node name="ContinueGameButton" type="Button" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="1" unique_id=1206401873]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Continue"
+text = "Lanjutkan"
 
 [node name="LevelSelectButton" type="Button" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="2" unique_id=78300098]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-text = "Level Select"
+text = "Pilih Level"
+
+[node name="OptionsButton" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="3" unique_id=1486236076]
+text = "Pengaturan"
+
+[node name="CreditsButton" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="4" unique_id=301223169]
+text = "Kredit"
+
+[node name="ExitButton" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="5" unique_id=1750454379]
+text = "Keluar"
+
+[node name="VersionLabel" parent="SafeAreaMarginContainer/VersionMargin/VersionContainer" parent_id_path=PackedInt32Array(1603969262) index="0" unique_id=793266470]
+theme_override_colors/font_outline_color = Color(0.078431375, 0.0627451, 0.07450981, 1)
+theme_override_constants/outline_size = 6
+
+[node name="ExitConfirmation" parent="SafeAreaMarginContainer" parent_id_path=PackedInt32Array(1572284943) index="2" unique_id=912502155]
+confirm_button_text = "Keluar"
+title = "Keluar?"
+text = "Yakin ingin keluar dari permainan?"
+close_button_text = "Batal"
+
+[node name="TitleLabel" parent="SafeAreaMarginContainer/ExitConfirmation/ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(912502155, 1788474031) index="0" unique_id=1049966061]
+theme_type_variation = &"LabelOnWood"
+text = "Keluar?"
+
+[node name="DescriptionLabel" parent="SafeAreaMarginContainer/ExitConfirmation/ContentContainer/BoxContainer/BodyMargin" parent_id_path=PackedInt32Array(912502155, 590613964) index="0" unique_id=617407155]
+theme_override_colors/default_color = Color(0.078431375, 0.0627451, 0.07450981, 1)
+text = "Yakin ingin keluar dari permainan?"
+
+[node name="CloseButton" parent="SafeAreaMarginContainer/ExitConfirmation/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(912502155, 1371114575) index="0" unique_id=314526102]
+text = "Batal"
+
+[node name="ConfirmButton" parent="SafeAreaMarginContainer/ExitConfirmation/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(912502155, 1371114575) index="1" unique_id=1052970550]
+text = "Keluar"
 
 [node name="NewGameConfirmation" parent="." index="6" unique_id=1747133399 instance=ExtResource("5_6xh1d")]
 unique_name_in_owner = true
@@ -371,11 +409,29 @@ offset_left = -210.0
 offset_top = -100.0
 offset_right = 210.0
 offset_bottom = 100.0
+confirm_button_text = "Mulai"
 ignore_siblings = false
-title = "New Game"
-text = "Are you sure you want to start a new game?
+title = "Mulai Baru"
+text = "Yakin ingin memulai permainan baru?
 
-All progress in the current game will be lost."
+Run yang sedang berjalan akan hilang."
+close_button_text = "Batal"
+
+[node name="TitleLabel" parent="NewGameConfirmation/ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(1747133399, 1788474031) index="0" unique_id=1049966061]
+theme_type_variation = &"LabelOnWood"
+text = "Mulai Baru"
+
+[node name="DescriptionLabel" parent="NewGameConfirmation/ContentContainer/BoxContainer/BodyMargin" parent_id_path=PackedInt32Array(1747133399, 590613964) index="0" unique_id=617407155]
+theme_override_colors/default_color = Color(0.078431375, 0.0627451, 0.07450981, 1)
+text = "Yakin ingin memulai permainan baru?
+
+Run yang sedang berjalan akan hilang."
+
+[node name="CloseButton" parent="NewGameConfirmation/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1747133399, 1371114575) index="0" unique_id=314526102]
+text = "Batal"
+
+[node name="ConfirmButton" parent="NewGameConfirmation/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1747133399, 1371114575) index="1" unique_id=1052970550]
+text = "Mulai"
 
 [node name="MouseFilter" type="Control" parent="." index="7" unique_id=33285267]
 layout_mode = 1
@@ -390,3 +446,6 @@ metadata/_edit_lock_ = true
 [connection signal="pressed" from="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ContinueGameButton" to="." method="_on_continue_game_button_pressed"]
 [connection signal="pressed" from="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/LevelSelectButton" to="." method="_on_level_select_button_pressed"]
 [connection signal="confirmed" from="NewGameConfirmation" to="." method="_on_new_game_confirmation_confirmed"]
+
+[editable path="SafeAreaMarginContainer/ExitConfirmation"]
+[editable path="NewGameConfirmation"]

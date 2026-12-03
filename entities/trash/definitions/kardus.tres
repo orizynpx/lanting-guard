@@ -11,6 +11,7 @@ script = ExtResource("2_energydr")
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Kardus"
+description = "Kardus basah. Kadang meninggalkan Energi saat hancur."
 max_health = 3
 texture = ExtResource("2_qou0f")
 traits = Array[ExtResource("3_trashtra")]([SubResource("Resource_001")])

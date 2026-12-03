@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cfadingloader1"]
+
+[ext_resource type="Script" path="res://ui/scene_fader/fading_scene_loader.gd" id="1_loader"]
+
+[node name="SceneLoader" type="Node"]
+script = ExtResource("1_loader")
+loading_screen_path = "res://scenes/loading_screen/loading_screen.tscn"

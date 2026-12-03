@@ -1,21 +1,30 @@
 class_name ReplaceItemEventEffect
 extends EventEffect
-## Replaces one item card in the deck with `card`.
+## Gives the item `card`, like a battle reward: with free item room it is simply added; with a
+## full item deck the player picks which owned item it replaces (the event opens ItemReplaceScreen
+## and calls apply_replacing with the choice).
 
 @export var card : CardResource
 
 func describe() -> String:
-	return "Ganti 1 barang dengan %s" % card.card_name if card else ""
+	if card == null:
+		return ""
+	if RunManager.has_active_run() and RunManager.is_item_deck_full():
+		return "Ganti 1 barang dengan %s" % card.card_name
+	return "Dapat %s" % card.card_name
 
+## True when applying needs the player to choose an item to give up first.
+func needs_choice() -> bool:
+	return card != null and RunManager.is_item_deck_full() and not RunManager.get_item_cards().is_empty()
+
+## Without a choice (room left in the item deck): adds the card.
 func apply() -> void:
+	apply_replacing(null)
+
+## Replaces `old_card` with `card`, or adds `card` when `old_card` is null.
+func apply_replacing(old_card : CardResource) -> void:
 	if card == null:
 		return
-	var deck : Array[CardResource] = RunManager.get_deck().duplicate()
-	var item_indexes : Array[int] = []
-	for i in deck.size():
-		if deck[i].type == CardResource.CardType.ITEM:
-			item_indexes.append(i)
-	if not item_indexes.is_empty():
-		deck.remove_at(item_indexes[randi_range(0, item_indexes.size() - 1)])
-	deck.append(card)
-	RunManager.set_deck(deck)
+	if old_card and RunManager.replace_card(old_card, card):
+		return
+	RunManager.add_card(card)

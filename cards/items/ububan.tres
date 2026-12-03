@@ -11,6 +11,6 @@ script = ExtResource("1_cardreso")
 card_name = "Ububan"
 card_id = "ububan"
 type = 0
-description = "Mendorong (push back) musuh sebesar 2 tile"
+description = "Tiup satu sampah mundur 2 petak menjauhi rumah lanting."
 shop_price = 25
 item_effect = SubResource("Resource_001")

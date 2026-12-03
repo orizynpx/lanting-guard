@@ -11,6 +11,6 @@ script = ExtResource("1_cardreso")
 card_name = "Senter"
 card_id = "senter"
 type = 0
-description = "Menandai 1 musuh. Jika musuh hancur ketika masih bertanda, pemain mendapat 3 Energi"
+description = "Sorot satu sampah selama 8 detik. Jika sampah itu hancur selagi tersorot, dapat 3 Energi."
 shop_price = 25
 item_effect = SubResource("Resource_001")

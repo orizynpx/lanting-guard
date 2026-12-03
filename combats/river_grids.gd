@@ -28,7 +28,10 @@ var _boat_by_id : Dictionary = {} # entity_id -> Vector2i
 
 ## Anchored on the bottom-right cell: its right edge touches the right unsafe area (SafeArea.PAD_RIGHT)
 ## and its bottom edge sits GRID_BOTTOM_GAP above the bottom unsafe area (SafeArea.PAD_BOTTOM).
-## With 9x5 cells of 24x20 the grid is 216x100 px at (96, 28). Fewer rows keep the same bottom edge.
+## With 9x5 cells of 24x20 the grid is 216x100 px at (96, 28). Fewer rows (Sungai Sempit) stay
+## centred on the full 5-row river: the removed rows are the outer ones (rows 1 and 5).
+const FULL_ROWS := 5
+
 func _init(rows : int = 5, cols : int = 9, cell_size : Vector2 = CELL_SIZE, base_speed : float = 0.5) -> void:
 	self.rows = rows
 	self.cols = cols
@@ -36,7 +39,8 @@ func _init(rows : int = 5, cols : int = 9, cell_size : Vector2 = CELL_SIZE, base
 	self.base_speed = base_speed
 	origin = Vector2(
 		VIEW_SIZE.x - SafeArea.PAD_RIGHT - cols * cell_size.x,
-		VIEW_SIZE.y - SafeArea.PAD_BOTTOM - GRID_BOTTOM_GAP - rows * cell_size.y)
+		VIEW_SIZE.y - SafeArea.PAD_BOTTOM - GRID_BOTTOM_GAP - FULL_ROWS * cell_size.y)
+	origin.y += floorf((FULL_ROWS - rows) * 0.5) * cell_size.y
 
 ## Geometry
 

@@ -12,6 +12,7 @@ extends ECSEntity
 
 var _selected : bool = false
 var _drag_invalid : bool = false
+var _bob : EntityBob
 
 ## Sprites are 40x28 with the 24x20 cell at (8, 8), like boulders: drawn 4 px above the cell centre.
 const SPRITE_OFFSET := Vector2(0, -4)
@@ -22,6 +23,7 @@ const PLACEHOLDER_COLOR := Color(0.75, 0.6, 0.3, 1.0)
 func setup(ecs_world : ECSWorld) -> void:
 	$Sprite2D.texture = texture
 	$Sprite2D.offset = SPRITE_OFFSET
+	_bob = EntityBob.new(SPRITE_OFFSET.y)
 	_register(ecs_world)
 	world.add_component(entity_id, HealthComponent.new(max_health, max_health))
 	world.add_component(entity_id, FactionComponent.new(FactionComponent.FactionType.PLAYER))
@@ -75,7 +77,9 @@ func set_selected(value : bool) -> void:
 		_drag_invalid = false
 	queue_redraw()
 
-func _process(_delta : float) -> void:
+func _process(delta : float) -> void:
+	if _bob:
+		$Sprite2D.offset.y = _bob.step(delta)
 	queue_redraw()
 
 func _draw() -> void:

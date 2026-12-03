@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://ccardpanel001"]
+
+[ext_resource type="Script" path="res://ui/card_panel/card_panel.gd" id="1_panel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/hud/bg_panel.png" id="2_bg"]
+[ext_resource type="Script" path="res://ui/card_panel/energy_bar.gd" id="3_energy"]
+[ext_resource type="Script" path="res://ui/card_panel/slot_column.gd" id="4_slots"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/hud/icon_slot_jukung.png" id="5_icon"]
+[ext_resource type="PackedScene" uid="uid://xbm1xxnioo0u" path="res://scenes/game_scene/card/hand_ui.tscn" id="6_hand"]
+
+[node name="CardPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 400.0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_panel")
+
+[node name="Bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 720.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TitleLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 85.0
+offset_top = 30.0
+offset_right = 345.0
+offset_bottom = 85.0
+theme_type_variation = &"LabelBanner"
+text = "Jukung"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gauge" type="Control" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 115.0
+offset_right = 160.0
+offset_bottom = 615.0
+mouse_filter = 2
+
+[node name="EnergyBar" type="Control" parent="Gauge"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 500.0
+script = ExtResource("3_energy")
+
+[node name="SlotColumn" type="Control" parent="Gauge"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 500.0
+script = ExtResource("4_slots")
+
+[node name="GaugeIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 100.0
+offset_top = 620.0
+offset_right = 160.0
+offset_bottom = 680.0
+texture = ExtResource("5_icon")
+expand_mode = 1
+
+[node name="CardColumn" type="Control" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 115.0
+offset_right = 340.0
+offset_bottom = 685.0
+mouse_filter = 2
+
+[node name="HandUI" parent="CardColumn" instance=ExtResource("6_hand")]
+unique_name_in_owner = true
+layout_mode = 1

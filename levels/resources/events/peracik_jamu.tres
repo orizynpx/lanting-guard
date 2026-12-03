@@ -19,10 +19,12 @@ card = ExtResource("3_jamu")
 script = ExtResource("6_eventopt")
 option_text = "Beli Jamu"
 effects = Array[ExtResource("5_eventeff")]([SubResource("Resource_001"), SubResource("Resource_002")])
+post_text = "\"Diminum pas lagi capek, ya. Pahit, tapi mantap!\" Peracik itu mendayung pergi sambil bersenandung."
 
 [sub_resource type="Resource" id="Resource_004"]
 script = ExtResource("6_eventopt")
 option_text = "Tolak"
+post_text = "\"Kalau berubah pikiran, cari saja jukung paling berisik di sungai ini!\" serunya sambil berlalu."
 
 [resource]
 script = ExtResource("1_eventres")

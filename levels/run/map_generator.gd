@@ -1,7 +1,7 @@
 class_name MapGenerator
 extends RefCounted
 
-enum NodeType { COMBAT, ELITE, MARKET, WORKSHOP, EVENT, BOSS }
+enum NodeType { COMBAT, ELITE, MARKET, WORKSHOP, EVENT, BOSS, ORIGIN }
 
 const NODE_TYPE_LABELS := {
 	NodeType.COMBAT: "Pencemaran",
@@ -10,7 +10,11 @@ const NODE_TYPE_LABELS := {
 	NodeType.WORKSHOP: "Dermaga",
 	NodeType.EVENT: "Peristiwa",
 	NodeType.BOSS: "Sumber Pencemaran",
+	NodeType.ORIGIN: "Desa Pisung",
 }
+
+## Galih's home village: the node before the first floor, where every run starts.
+const ORIGIN_ID := "origin"
 
 ## Tipe yang tidak boleh muncul dua kali berturut-turut dalam satu jalur (induk -> anak).
 const NO_REPEAT_TYPES := [NodeType.MARKET, NodeType.WORKSHOP, NodeType.EVENT]
@@ -65,12 +69,20 @@ static func generate(
 
 	var start_ids : Array = floor_node_ids[0].duplicate()
 	var boss_id : String = floor_node_ids[floor_count - 1][0]
+	nodes[ORIGIN_ID] = {
+		"id": ORIGIN_ID,
+		"type": NodeType.ORIGIN,
+		"floor": -1,
+		"column": 0,
+		"connections": start_ids.duplicate(),
+	}
 
 	return {
 		"seed": rng.seed,
 		"floor_node_ids": floor_node_ids,
 		"start_ids": start_ids,
 		"boss_id": boss_id,
+		"origin_id": ORIGIN_ID,
 		"nodes": nodes,
 	}
 

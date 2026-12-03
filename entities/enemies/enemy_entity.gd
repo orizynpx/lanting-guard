@@ -8,13 +8,16 @@ const MARK_Y := -14.0
 const SHIELD_COLOR := Color(0.35, 0.85, 0.35, 1.0)
 
 var definition : TrashDefinition
+var _bob : EntityBob
 
 func setup(ecs_world : ECSWorld, grid : RiverGrid, trash : TrashDefinition, row : int, hp_bonus : int = 0, speed_bonus : float = 0.0) -> void:
 	definition = trash
 	if trash.texture:
 		$Sprite2D.texture = trash.texture
 		$Sprite2D.hframes = 1
-	$Sprite2D.offset = SPRITE_OFFSET
+	# 1 px up or down at random, so a crowd of trash does not float on one line.
+	$Sprite2D.offset = SPRITE_OFFSET + Vector2(0, randi_range(-1, 1))
+	_bob = EntityBob.new($Sprite2D.offset.y)
 	var spawn_cell := Vector2i(grid.cols, row)
 	position = grid.cell_to_world(spawn_cell)
 	_register(ecs_world)
@@ -31,7 +34,9 @@ func setup(ecs_world : ECSWorld, grid : RiverGrid, trash : TrashDefinition, row 
 			t.apply_to(world, entity_id)
 	queue_redraw()
 
-func _process(_delta : float) -> void:
+func _process(delta : float) -> void:
+	if _bob:
+		$Sprite2D.offset.y = _bob.step(delta)
 	queue_redraw()
 
 func _draw() -> void:

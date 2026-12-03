@@ -8,6 +8,7 @@
 script = ExtResource("3_cardreso")
 card_name = "Pinisi Talawang"
 card_id = "pinisi_talawang"
+description = "Kapal berperisai talawang. Sangat kuat menahan tabrakan sampah, tapi serangannya lemah. Cocok jadi tameng."
 texture = ExtResource("2_65vp3")
 shop_price = 15
 unit_scene = ExtResource("3_o7e7e")

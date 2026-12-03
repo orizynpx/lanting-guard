@@ -11,6 +11,7 @@ script = ExtResource("2_nettrait")
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Jaring Ikan Bekas"
+description = "Jaring nelayan yang terbuang. Menjerat jukung yang ditabraknya sehingga jukung itu berhenti menyerang sebentar."
 max_health = 3
 speed_mult = 0.8
 texture = ExtResource("2_bi5h8")

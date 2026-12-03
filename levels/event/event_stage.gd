@@ -1,23 +1,18 @@
-extends Control
-## Peristiwa: illustration, title, dialogue and 2–4 options. Hovering an option shows the cards it gives.
+extends StoryStage
+## Peristiwa: illustration on the left; title, story and 2–4 options on the right. Choosing an
+## option applies its effects and replaces the story and options with the option's after-text.
 
 ## Used only when this scene runs without a run (F6).
 @export var fallback_pool : Array[EventResource] = []
 
-@onready var title_label : Label = %TitleLabel
-@onready var description_label : Label = %DescriptionLabel
-@onready var art_rect : TextureRect = %ArtRect
-@onready var options_row : VBoxContainer = %OptionsRow
-@onready var result_label : Label = %ResultLabel
-@onready var continue_button : Button = %ContinueButton
+const QUIET_TITLE := "Sungai Tenang"
+const QUIET_TEXT := "Arus sungai tenang. Tidak ada siapa-siapa di sini, hanya suara serangga dari hutan."
+const DEFAULT_AFTER := "Galih melanjutkan perjalanan menyusuri sungai."
 
 var _event : EventResource
-var _resolved : bool = false
 
 func _ready() -> void:
-	continue_button.pressed.connect(_on_continue_pressed)
-	continue_button.visible = false
-	result_label.text = ""
+	super._ready()
 	_event = _pick_event()
 	_display_event()
 
@@ -35,49 +30,50 @@ func _pick_event() -> EventResource:
 
 func _display_event() -> void:
 	if _event == null:
-		title_label.text = "Sungai Tenang"
-		description_label.text = "Tidak ada yang terjadi di sini."
-		art_rect.visible = false
-		continue_button.visible = true
+		title_label.text = QUIET_TITLE
+		set_art(null)
+		finish(QUIET_TEXT)
 		return
 	title_label.text = _event.event_name
 	description_label.text = _event.description
-	art_rect.visible = _event.texture != null
-	art_rect.texture = _event.texture
-	for child in options_row.get_children():
-		child.queue_free()
+	set_art(_event.texture)
 	for i in _event.options.size():
 		var option : EventOptionResource = _event.options[i]
-		var button := Button.new()
 		var effects_text := option.describe_effects()
-		button.text = option.option_text if effects_text.is_empty() else "%s (%s)" % [option.option_text, effects_text]
-		button.tooltip_text = _tooltip(option)
-		button.disabled = not option.can_choose()
-		button.pressed.connect(_on_option_pressed.bind(i))
-		options_row.add_child(button)
+		var text := option.option_text if effects_text.is_empty() else "%s (%s)" % [option.option_text, effects_text]
+		add_option(text, _on_option_pressed.bind(i), not option.can_choose(), _tooltip(option))
 
-## Card details for options that give a card (hover).
+## Card details for options that give a card.
 func _tooltip(option : EventOptionResource) -> String:
 	var lines : PackedStringArray = []
 	for effect in option.effects:
 		if effect is ReplaceItemEventEffect and effect.card:
-			lines.append("%s — %s" % [effect.card.card_name, effect.card.description])
+			lines.append("%s: %s" % [effect.card.card_name, effect.card.description])
 	return "\n".join(lines)
 
 func _on_option_pressed(index : int) -> void:
-	if _resolved or _event == null:
+	if _finished or _event == null:
 		return
 	var option : EventOptionResource = _event.options[index]
 	if not option.can_choose():
 		return
-	_resolved = true
+	# "Ganti x dengan y" with a full item deck: the player picks the item to give up, like a reward.
 	for effect in option.effects:
-		if effect:
-			effect.apply()
-	result_label.text = option.post_text
-	for child in options_row.get_children():
-		child.queue_free()
-	continue_button.visible = true
+		if effect is ReplaceItemEventEffect and effect.needs_choice():
+			var screen := ItemReplaceScreen.new()
+			add_child(screen)
+			screen.open(effect.card, RunManager.get_item_cards())
+			screen.replaced.connect(_resolve_option.bind(option), CONNECT_ONE_SHOT)
+			return
+	_resolve_option(null, option)
 
-func _on_continue_pressed() -> void:
-	CombatSceneTransitions.go_to_map()
+## Applies the option's effects (`replaced` = the item given up for a ReplaceItemEventEffect).
+func _resolve_option(replaced : CardResource, option : EventOptionResource) -> void:
+	if _finished:
+		return
+	for effect in option.effects:
+		if effect is ReplaceItemEventEffect:
+			effect.apply_replacing(replaced)
+		elif effect:
+			effect.apply()
+	finish(option.post_text if not option.post_text.is_empty() else DEFAULT_AFTER)

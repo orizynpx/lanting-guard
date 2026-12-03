@@ -8,6 +8,7 @@
 script = ExtResource("3_cardreso")
 card_name = "Sudur Sumpit"
 card_id = "sudur_sumpit"
+description = "Meniup sumpit dengan cepat ke petak di depan dan serong depannya. Serangannya ringan tapi sering."
 texture = ExtResource("2_o7e7e")
 shop_price = 0
 unit_scene = ExtResource("3_o7e7e")

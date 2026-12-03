@@ -41,6 +41,10 @@ func _on_entity_died(entity_id : int) -> void:
 		_slots.lose(returned_card.unit_slot_cost)
 
 	_selection.clear_selection_if(entity_id)
+	# Sunk jukung and destroyed trash burst into their pixels (a retracted jukung does not).
+	var node := _world.get_node(entity_id)
+	if node is Node2D:
+		ShatterEffect.burst(node)
 	_destroy(entity_id)
 
 func retract_unit(entity_id: int) -> void:

@@ -19,9 +19,12 @@ static func start_new_run(state : RunManager, config : RunConfig, run_seed : int
 	var rng := RandomNumberGenerator.new()
 	rng.seed = state.map_seed
 	StageAssigner.assign(state.map_data, config, rng)
-	state.current_node_id = ""
-	state.visited_node_ids = []
+	# The run starts in Desa Pisung (the origin node), with the first floor reachable from it.
+	state.current_node_id = state.map_data.get("origin_id", "")
+	state.visited_node_ids = [] if state.current_node_id.is_empty() else [state.current_node_id]
 	state.floor_index = 0
+	state.node_in_progress = false
+	state.node_entry_snapshot = {}
 
 static func end(state : RunManager) -> void:
 	state.in_progress = false
@@ -44,3 +47,5 @@ static func clear(state : RunManager) -> void:
 	state.floor_index = 0
 	state.map_seed = 0
 	state.config_path = ""
+	state.node_in_progress = false
+	state.node_entry_snapshot = {}

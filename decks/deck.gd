@@ -80,6 +80,16 @@ func get_all_cards() -> Array[CardResource]:
 		result.append_array(_hand_provider.call())
 	return result
 
+## Removes every card of `type` from the draw and discard piles and returns them (the item queue
+## keeps item cards in the hand for the whole combat).
+func take_all(type : int) -> Array[CardResource]:
+	var result : Array[CardResource] = []
+	result.assign(_draw_piles[type] + _discard_piles[type])
+	_draw_piles[type].clear()
+	_discard_piles[type].clear()
+	deck_changed.emit()
+	return result
+
 func get_unit_pool() -> Array:
 	return _draw_piles[CardResource.CardType.UNIT].duplicate()
 

@@ -10,6 +10,7 @@ script = ExtResource("2_enragetr")
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "LimnoGuard Rusak"
+description = "Robot penjaga sungai yang rusak. Cepat dan kuat, dan mengamuk saat HP-nya tinggal setengah."
 max_health = 8
 speed_mult = 1.4
 traits = Array[ExtResource("3_trashtra")]([SubResource("Resource_001")])

@@ -4,7 +4,8 @@ extends Node2D
 ## Pieces: left (4 px, includes the left outline) for the first HP, right (3 px, includes the right
 ## outline) for the last HP, middle (3 px) for every HP in between. Width = 3 * max + 1.
 ## Horizontally centred on the owner (the cell centre); its bottom edge sits BOTTOM_GAP px above the
-## bottom edge of the owner's cell. Drawn one z level above its owner so sprites never hide it.
+## bottom edge of the owner's cell. Drawn above every sprite; among bars, the one closer to the house
+## (further left) is drawn in front, so the trash about to hit is never hidden behind the ones behind it.
 
 enum Style { BOAT, TRASH }
 
@@ -42,7 +43,13 @@ func setup(ecs_world : ECSWorld, entity_id : int, bar_style : Style) -> void:
 	_world = ecs_world
 	_entity_id = entity_id
 	style = bar_style
-	z_index = 1
+	z_as_relative = false
+	_update_z()
+
+const Z_BASE := 100
+
+func _update_z() -> void:
+	z_index = Z_BASE + clampi(roundi(RiverGrid.VIEW_SIZE.x * 2.0 - global_position.x), 0, 1000)
 
 func _process(_delta : float) -> void:
 	if _world == null:
@@ -50,6 +57,7 @@ func _process(_delta : float) -> void:
 	var health : HealthComponent = _world.get_component(_entity_id, HealthComponent)
 	if health == null:
 		return
+	_update_z()
 	if health.current != _current or health.max != _max:
 		_current = health.current
 		_max = health.max

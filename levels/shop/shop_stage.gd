@@ -1,31 +1,30 @@
-extends Control
+extends StoryStage
 ## Pasar Terapung (Acil Yuyun): 2 items, 1 jukung the player lacks, 1 house module the player lacks.
+## Buying keeps the stall open (Acil Yuyun comments on each purchase); "Pergi" ends the visit.
 
 const ITEM_OFFERS := 2
 
 @export var art : Texture2D
 @export_multiline var dialogue : String = "\"Mau beli apa, Dek?\" tanya Acil Yuyun, pedagang barang bekas di pasar terapung."
-
-@onready var title_label : Label = %TitleLabel
-@onready var description_label : Label = %DescriptionLabel
-@onready var art_rect : TextureRect = %ArtRect
-@onready var options_row : VBoxContainer = %OptionsRow
-@onready var result_label : Label = %ResultLabel
-@onready var continue_button : Button = %ContinueButton
+## One of these is said after each purchase.
+@export var purchase_replies : PackedStringArray = [
+	"\"Nah, itu barang bagus, Dek.\"",
+	"\"Dijamin awet, asal jangan dipakai mukul batu.\"",
+	"\"Pilihan jitu! Acil sendiri yang memperbaikinya.\"",
+]
+@export_multiline var farewell_after_buying : String = "Acil Yuyun membungkus belanjaanmu dengan daun pisang. \"Hati-hati di hulu, Dek. Sampahnya makin banyak.\""
+@export_multiline var farewell_without_buying : String = "\"Lain kali mampir lagi, ya!\" seru Acil Yuyun sambil mendayung ke pembeli lain."
 
 var _offers : Array[Dictionary] = [] # { "item": Resource, "price": int, "button": Button, "sold": bool }
+var _bought : bool = false
 
 func _ready() -> void:
+	super._ready()
 	title_label.text = "Pasar Terapung"
 	description_label.text = dialogue
-	art_rect.texture = art
-	art_rect.visible = art != null
-	continue_button.text = "Pergi"
-	continue_button.visible = true
-	continue_button.pressed.connect(CombatSceneTransitions.go_to_map)
-	for child in options_row.get_children():
-		child.queue_free()
+	set_art(art)
 	_build_offers()
+	add_option("Pergi", _on_leave)
 	_refresh()
 
 func _build_offers() -> void:
@@ -44,28 +43,51 @@ func _build_offers() -> void:
 		_add_offer(module, module.price)
 
 func _add_offer(item : Resource, price : int) -> void:
-	var button := Button.new()
-	button.text = "%s — %d Rongsokan" % [_display_name(item), price]
-	button.tooltip_text = item.get("description")
-	button.pressed.connect(_buy.bind(_offers.size()))
-	options_row.add_child(button)
+	var tooltip : Dictionary = GameText.card_tooltip(item) if item is CardResource else GameText.module_tooltip(item)
+	var button := add_option("%s — %d Rongsokan" % [_display_name(item), price], _buy.bind(_offers.size()), false, tooltip)
 	_offers.append({ "item": item, "price": price, "button": button, "sold": false })
+
+func _on_leave() -> void:
+	finish(farewell_after_buying if _bought else farewell_without_buying)
 
 func _buy(index : int) -> void:
 	var offer := _offers[index]
+	if offer["sold"] or RunManager.get_scrap() < offer["price"]:
+		return
+	var item : Resource = offer["item"]
+	# Item deck full: choose which owned item to give up before paying.
+	if item is CardResource and item.type == CardResource.CardType.ITEM and RunManager.is_item_deck_full():
+		var screen := ItemReplaceScreen.new()
+		add_child(screen)
+		screen.open(item, RunManager.get_item_cards())
+		screen.replaced.connect(_buy_replacing.bind(index), CONNECT_ONE_SHOT)
+		return
+	if not RunManager.spend_scrap(offer["price"]):
+		return
+	if item is HouseModuleDefinition:
+		RunManager.add_module(item)
+	else:
+		RunManager.add_card(item)
+	_mark_sold(index)
+
+func _buy_replacing(old_card : CardResource, index : int) -> void:
+	var offer := _offers[index]
 	if offer["sold"] or not RunManager.spend_scrap(offer["price"]):
 		return
-	if offer["item"] is HouseModuleDefinition:
-		RunManager.add_module(offer["item"])
-	else:
-		RunManager.add_card(offer["item"])
+	RunManager.replace_card(old_card, offer["item"])
+	_mark_sold(index)
+
+func _mark_sold(index : int) -> void:
+	var offer := _offers[index]
 	offer["sold"] = true
+	_bought = true
 	(offer["button"] as Button).text = "%s — Terjual" % _display_name(offer["item"])
+	if not purchase_replies.is_empty():
+		set_note(purchase_replies[randi_range(0, purchase_replies.size() - 1)])
 	_refresh()
 
 func _refresh() -> void:
 	var scrap := RunManager.get_scrap()
-	result_label.text = "Rongsokan: %d" % scrap
 	for offer in _offers:
 		(offer["button"] as Button).disabled = offer["sold"] or scrap < offer["price"]
 

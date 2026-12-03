@@ -1,2 +1,2 @@
-If you're new, start here: [One-Pager](One-Pager.md)
+If you're new, start here: [One-Page GDD](One-Page%20GDD.md)
 

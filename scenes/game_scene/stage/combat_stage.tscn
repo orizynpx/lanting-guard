@@ -7,14 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://dvjsli6hvr27" path="res://entities/house/player_entity.tscn" id="9_pojro"]
 [ext_resource type="Script" uid="uid://b0ctggu0ult2b" path="res://scenes/game_scene/card/card_drop_preview.gd" id="10_6mew0"]
 [ext_resource type="PackedScene" uid="uid://m3mm7ngil71s" path="res://scenes/utilities/safe_area_margin_container.tscn" id="10_gjaof"]
-[ext_resource type="PackedScene" uid="uid://xbm1xxnioo0u" path="res://scenes/game_scene/card/hand_ui.tscn" id="11_jdlv5"]
-[ext_resource type="PackedScene" uid="uid://c8deckviewui1" path="res://scenes/game_scene/card/deck_view_ui.tscn" id="12_aoe3c"]
 [ext_resource type="PackedScene" uid="uid://cs0hgm4wcbotb" path="res://levels/reward/reward_phase.tscn" id="13_1ha27"]
 [ext_resource type="Shader" uid="uid://de12vmk41fy1m" path="res://assets/shaders/water_background.gdshader" id="14_water"]
 [ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="15_pausectl"]
 [ext_resource type="PackedScene" uid="uid://cv2igyd24o16q" path="res://scenes/windows/pause_menu_layer.tscn" id="16_pausemenu"]
 [ext_resource type="Script" path="res://ui/trash_preview_panel.gd" id="17_trashprev"]
 [ext_resource type="Texture2D" path="res://assets/sprites/arena/bg_arena.png" id="18_arena_bg"]
+[ext_resource type="PackedScene" uid="uid://tye8jaxc42fu" path="res://ui/run_hud/run_hud.tscn" id="19_runhud"]
+[ext_resource type="PackedScene" uid="uid://ccardpanel001" path="res://ui/card_panel/card_panel.tscn" id="20_cardpanel"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_combat_water"]
 shader = ExtResource("14_water")
@@ -101,129 +101,54 @@ pause_menu_packed = ExtResource("16_pausemenu")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=12315797]
 
+[node name="CardPanel" parent="HUD" instance=ExtResource("20_cardpanel")]
+unique_name_in_owner = true
+
 [node name="SafeAreaMarginContainer" parent="HUD" unique_id=1572284943 instance=ExtResource("10_gjaof")]
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/SafeAreaMarginContainer" unique_id=251823655]
+[node name="StartButton" type="Button" parent="HUD/SafeAreaMarginContainer" unique_id=1847131796]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 1
-anchors_preset = 11
+anchors_preset = 3
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -751.0
 grow_horizontal = 0
-grow_vertical = 2
-theme_override_constants/margin_left = 376
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 0
+grow_vertical = 0
+focus_mode = 0
+theme_type_variation = &"ButtonWide"
+text = "Mulai"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/SafeAreaMarginContainer/MarginContainer" unique_id=2006314202]
-layout_mode = 2
-offset_transform_enabled = true
-theme_override_constants/separation = 16
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer" unique_id=1336685338]
-layout_mode = 2
-alignment = 2
-
-[node name="HealthLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1847131792]
-theme_type_variation = &"LabelSmall"
-unique_name_in_owner = true
-layout_mode = 2
-text = "HP"
-
-[node name="ScrapLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1744445825]
-theme_type_variation = &"LabelSmall"
-unique_name_in_owner = true
-layout_mode = 2
-text = "Scrap: 0"
-
-[node name="EnergyLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1134466543]
-theme_type_variation = &"LabelSmall"
-unique_name_in_owner = true
-layout_mode = 2
-text = "Energy: 0"
-
-[node name="SlotLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=720124512]
-theme_type_variation = &"LabelSmall"
-unique_name_in_owner = true
-layout_mode = 2
-text = "Slots : 0/0"
-
-[node name="WaveLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1148670224]
-theme_type_variation = &"LabelSmall"
-unique_name_in_owner = true
-layout_mode = 2
-text = "Wave 0/0"
-
-[node name="DeckLabel" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1847131793]
-theme_type_variation = &"ButtonSmall"
-unique_name_in_owner = true
-layout_mode = 2
-text = "Deck: 0  Discard: 0"
-flat = true
-
-[node name="PauseButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=937901798]
-theme_type_variation = &"ButtonSmall"
-unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 0)
-layout_mode = 2
-text = "II"
-
-[node name="SpeedButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=937901797]
-theme_type_variation = &"ButtonSmall"
-unique_name_in_owner = true
-layout_mode = 2
-text = "Speed"
-
-[node name="PhaseRow" type="HBoxContainer" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer" unique_id=1847131794]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="PhaseLabel" type="Label" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/PhaseRow" unique_id=1847131795]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Preparation Phase"
-vertical_alignment = 1
-
-[node name="PhaseButton" type="Button" parent="HUD/SafeAreaMarginContainer/MarginContainer/VBoxContainer/PhaseRow" unique_id=1847131796]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Start Combat"
-
-[node name="HandArea" type="MarginContainer" parent="HUD/SafeAreaMarginContainer" unique_id=1847131797]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 32.0
-grow_vertical = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="HandUI" parent="HUD/SafeAreaMarginContainer/HandArea" unique_id=1847131798 instance=ExtResource("11_jdlv5")]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="TrashPreviewPanel" type="PanelContainer" parent="HUD/SafeAreaMarginContainer" unique_id=1847131800]
+[node name="TrashPreviewPanel" type="Control" parent="HUD" unique_id=1847131800]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(640, 320)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -160.0
-offset_right = 320.0
-offset_bottom = 160.0
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("17_trashprev")
+
+[node name="RunHud" parent="HUD" unique_id=1847131801 instance=ExtResource("19_runhud")]
+unique_name_in_owner = true
+auto_refresh = false
+
+[node name="StartBanner" type="Label" parent="HUD" unique_id=1847131802]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LabelHuge"
+text = "Pembersihan Dimulai!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DragLayer" type="CanvasLayer" parent="." unique_id=1847131799]
 unique_name_in_owner = true
@@ -231,10 +156,6 @@ layer = 10
 
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=603945408]
 layer = 20
-
-[node name="DeckViewUI" parent="OverlayLayer" unique_id=912361293 instance=ExtResource("12_aoe3c")]
-unique_name_in_owner = true
-visible = false
 
 [node name="RewardPhase" parent="OverlayLayer" unique_id=1701872980 instance=ExtResource("13_1ha27")]
 unique_name_in_owner = true

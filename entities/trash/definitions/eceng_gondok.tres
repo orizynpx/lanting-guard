@@ -11,6 +11,7 @@ script = ExtResource("2_waterhya")
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Eceng Gondok"
+description = "Tumbuhan liar yang terbawa arus. Tenggelam sendiri tanpa merusak bila menabrak."
 max_health = 3
 texture = ExtResource("2_76rcx")
 traits = Array[ExtResource("3_trashtra")]([SubResource("Resource_001")])

@@ -24,6 +24,11 @@ const DEFAULT_CONFIG_PATH : String = "res://levels/run/default_run_config.tres"
 @export var visited_node_ids : Array = []
 @export var floor_index : int = 0
 @export var map_seed : int = 0
+## True from entering a map node until it is finished (back on the map). Leaving to the main menu
+## in between keeps it true, so Continue re-enters that node instead of skipping it.
+@export var node_in_progress : bool = false
+## Run values when the node was entered; restored when the node is re-entered via Continue.
+@export var node_entry_snapshot : Dictionary = {}
 
 static func _state() -> RunManager:
 	return GlobalState.get_or_create_state(STATE_NAME, FILE_PATH)
@@ -152,6 +157,19 @@ static func add_card(card : CardResource) -> bool:
 		GlobalState.save()
 	return result
 
+## Swaps one copy of an owned item card for `new_card` (the 4-item limit, see RunDeckOps.MAX_ITEM_CARDS).
+static func replace_card(old_card : CardResource, new_card : CardResource) -> bool:
+	var result := RunDeckOps.replace_card(_state(), old_card, new_card)
+	if result:
+		GlobalState.save()
+	return result
+
+static func get_item_cards() -> Array[CardResource]:
+	return RunDeckOps.item_cards(_state().deck)
+
+static func is_item_deck_full() -> bool:
+	return RunDeckOps.item_count(_state().deck) >= RunDeckOps.MAX_ITEM_CARDS
+
 static func can_add_card(card : CardResource) -> bool:
 	return RunDeckOps.can_add_card(_state(), card)
 
@@ -188,6 +206,29 @@ static func get_current_node_id() -> String:
 
 static func set_current_node_id(node_id : String) -> void:
 	RunMapProgressOps.set_current_node_id(_state(), node_id)
+	GlobalState.save()
+
+## Enters a map node: marks it current and in progress, and remembers the run values to resume from.
+static func enter_node(node_id : String) -> void:
+	var state := _state()
+	RunMapProgressOps.set_current_node_id(state, node_id)
+	state.node_in_progress = true
+	state.node_entry_snapshot = RunMapProgressOps.snapshot(state)
+	GlobalState.save()
+
+## The current node is done (the player is back on the map).
+static func complete_current_node() -> void:
+	var state := _state()
+	state.node_in_progress = false
+	state.node_entry_snapshot = {}
+	GlobalState.save()
+
+static func is_node_in_progress() -> bool:
+	return has_active_run() and _state().node_in_progress
+
+## Puts the run back as it was when the unfinished node was entered (Continue after leaving mid-node).
+static func restore_node_entry() -> void:
+	RunMapProgressOps.restore(_state(), _state().node_entry_snapshot)
 	GlobalState.save()
 
 static func get_visited_node_ids() -> Array:

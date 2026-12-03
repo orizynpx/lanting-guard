@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Kaleng Soda"
+description = "Kaleng kecil yang hanyut dengan cepat."
 max_health = 3
 speed_mult = 1.4
 texture = ExtResource("2_tpcrc")

@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Styrofoam"
+description = "Ringan, cepat, dan mudah hancur."
 max_health = 2
 speed_mult = 1.2
 texture = ExtResource("2_b781v")

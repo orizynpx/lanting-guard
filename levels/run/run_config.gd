@@ -15,6 +15,12 @@ extends Resource
 ## Maximum Slot Jukung (GDD: 5).
 @export var starting_max_slots : int = 5
 
+@export_group("Item queue")
+## Item cards at the front of the queue that can be played (Clash Royale style); the rest are shaded.
+@export_range(1, 4) var item_queue_ready_cards : int = 2
+## Seconds a card waits after moving into a playable spot before it can be played.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var item_queue_wait_seconds : float = 2.0
+
 @export_group("Content pools")
 @export var stages : Array[CombatStageDefinition] = []
 ## Item cards offered after a Pencemaran and at the Pasar.

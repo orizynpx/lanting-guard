@@ -11,6 +11,6 @@ script = ExtResource("1_cardreso")
 card_name = "Kait Tarik Tambang"
 card_id = "kait_tarik_tambang"
 type = 0
-description = "Menarik 1 musuh sehingga menjadi 1 tile lebih dekat"
+description = "Kait satu sampah dan tarik 1 petak ke arah rumah lanting, masuk ke jangkauan jukung."
 shop_price = 25
 item_effect = SubResource("Resource_001")

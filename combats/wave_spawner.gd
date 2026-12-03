@@ -23,6 +23,9 @@ var _queues : Array = [] # { "row": int, "trash": Array, "next": int, "timer": f
 var _spawning : bool = false
 var _alive : int = 0
 var _spawned_total : int = 0
+## Trash of the running wave: how many it brings, and how many have appeared so far.
+var _wave_trash_total : int = 0
+var _wave_trash_spawned : int = 0
 
 func _init(world : ECSWorld, parent : Node, enemy_scene : PackedScene, grid : RiverGrid, setup : CombatSetup) -> void:
 	_world = world
@@ -58,11 +61,24 @@ func start_next_wave() -> void:
 	current_wave += 1
 	_grid.set_arus_rows(wave.arus_rows())
 	_queues.clear()
+	_wave_trash_total = 0
+	_wave_trash_spawned = 0
 	for arus in wave.arus:
 		if arus:
 			_queues.append({ "row": arus.row, "trash": arus.trash, "next": 0, "timer": FIRST_SPAWN_DELAY })
+			_wave_trash_total += arus.trash.size()
 	_spawning = true
 	wave_started.emit(current_wave, total_waves())
+
+## Share of the whole combat cleared, 0..1: finished waves plus the cleared part of the running one
+## (trash gone out of everything the wave brings).
+func progress() -> float:
+	if current_wave == 0 or total_waves() == 0:
+		return 0.0
+	var wave_done := 1.0
+	if _spawning or _alive > 0:
+		wave_done = float(_wave_trash_spawned - _alive) / maxi(1, _wave_trash_total)
+	return clampf((current_wave - 1 + wave_done) / total_waves(), 0.0, 1.0)
 
 func process(delta : float) -> void:
 	if not _spawning:
@@ -77,6 +93,7 @@ func process(delta : float) -> void:
 		queue["timer"] -= delta
 		while queue["timer"] <= 0.0 and queue["next"] < trash.size():
 			_spawn(trash[queue["next"]], queue["row"])
+			_wave_trash_spawned += 1
 			queue["next"] += 1
 			queue["timer"] += interval
 	if not any_left:

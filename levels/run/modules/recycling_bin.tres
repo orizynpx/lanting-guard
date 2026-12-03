@@ -6,7 +6,7 @@
 script = ExtResource("1_housemod")
 module_id = "recycling-bin"
 display_name = "Tempat Sampah Daur Ulang"
-description = "+5 Rongsokan setiap melewati hadiah pertarungan."
+description = "+5 Rongsokan setiap kali kamu melewatkan hadiah pertarungan."
 price = 50
 effect = 4
 value = 5

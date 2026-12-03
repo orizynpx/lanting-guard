@@ -6,7 +6,7 @@
 script = ExtResource("1_housemod")
 module_id = "power-supply-unit"
 display_name = "Power Supply Unit"
-description = "🛶 Kapasitas +4."
+description = "Slot Jukung +4 di setiap pertarungan."
 price = 50
 effect = 1
 value = 4

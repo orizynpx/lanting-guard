@@ -1,13 +1,261 @@
 [gd_resource type="Theme" format=3 uid="uid://csnc3q0wxio4b"]
 
 [ext_resource type="FontFile" uid="uid://i7tw84j77hxq" path="res://assets/fonts/PatrickHandSC-Regular.ttf" id="1_3f3va"]
+[ext_resource type="Texture2D" uid="uid://c51266uw6hfe4" path="res://assets/sprites/ui/hud/5x/btn_small_bg_5x.png" id="2_wood"]
+[ext_resource type="Texture2D" uid="uid://xaj2klv5c5s6" path="res://assets/sprites/ui/hud/5x/bg_dark_translucent_5x.png" id="3_dark"]
+[ext_resource type="Texture2D" uid="uid://bsf8y8pu8gafc" path="res://assets/sprites/ui/hud/5x/card_bg_5x.png" id="4_card"]
+
+[sub_resource type="StyleBoxTexture" id="Wood_disabled"]
+content_margin_left = 40.0
+content_margin_top = 8.0
+content_margin_right = 40.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.55, 0.52, 0.52, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxTexture" id="Wood_hover"]
+content_margin_left = 40.0
+content_margin_top = 8.0
+content_margin_right = 40.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1.15, 1.12, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="Wood_pressed"]
+content_margin_left = 40.0
+content_margin_top = 13.0
+content_margin_right = 40.0
+content_margin_bottom = 8.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.78, 0.74, 0.72, 1)
+
+[sub_resource type="StyleBoxTexture" id="Wood_normal"]
+content_margin_left = 40.0
+content_margin_top = 8.0
+content_margin_right = 40.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="Wide_disabled"]
+content_margin_left = 60.0
+content_margin_top = 8.0
+content_margin_right = 60.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.55, 0.52, 0.52, 0.85)
+
+[sub_resource type="StyleBoxTexture" id="Wide_hover"]
+content_margin_left = 60.0
+content_margin_top = 8.0
+content_margin_right = 60.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1.15, 1.12, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="Wide_pressed"]
+content_margin_left = 60.0
+content_margin_top = 13.0
+content_margin_right = 60.0
+content_margin_bottom = 8.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.78, 0.74, 0.72, 1)
+
+[sub_resource type="StyleBoxTexture" id="Wide_normal"]
+content_margin_left = 60.0
+content_margin_top = 8.0
+content_margin_right = 60.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="Card_panel"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+texture = ExtResource("4_card")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="Dark_chip"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 15.0
+content_margin_bottom = 0.0
+texture = ExtResource("3_dark")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="Icon_disabled"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.55, 0.52, 0.52, 0.85)
+
+[sub_resource type="StyleBoxTexture" id="Icon_hover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1.15, 1.12, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="Icon_pressed"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.78, 0.74, 0.72, 1)
+
+[sub_resource type="StyleBoxTexture" id="Icon_normal"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="Wood_panel"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+texture = ExtResource("2_wood")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="Dark_panel"]
+content_margin_left = 15.0
+content_margin_top = 10.0
+content_margin_right = 15.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_dark")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
 [resource]
 default_font = ExtResource("1_3f3va")
 default_font_size = 32
+Button/colors/font_color = Color(0.078, 0.063, 0.075, 1)
+Button/colors/font_disabled_color = Color(0.078, 0.063, 0.075, 0.55)
+Button/colors/font_focus_color = Color(0.078, 0.063, 0.075, 1)
+Button/colors/font_hover_color = Color(0.16, 0.12, 0.12, 1)
+Button/colors/font_hover_pressed_color = Color(0.078, 0.063, 0.075, 1)
+Button/colors/font_outline_color = Color(0.078, 0.063, 0.075, 1)
+Button/colors/font_pressed_color = Color(0.078, 0.063, 0.075, 1)
+Button/constants/outline_size = 0
+Button/styles/disabled = SubResource("Wood_disabled")
+Button/styles/focus = SubResource("Empty")
+Button/styles/hover = SubResource("Wood_hover")
+Button/styles/hover_pressed = SubResource("Wood_pressed")
+Button/styles/normal = SubResource("Wood_normal")
+Button/styles/pressed = SubResource("Wood_pressed")
 ButtonSmall/base_type = &"Button"
 ButtonSmall/font_sizes/font_size = 20
+ButtonWide/base_type = &"Button"
+ButtonWide/styles/disabled = SubResource("Wide_disabled")
+ButtonWide/styles/hover = SubResource("Wide_hover")
+ButtonWide/styles/hover_pressed = SubResource("Wide_pressed")
+ButtonWide/styles/normal = SubResource("Wide_normal")
+ButtonWide/styles/pressed = SubResource("Wide_pressed")
+CardPanel/base_type = &"PanelContainer"
+CardPanel/styles/panel = SubResource("Card_panel")
+ChipDark/base_type = &"PanelContainer"
+ChipDark/styles/panel = SubResource("Dark_chip")
+IconButton/base_type = &"Button"
+IconButton/styles/disabled = SubResource("Icon_disabled")
+IconButton/styles/focus = SubResource("Empty")
+IconButton/styles/hover = SubResource("Icon_hover")
+IconButton/styles/hover_pressed = SubResource("Icon_pressed")
+IconButton/styles/normal = SubResource("Icon_normal")
+IconButton/styles/pressed = SubResource("Icon_pressed")
+LabelBanner/base_type = &"Label"
+LabelBanner/colors/font_color = Color(1, 1, 1, 1)
+LabelCard/base_type = &"Label"
+LabelCard/colors/font_color = Color(0.078, 0.063, 0.075, 1)
+LabelCard/font_sizes/font_size = 20
+LabelCost/base_type = &"Label"
+LabelCost/colors/font_color = Color(1, 0.95, 0.88, 1)
+LabelCost/colors/font_outline_color = Color(0.231, 0.09, 0.145, 1)
+LabelCost/constants/outline_size = 6
+LabelHuge/base_type = &"Label"
+LabelHuge/colors/font_color = Color(1, 0.95, 0.88, 1)
+LabelHuge/colors/font_outline_color = Color(0.078, 0.063, 0.075, 1)
+LabelHuge/constants/outline_size = 16
+LabelHuge/font_sizes/font_size = 84
 LabelLarge/base_type = &"Label"
 LabelLarge/font_sizes/font_size = 52
+LabelLargeOnWood/base_type = &"Label"
+LabelLargeOnWood/colors/font_color = Color(0.078, 0.063, 0.075, 1)
+LabelLargeOnWood/font_sizes/font_size = 52
+LabelOnWood/base_type = &"Label"
+LabelOnWood/colors/font_color = Color(0.078, 0.063, 0.075, 1)
 LabelSmall/base_type = &"Label"
 LabelSmall/font_sizes/font_size = 20
+LabelSmallOnWood/base_type = &"Label"
+LabelSmallOnWood/colors/font_color = Color(0.078, 0.063, 0.075, 1)
+LabelSmallOnWood/font_sizes/font_size = 20
+PanelContainer/styles/panel = SubResource("Wood_panel")
+PanelDark/base_type = &"PanelContainer"
+PanelDark/styles/panel = SubResource("Dark_panel")
+TooltipLabel/font_sizes/font_size = 20
+TooltipPanel/styles/panel = SubResource("Dark_panel")

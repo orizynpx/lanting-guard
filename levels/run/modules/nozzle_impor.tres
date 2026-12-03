@@ -6,7 +6,7 @@
 script = ExtResource("1_housemod")
 module_id = "nozzle-impor"
 display_name = "Nozzle Impor"
-description = "🛶 Kapasitas +2."
+description = "Slot Jukung +2 di setiap pertarungan."
 price = 50
 effect = 1
 value = 2

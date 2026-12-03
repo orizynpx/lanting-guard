@@ -6,7 +6,7 @@
 script = ExtResource("1_housemod")
 module_id = "pasta-termal"
 display_name = "Pasta Termal"
-description = "Jukung pertama yang karam tiap pertarungan tidak mengunci Kapasitas."
+description = "Jukung pertama yang karam di setiap pertarungan tidak mengunci Slot Jukung-nya."
 price = 50
 effect = 5
 value = 1

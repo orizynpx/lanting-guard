@@ -11,10 +11,19 @@ signal drag_updated(card_ui : CardUI, global_position : Vector2)
 
 var drag_layer : Node = null
 
-@onready var name_label : Label = %NameLabel
-@onready var type_label : Label = %TypeLabel
-@onready var stat_label : Label = %StatLabel
 @onready var art_rect : TextureRect = %ArtRect
+@onready var cost_label : Label = %CostLabel
+
+const CARD_SIZE := Vector2(160, 90)
+## 0 = ready; >0 = the share of the wait still left while a queued item card charges.
+var _wait_ratio : float = 0.0
+const GREY_SHADER : Shader = preload("res://scenes/game_scene/card/card_grey.gdshader")
+var _grey_material : ShaderMaterial
+
+## 1 gameplay pixel = 5 screen pixels; card art is drawn at that scale, cropped to its visible pixels.
+const PIXEL := PixelArt.SCALE
+## Area of the card (gameplay px, card is 32x18) that the art is centred in, left of the cost badge.
+const ART_AREA := Rect2i(1, 0, 23, 18)
 
 var _dragging : bool = false
 var _drag_offset : Vector2 = Vector2.ZERO
@@ -25,35 +34,78 @@ var _pointer_index : int = -1
 var _stuck_timer : Timer
 
 func _ready() -> void:
+	# Greyed-out look: one material on the card, shared by every child drawing on it.
+	_grey_material = ShaderMaterial.new()
+	_grey_material.shader = GREY_SHADER
+	material = _grey_material
+	for child in find_children("*", "CanvasItem", true, false):
+		(child as CanvasItem).use_parent_material = true
+	_update_shade()
 	_stuck_timer = Timer.new()
 	_stuck_timer.one_shot = true
 	_stuck_timer.timeout.connect(_on_stuck_timeout)
 	add_child(_stuck_timer)
 	set_process_input(false)
 	if preview_mode:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# PASS: the tooltip still works, clicks still reach the parent (e.g. a selection button).
+		mouse_filter = Control.MOUSE_FILTER_PASS
 
 func setup(new_card : CardResource) -> void:
 	card = new_card
-	if name_label:
-		name_label.text = card.card_name
-	if type_label:
-		type_label.text = "JUKUNG" if card.type == CardResource.CardType.UNIT else "BARANG"
-	if art_rect and card.texture:
-		art_rect.texture = card.texture
-	if stat_label:
-		if card.type == CardResource.CardType.UNIT:
-			stat_label.text = "HP %d  DMG %d  Slot %d" % [card.unit_max_health, card.unit_attack_damage, card.unit_slot_cost]
-		else:
-			var effect_text := card.item_effect.describe() if card.item_effect else ""
-			stat_label.text = "%s  Energi %d" % [effect_text, card.energy_cost]
+	if not is_node_ready():
+		await ready
+	# Blueprints show their Slot cost, items their Energi cost (like the sun cost of a seed packet).
+	cost_label.text = str(card.unit_slot_cost if card.type == CardResource.CardType.UNIT else card.energy_cost)
+	_set_art(card.texture)
+	Tooltips.attach(self, func() -> Dictionary: return GameText.card_tooltip(card))
 
+func _set_art(texture : Texture2D) -> void:
+	art_rect.texture = null
+	if texture == null:
+		return
+	var art := PixelArt.crop(texture)
+	var art_size := Vector2i(art.get_size())
+	@warning_ignore("integer_division")
+	var origin := ART_AREA.position + (ART_AREA.size - art_size) / 2
+	origin.x = maxi(origin.x, 0)
+	art_rect.texture = art
+	art_rect.stretch_mode = TextureRect.STRETCH_SCALE
+	# Content starts 1 gameplay px inside the card border.
+	art_rect.position = Vector2((origin - Vector2i.ONE) * PIXEL)
+	art_rect.size = Vector2(art_size * PIXEL)
+
+## Unplayable cards stay hoverable (tooltip) but are shaded and cannot be dragged.
 func set_playable(playable : bool) -> void:
 	_playable = playable
-	modulate = Color(1, 1, 1, 1) if playable else Color(1, 1, 1, 0.35)
-	mouse_filter = Control.MOUSE_FILTER_STOP if playable else Control.MOUSE_FILTER_IGNORE
 	if not playable and _dragging:
 		_finish_drag(global_position + _drag_offset)
+	_update_shade()
+
+## Item queue: `ratio` (0..1) of the wait still left; the shade drains from the top down.
+func set_wait(ratio : float) -> void:
+	ratio = clampf(ratio, 0.0, 1.0)
+	if is_equal_approx(ratio, _wait_ratio):
+		return
+	_wait_ratio = ratio
+	_update_shade()
+
+func _update_shade() -> void:
+	if _grey_material == null:
+		return
+	var greyed := not _playable or _wait_ratio > 0.0
+	_grey_material.set_shader_parameter("grey", 1.0 if greyed else 0.0)
+	_grey_material.set_shader_parameter("ready_ratio", 1.0 - _wait_ratio if _wait_ratio > 0.0 else 0.0)
+	_sync_shader_rect()
+	set_process(greyed and not _dragging)
+
+## The shader measures the charge in canvas coordinates, so it follows the card's place on screen.
+func _sync_shader_rect() -> void:
+	_grey_material.set_shader_parameter("card_top", global_position.y)
+	_grey_material.set_shader_parameter("card_height", size.y)
+
+func _process(_delta : float) -> void:
+	if _grey_material:
+		_sync_shader_rect()
 
 func _gui_input(event : InputEvent) -> void:
 	if preview_mode:

@@ -7,5 +7,6 @@
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Trash Bag"
+description = "Kantong sampah yang penuh. Lumayan tahan pukulan."
 max_health = 4
 texture = ExtResource("2_3mhoa")

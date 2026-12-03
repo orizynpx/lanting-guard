@@ -1,20 +1,21 @@
 class_name GameSpeedController
 extends RefCounted
-## Cycles combat speed by scaling Engine.time_scale. Release builds: 1x/2x. Debug builds add 4x/16x.
+## Cycles combat speed by scaling Engine.time_scale: 1x (fast forward off) -> 2x -> 3x -> 1x.
 
 signal speed_changed(multiplier : float)
 
-const RELEASE_SPEEDS : Array[float] = [1.0, 2.0]
-const DEBUG_SPEEDS : Array[float] = [1.0, 2.0, 4.0, 16.0]
+const SPEEDS : Array[float] = [1.0, 2.0, 3.0]
 
-var _speeds : Array[float] = DEBUG_SPEEDS if OS.is_debug_build() else RELEASE_SPEEDS
 var _index : int = 0
 
 func current() -> float:
-	return _speeds[_index]
+	return SPEEDS[_index]
+
+func index() -> int:
+	return _index
 
 func cycle() -> void:
-	_index = (_index + 1) % _speeds.size()
+	_index = (_index + 1) % SPEEDS.size()
 	_apply()
 
 func reset() -> void:
@@ -22,5 +23,5 @@ func reset() -> void:
 	_apply()
 
 func _apply() -> void:
-	Engine.time_scale = _speeds[_index]
-	speed_changed.emit(_speeds[_index])
+	Engine.time_scale = SPEEDS[_index]
+	speed_changed.emit(SPEEDS[_index])

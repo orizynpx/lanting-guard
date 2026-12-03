@@ -4,8 +4,11 @@
 [ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="pause_menu_ctl"]
 [ext_resource type="PackedScene" uid="uid://cv2igyd24o16q" path="res://scenes/windows/pause_menu_layer.tscn" id="pause_menu_layer"]
 [ext_resource type="PackedScene" uid="uid://tye8jaxc42fu" path="res://ui/run_hud/run_hud.tscn" id="run_hud"]
+[ext_resource type="PackedScene" uid="uid://m3mm7ngil71s" path="res://scenes/utilities/safe_area_margin_container.tscn" id="safe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/amang_ono.png" id="art"]
 
-[node name="WorkshopStage" type="Control" unique_id=1781233995]
+[node name="WorkshopStage" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,8 +17,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
+art = ExtResource("art")
 
-[node name="BackgroundColor" type="ColorRect" parent="." unique_id=271487938]
+[node name="BackgroundColor" type="ColorRect" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -24,70 +28,95 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.07, 0.1, 0.09, 1)
+color = Color(0.078431375, 0.0627451, 0.07450981, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=872760083]
+[node name="SafeAreaMarginContainer" parent="." instance=ExtResource("safe")]
+layout_mode = 1
+mouse_filter = 2
+
+[node name="Layout" type="HBoxContainer" parent="SafeAreaMarginContainer"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 70.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 30
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=59045256]
-custom_minimum_size = Vector2(600, 520)
+[node name="ArtColumn" type="CenterContainer" parent="SafeAreaMarginContainer/Layout"]
 layout_mode = 2
+mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=906808702]
+[node name="ArtRect" type="TextureRect" parent="SafeAreaMarginContainer/Layout/ArtColumn"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+mouse_filter = 2
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1644116287]
+[node name="RightPanel" type="MarginContainer" parent="SafeAreaMarginContainer/Layout"]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Box" type="VBoxContainer" parent="SafeAreaMarginContainer/Layout/RightPanel"]
+layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=600320387]
+[node name="TitleLabel" type="Label" parent="SafeAreaMarginContainer/Layout/RightPanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"LabelLarge"
-unique_name_in_owner = true
-layout_mode = 2
-text = "Event"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Judul"
 autowrap_mode = 2
 
-[node name="ArtRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=353562514]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 120)
-layout_mode = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="DescriptionLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1761002778]
-unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="OptionsRow" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1745034886]
+[node name="Body" type="VBoxContainer" parent="SafeAreaMarginContainer/Layout/RightPanel/Box"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+mouse_filter = 2
+theme_override_constants/separation = 16
 
-[node name="ResultLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=234162548]
+[node name="DescriptionLabel" type="Label" parent="SafeAreaMarginContainer/Layout/RightPanel/Box/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
+
+[node name="OptionsRow" type="VBoxContainer" parent="SafeAreaMarginContainer/Layout/RightPanel/Box/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="NoteLabel" type="Label" parent="SafeAreaMarginContainer/Layout/RightPanel/Box/Body"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"LabelSmall"
-unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 1
-autowrap_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
 
-[node name="ContinueButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1682368043]
+[node name="AfterBox" type="VBoxContainer" parent="SafeAreaMarginContainer/Layout/RightPanel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ResultLabel" type="Label" parent="SafeAreaMarginContainer/Layout/RightPanel/Box/AfterBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Continue"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="SafeAreaMarginContainer/Layout/RightPanel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Lanjut"
 
 [node name="RunHud" parent="." instance=ExtResource("run_hud")]
 layout_mode = 1

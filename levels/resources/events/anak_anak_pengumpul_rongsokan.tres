@@ -19,6 +19,7 @@ amount = 25
 script = ExtResource("5_eventopt")
 option_text = "Tukar Cetak Biru"
 effects = Array[ExtResource("4_eventeff")]([SubResource("Resource_001"), SubResource("Resource_002")])
+post_text = "Anak-anak berebut melihat cetak biru itu. \"Nanti kami bikin jukung sendiri!\" Sebagai gantinya, mereka menyerahkan sekarung rongsokan."
 
 [sub_resource type="Resource" id="Resource_004"]
 script = ExtResource("6_swaprand")
@@ -27,6 +28,7 @@ script = ExtResource("6_swaprand")
 script = ExtResource("5_eventopt")
 option_text = "Tukar Barang"
 effects = Array[ExtResource("4_eventeff")]([SubResource("Resource_004")])
+post_text = "Seorang anak menukar barangmu dengan temuannya. \"Masih bagus, Kak. Kemarin hanyut dari hulu.\""
 
 [sub_resource type="Resource" id="Resource_006"]
 script = ExtResource("3_scrapeve")
@@ -39,6 +41,7 @@ script = ExtResource("7_randommo")
 script = ExtResource("5_eventopt")
 option_text = "Tukar Rongsokan"
 effects = Array[ExtResource("4_eventeff")]([SubResource("Resource_006"), SubResource("Resource_007")])
+post_text = "Anak-anak menghitung rongsokanmu dengan teliti, lalu menyerahkan benda aneh yang sepertinya bisa dipasang di rumah lanting."
 
 [resource]
 script = ExtResource("1_eventres")

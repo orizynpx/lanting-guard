@@ -19,17 +19,16 @@ run/main_scene="uid://bmdu0uuqgqkx0"
 config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.svg"
 
-[audio]
-
-buses/default_bus_layout="uid://cd33cdomlapjt"
-
 [autoload]
 
 SafeArea="*res://ui/safe_area.gd"
 AppConfig="*uid://cjke6crjg14a0"
-SceneLoader="*uid://cbwmrnp0af35y"
 ProjectMusicController="*uid://r5t485lr3p7t"
 ProjectUISoundController="*uid://cc37235kj4384"
+Tooltips="*res://ui/tooltip/tooltips.gd"
+MusicDirector="*res://ui/music/music_director.gd"
+SceneFader="*res://ui/scene_fader/scene_fader.gd"
+SceneLoader="*uid://do0t1f143pm5a"
 
 [display]
 

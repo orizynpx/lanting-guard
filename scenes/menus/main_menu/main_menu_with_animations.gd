@@ -24,7 +24,7 @@ func new_game() -> void:
 	else:
 		_start_fresh_run()
 		GameState.reset()
-		load_game_scene()
+		_play_story_intro()
 
 func intro_done() -> void:
 	animation_state_machine.travel("OpenMainMenu")
@@ -80,7 +80,14 @@ func _on_level_select_button_pressed() -> void:
 func _on_new_game_confirmation_confirmed() -> void:
 	_start_fresh_run()
 	GameState.reset()
-	load_game_scene()
+	_play_story_intro()
+
+## Every new game opens with the story cutscene; it then loads the run (map).
+const STORY_INTRO_SCENE := "res://scenes/intro/intro_cutscene.tscn"
+
+func _play_story_intro() -> void:
+	GameState.start_game()
+	SceneLoader.load_scene(STORY_INTRO_SCENE)
 
 ## Starts a run with a generated map (overrides the template's version, which lives in an ignored addon).
 func _start_fresh_run() -> void:

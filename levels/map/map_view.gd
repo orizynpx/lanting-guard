@@ -23,6 +23,14 @@ var _positions : Dictionary = {}
 var _buttons : Dictionary = {}
 
 func _ready() -> void:
+	# Left to the main menu in the middle of a node: go straight back into it, as it was entered.
+	if RunManager.is_node_in_progress():
+		var scene := RunMapProgressOps.scene_for_node_type(int(RunManager.get_current_node().get("type", -1)))
+		if not scene.is_empty():
+			visible = false
+			RunManager.restore_node_entry()
+			SceneLoader.load_scene.call_deferred(scene)
+			return
 	var data := RunManager.get_map_data()
 	node_activated.connect(_on_map_view_node_activated)
 	if not data.is_empty():
@@ -41,7 +49,11 @@ func display_map(map_data : Dictionary) -> void:
 		return
 
 	var lane_height : float = maxf(scroll.size.y - top_margin * 2.0, 300.0)
-	var content_width : float = side_margin * 2.0 + floor_spacing * maxi(floor_count - 1, 0)
+	# Desa Pisung (origin) sits one floor before the first one.
+	var origin_id : String = map_data.get("origin_id", "")
+	var has_origin : bool = not origin_id.is_empty() and map_data.get("nodes", {}).has(origin_id)
+	var first_x := side_margin + (floor_spacing if has_origin else 0.0)
+	var content_width : float = first_x + side_margin + floor_spacing * maxi(floor_count - 1, 0)
 	content.custom_minimum_size = Vector2(maxf(content_width, scroll.size.x), lane_height + top_margin * 2.0)
 	content.size = content.custom_minimum_size
 
@@ -51,9 +63,11 @@ func display_map(map_data : Dictionary) -> void:
 		for col in range(count):
 			var node_id : String = ids[col]
 			var t : float = (float(col) + 0.5) / float(count)
-			var x : float = side_margin + float(floor_idx) * floor_spacing
+			var x : float = first_x + float(floor_idx) * floor_spacing
 			var y : float = top_margin + t * lane_height
 			_positions[node_id] = Vector2(x, y)
+	if has_origin:
+		_positions[origin_id] = Vector2(side_margin, top_margin + 0.5 * lane_height)
 
 	for node_id in _positions.keys():
 		_spawn_button(node_id)
@@ -130,7 +144,7 @@ func _on_node_pressed(node_id : String) -> void:
 	if node_id not in _reachable_ids():
 		return
 	var info : Dictionary = _map_data["nodes"][node_id]
-	RunManager.set_current_node_id(node_id)
+	RunManager.enter_node(node_id)
 	_refresh()
 	node_activated.emit(node_id, info.get("type", MapGenerator.NodeType.COMBAT))
 
@@ -146,12 +160,6 @@ func _scroll_to_current() -> void:
 	scroll.scroll_horizontal = int(clampf(target_x - scroll.size.x * 0.5, 0.0, content.size.x))
 	
 func _on_map_view_node_activated(node_id, node_type) -> void:
-	match node_type:
-		MapGenerator.NodeType.COMBAT, MapGenerator.NodeType.ELITE, MapGenerator.NodeType.BOSS:
-			SceneLoader.load_scene("res://scenes/game_scene/stage/combat_stage.tscn")
-		MapGenerator.NodeType.MARKET:
-			SceneLoader.load_scene("res://levels/shop/shop_stage.tscn")
-		MapGenerator.NodeType.WORKSHOP:
-			SceneLoader.load_scene("res://levels/workshop/workshop_stage.tscn")
-		MapGenerator.NodeType.EVENT:
-			SceneLoader.load_scene("res://levels/event/event_stage.tscn")
+	var scene := RunMapProgressOps.scene_for_node_type(node_type)
+	if not scene.is_empty():
+		SceneLoader.load_scene(scene)

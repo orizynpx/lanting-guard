@@ -18,6 +18,7 @@ func _init(reward_phase : RewardPhase, deck : Deck, next_level_path : String) ->
 
 ## category: CombatStageDefinition.Category of the node that was won.
 func show_victory_reward(category : int, scrap_gained : int) -> void:
+	_reward_phase.owned_items = RunDeckOps.item_cards(_deck.get_all_cards())
 	_reward_phase.show_offer("Pencemaran Dibersihkan!", scrap_gained, _pick_card(category))
 
 func _pick_card(category : int) -> CardResource:
@@ -31,8 +32,12 @@ func _pick_card(category : int) -> CardResource:
 		return null
 	return pool[randi_range(0, pool.size() - 1)]
 
-func _on_card_taken(card : CardResource) -> void:
+var _given_up : Array[CardResource] = []
+
+func _on_card_taken(card : CardResource, replaced_card : CardResource) -> void:
 	_deck.add_card(card)
+	if replaced_card:
+		_given_up.append(replaced_card)
 
 ## Recycling Bin: scrap for skipping a reward.
 func _on_skipped() -> void:
@@ -42,5 +47,10 @@ func _on_skipped() -> void:
 
 func _on_closed() -> void:
 	if RunManager.has_active_run():
-		RunManager.set_deck(_deck.get_all_cards())
+		var cards := _deck.get_all_cards()
+		for card in _given_up:
+			var index := cards.find(card)
+			if index != -1:
+				cards.remove_at(index)
+		RunManager.set_deck(cards)
 	victory_confirmed.emit(_next_level_path)

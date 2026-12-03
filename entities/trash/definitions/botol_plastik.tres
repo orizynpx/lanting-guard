@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Botol Plastik"
+description = "Ringan dan hanyut dengan cepat, tapi mudah hancur."
 max_health = 2
 speed_mult = 1.4
 texture = ExtResource("2_v7nnh")

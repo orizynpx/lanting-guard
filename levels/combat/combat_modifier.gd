@@ -15,11 +15,11 @@ const LABELS := {
 
 const DESCRIPTIONS := {
 	Kind.NONE: "",
-	Kind.SAMPAH_TEBAL: "HP sampah +2",
-	Kind.ALIRAN_DERAS: "Kecepatan sampah +0,6",
-	Kind.LEBIH_BANYAK_ARUS: "+1 arus",
-	Kind.SUNGAI_SEMPIT: "Ukuran sungai berkurang 2 baris",
-	Kind.HAMA_BERLEBIHAN: "Sebagian sampah terjerat eceng gondok",
+	Kind.SAMPAH_TEBAL: "Semua sampah punya +2 HP.",
+	Kind.ALIRAN_DERAS: "Arus lebih deras: semua sampah hanyut lebih cepat.",
+	Kind.LEBIH_BANYAK_ARUS: "Ada satu jalur arus tambahan yang membawa sampah.",
+	Kind.SUNGAI_SEMPIT: "Sungai menyempit: 2 baris lebih sedikit untuk menempatkan jukung.",
+	Kind.HAMA_BERLEBIHAN: "Sebagian sampah datang terbungkus perisai eceng gondok.",
 }
 
 ## Every kind a Pencemaran Besar can roll.

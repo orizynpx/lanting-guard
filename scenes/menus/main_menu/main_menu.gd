@@ -20,7 +20,7 @@ func new_game() -> void:
 	else:
 		_start_fresh_run()
 		GameState.reset()
-		load_game_scene()
+		_play_intro()
 
 func _add_level_select_if_set() -> void: 
 	if level_select_packed_scene == null: return
@@ -48,7 +48,14 @@ func _on_level_select_button_pressed() -> void:
 func _on_new_game_confirmation_confirmed() -> void:
 	_start_fresh_run()
 	GameState.reset()
-	load_game_scene()
+	_play_intro()
+
+## Every new game opens with the story; the intro then loads the run (map).
+const INTRO_SCENE := "res://scenes/intro/intro_cutscene.tscn"
+
+func _play_intro() -> void:
+	GameState.start_game()
+	SceneLoader.load_scene(INTRO_SCENE)
 
 ## Starts a run with a generated map (overrides the template's version, which lives in an ignored addon).
 func _start_fresh_run() -> void:

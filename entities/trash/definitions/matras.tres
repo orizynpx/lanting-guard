@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_trashdef")
 display_name = "Matras"
+description = "Kasur bekas yang lambat dan menyerap banyak pukulan."
 max_health = 6
 speed_mult = 0.4
 texture = ExtResource("2_0j05o")
