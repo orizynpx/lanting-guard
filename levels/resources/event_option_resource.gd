@@ -3,6 +3,10 @@ extends Resource
 
 @export var option_text : String = "Option"
 @export var scrap_cost : int = 0
+## Consequences of choosing this option, in order (replaces the Success/Failure groups in Fase 6).
+@export var effects : Array[EventEffect] = []
+## Dialogue shown after choosing.
+@export_multiline var post_text : String = ""
 
 @export_group("Success")
 @export_range(0.0, 1.0) var success_chance : float = 1.0
