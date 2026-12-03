@@ -69,10 +69,13 @@ func _ready() -> void:
 	var projectile_spawner := ProjectileSpawner.new(world_node)
 	systems = [
 		SlowSystem.new(),
+		StunSystem.new(),
+		EnrageSystem.new(),
+		HyacinthSystem.new(),
 		CurrentMotionSystem.new(_grid),
 		GridAttackSystem.new(_grid, projectile_spawner),
 		ProjectileSystem.new(),
-		ContactSystem.new(),
+		ContactSystem.new(_grid),
 		MotionSystem.new(),
 		HealthSystem.new(),
 		RenderSyncSystem.new(),
@@ -165,6 +168,7 @@ func _build_controllers() -> void:
 
 	_lifecycle = EntityLifecycleHandler.new(world, _player_id, _deck, _unit_placement, _selection, _slots)
 	_lifecycle.player_died.connect(_on_player_died)
+	_lifecycle.trash_destroyed.connect(_on_trash_destroyed)
 	_selection.unit_retracted.connect(_lifecycle.retract_unit)
 
 	_hud = CombatHud.new(health_label, deck_label, wave_label, scrap_label, energy_label, slot_label, phase_label, phase_button)
@@ -298,6 +302,9 @@ func _on_all_waves_cleared() -> void:
 	_reward.show_victory_reward(reward_card_pool)
 
 ## Entity lifecycle
+
+func _on_trash_destroyed(entity_id : int) -> void:
+	TrashTraitOps.on_destroyed(world, _grid, entity_id, _energy)
 
 func _on_player_died() -> void:
 	if _game_over:

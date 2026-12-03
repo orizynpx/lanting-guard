@@ -2,6 +2,8 @@ class_name EntityLifecycleHandler
 extends RefCounted
 
 signal player_died
+## Emitted just before a destroyed trash is removed (its components are still readable).
+signal trash_destroyed(entity_id : int)
 
 var _world : ECSWorld
 var _player_id : int
@@ -30,6 +32,9 @@ func _on_entity_died(entity_id : int) -> void:
 	if entity_id == _player_id:
 		player_died.emit()
 		return
+
+	if _world.has_component(entity_id, CurrentFollowerComponent):
+		trash_destroyed.emit(entity_id)
 
 	var returned_card := _unit_placement.release_unit(entity_id)
 	if returned_card:

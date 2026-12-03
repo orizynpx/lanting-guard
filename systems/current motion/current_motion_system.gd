@@ -1,8 +1,12 @@
 class_name CurrentMotionSystem
 extends ECSSystem
-## Moves trash cell to cell along the river current.
-## Speed (tiles/s) = grid.base_speed * speed_mult * active slow multiplier.
-## When the next cell is a boat or the base (column -1), trash stops halfway and gets a ContactComponent.
+## Moves trash cell to cell along the current.
+## Speed (tiles/s) = grid.base_speed * (speed_mult - shield penalty) * slow, halved outside an arus.
+## Stunned trash does not move. When the next cell is a jukung or the base (column -1), trash stops
+## halfway and gets a ContactComponent.
+
+const OFF_ARUS_MULTIPLIER := 0.5
+const MIN_SPEED_MULT := 0.1
 
 var _grid : RiverGrid
 
@@ -11,14 +15,20 @@ func _init(grid : RiverGrid) -> void:
 
 func process(world : ECSWorld, delta : float) -> void:
 	for id in world.query([GridPositionComponent, CurrentFollowerComponent, TransformComponent]):
-		if world.has_component(id, ContactComponent):
+		if world.has_component(id, ContactComponent) or world.has_component(id, StunComponent):
 			continue
 		var grid_pos : GridPositionComponent = world.get_component(id, GridPositionComponent)
 		var follower : CurrentFollowerComponent = world.get_component(id, CurrentFollowerComponent)
-		var speed := _grid.base_speed * follower.speed_mult
+		var mult := follower.speed_mult
+		var shield : HyacinthShieldComponent = world.get_component(id, HyacinthShieldComponent)
+		if shield:
+			mult -= shield.speed_penalty
+		var speed := _grid.base_speed * maxf(mult, MIN_SPEED_MULT)
 		var slow : SlowComponent = world.get_component(id, SlowComponent)
 		if slow:
 			speed *= slow.multiplier
+		if not _grid.is_arus_cell(grid_pos.cell):
+			speed *= OFF_ARUS_MULTIPLIER
 		_advance(world, id, grid_pos, speed * delta)
 		var xform : TransformComponent = world.get_component(id, TransformComponent)
 		xform.position = _grid.cell_to_world(grid_pos.cell).lerp(_grid.cell_to_world(grid_pos.next_cell), grid_pos.progress)

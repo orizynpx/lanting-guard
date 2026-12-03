@@ -12,6 +12,8 @@ func _init(grid : RiverGrid, projectiles : ProjectileSpawner) -> void:
 func process(world : ECSWorld, delta : float) -> void:
 	var trash_ids := world.query([CurrentFollowerComponent, HealthComponent, TransformComponent])
 	for id in world.query([GridAttackComponent, GridPositionComponent, TransformComponent]):
+		if world.has_component(id, StunComponent):
+			continue
 		var attack : GridAttackComponent = world.get_component(id, GridAttackComponent)
 		attack.timer = maxf(0.0, attack.timer - delta)
 		if attack.timer > 0.0 or attack.offsets.is_empty():
