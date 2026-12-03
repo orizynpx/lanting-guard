@@ -116,12 +116,13 @@ static func _pick_node_type(floor_idx : int, floor_count : int, rng : RandomNumb
 		return NodeType.COMBAT
 	if floor_idx == floor_count - 1:
 		return NodeType.BOSS
-
+	if floor_idx == floor_count - 2:
+		return NodeType.WORKSHOP
 	var weights : Dictionary = {
 		NodeType.COMBAT: 45.0,
 		NodeType.ELITE: 0.0,
 		NodeType.MARKET: 10.0,
-		NodeType.WORKSHOP: 15.0,
+		NodeType.WORKSHOP: 5.0,
 		NodeType.EVENT: 20.0,
 	}
 	if floor_idx >= 3:
