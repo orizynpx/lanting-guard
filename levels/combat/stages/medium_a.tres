@@ -16,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://wasb1phr1ug3" path="res://entities/trash/definitions/aki_mobil.tres" id="14_akimobil"]
 [ext_resource type="Resource" uid="uid://bi508wncw1cqm" path="res://entities/trash/definitions/kaleng_soda.tres" id="15_kalengso"]
 [ext_resource type="Resource" uid="uid://byl1nj3xqq6t0" path="res://entities/trash/definitions/popok_bayi.tres" id="16_popokbay"]
-[ext_resource type="Resource" uid="uid://c38j82bw1xjwq" path="res://entities/trash/definitions/limnoguard_rusak.tres" id="17_limnogua"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("8_arusspaw")
@@ -53,7 +52,7 @@ trash = Array[ExtResource("7_trashdef")]([ExtResource("12_tongminy"), ExtResourc
 [sub_resource type="Resource" id="Resource_008"]
 script = ExtResource("8_arusspaw")
 row = 4
-trash = Array[ExtResource("7_trashdef")]([ExtResource("17_limnogua"), ExtResource("11_kardus"), ExtResource("12_tongminy"), ExtResource("14_akimobil")])
+trash = Array[ExtResource("7_trashdef")]([ExtResource("11_kardus"), ExtResource("12_tongminy"), ExtResource("14_akimobil")])
 
 [sub_resource type="Resource" id="Resource_009"]
 script = ExtResource("9_wavedefi")

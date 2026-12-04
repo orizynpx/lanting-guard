@@ -18,7 +18,6 @@
 [ext_resource type="Resource" uid="uid://byl1nj3xqq6t0" path="res://entities/trash/definitions/popok_bayi.tres" id="16_popokbay"]
 [ext_resource type="Resource" uid="uid://dkrmtpdmbcgvp" path="res://entities/trash/definitions/kayu_hanyut.tres" id="17_kayuhany"]
 [ext_resource type="Resource" uid="uid://bi508wncw1cqm" path="res://entities/trash/definitions/kaleng_soda.tres" id="18_kalengso"]
-[ext_resource type="Resource" uid="uid://c38j82bw1xjwq" path="res://entities/trash/definitions/limnoguard_rusak.tres" id="19_limnogua"]
 [ext_resource type="Resource" uid="uid://b8j5ndd0me60p" path="res://entities/trash/definitions/styrofoam.tres" id="20_styrofoa"]
 
 [sub_resource type="Resource" id="Resource_001"]
@@ -55,7 +54,7 @@ trash = Array[ExtResource("8_trashdef")]([ExtResource("6_tongminy"), ExtResource
 [sub_resource type="Resource" id="Resource_008"]
 script = ExtResource("9_arusspaw")
 row = 3
-trash = Array[ExtResource("8_trashdef")]([ExtResource("5_kardus"), ExtResource("19_limnogua"), ExtResource("11_botolpla"), ExtResource("6_tongminy"), ExtResource("4_jaringik"), ExtResource("5_kardus")])
+trash = Array[ExtResource("8_trashdef")]([ExtResource("5_kardus"), ExtResource("11_botolpla"), ExtResource("6_tongminy"), ExtResource("4_jaringik"), ExtResource("5_kardus")])
 
 [sub_resource type="Resource" id="Resource_009"]
 script = ExtResource("9_arusspaw")
@@ -73,7 +72,7 @@ trash = Array[ExtResource("8_trashdef")]([ExtResource("6_tongminy"), ExtResource
 
 [sub_resource type="Resource" id="Resource_012"]
 script = ExtResource("9_arusspaw")
-trash = Array[ExtResource("8_trashdef")]([ExtResource("6_tongminy"), ExtResource("5_kardus"), ExtResource("19_limnogua"), ExtResource("4_jaringik"), ExtResource("13_trashbag"), ExtResource("18_kalengso")])
+trash = Array[ExtResource("8_trashdef")]([ExtResource("6_tongminy"), ExtResource("5_kardus"), ExtResource("4_jaringik"), ExtResource("13_trashbag"), ExtResource("18_kalengso")])
 
 [sub_resource type="Resource" id="Resource_013"]
 script = ExtResource("9_arusspaw")

@@ -18,7 +18,6 @@
 [ext_resource type="Resource" uid="uid://byl1nj3xqq6t0" path="res://entities/trash/definitions/popok_bayi.tres" id="16_5mck7"]
 [ext_resource type="Resource" uid="uid://dkrmtpdmbcgvp" path="res://entities/trash/definitions/kayu_hanyut.tres" id="17_57t7t"]
 [ext_resource type="Resource" uid="uid://bi508wncw1cqm" path="res://entities/trash/definitions/kaleng_soda.tres" id="18_esnuq"]
-[ext_resource type="Resource" uid="uid://c38j82bw1xjwq" path="res://entities/trash/definitions/limnoguard_rusak.tres" id="19_t61v0"]
 [ext_resource type="Resource" uid="uid://b8j5ndd0me60p" path="res://entities/trash/definitions/styrofoam.tres" id="20_11xdx"]
 
 [sub_resource type="Resource" id="Resource_001"]
@@ -42,7 +41,7 @@ metadata/_custom_type_script = "uid://bpdleh5iicb0q"
 [sub_resource type="Resource" id="Resource_004"]
 script = ExtResource("4_o14h0")
 row = 0
-trash = Array[ExtResource("5_v2nrt")]([ExtResource("18_esnuq"), ExtResource("12_5h22t"), ExtResource("8_dyd7c"), ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("6_5vusg"), ExtResource("20_11xdx"), ExtResource("10_jfbo7"), ExtResource("19_t61v0"), ExtResource("7_85llt"), ExtResource("6_5vusg")])
+trash = Array[ExtResource("5_v2nrt")]([ExtResource("18_esnuq"), ExtResource("12_5h22t"), ExtResource("8_dyd7c"), ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("6_5vusg"), ExtResource("20_11xdx"), ExtResource("10_jfbo7"), ExtResource("7_85llt"), ExtResource("6_5vusg")])
 
 [sub_resource type="Resource" id="Resource_005"]
 script = ExtResource("4_o14h0")
@@ -66,7 +65,7 @@ trash = Array[ExtResource("5_v2nrt")]([ExtResource("17_57t7t"), ExtResource("6_5
 [sub_resource type="Resource" id="Resource_009"]
 script = ExtResource("4_o14h0")
 row = 4
-trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("7_85llt"), ExtResource("6_5vusg"), ExtResource("20_11xdx"), ExtResource("19_t61v0"), ExtResource("13_sbacq"), ExtResource("18_esnuq"), ExtResource("14_bnsln"), ExtResource("10_jfbo7")])
+trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("7_85llt"), ExtResource("6_5vusg"), ExtResource("20_11xdx"), ExtResource("13_sbacq"), ExtResource("18_esnuq"), ExtResource("14_bnsln"), ExtResource("10_jfbo7")])
 
 [sub_resource type="Resource" id="Resource_010"]
 script = ExtResource("3_8vf4m")
@@ -75,21 +74,21 @@ arus = Array[ExtResource("4_o14h0")]([SubResource("Resource_007"), SubResource("
 [sub_resource type="Resource" id="Resource_011"]
 script = ExtResource("4_o14h0")
 row = 0
-trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("19_t61v0"), ExtResource("13_sbacq"), ExtResource("8_dyd7c"), ExtResource("17_57t7t"), ExtResource("9_jq72h")])
+trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("13_sbacq"), ExtResource("8_dyd7c"), ExtResource("17_57t7t"), ExtResource("9_jq72h")])
 
 [sub_resource type="Resource" id="Resource_012"]
 script = ExtResource("4_o14h0")
-trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("17_57t7t"), ExtResource("9_jq72h"), ExtResource("10_jfbo7"), ExtResource("19_t61v0"), ExtResource("13_sbacq")])
+trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("17_57t7t"), ExtResource("9_jq72h"), ExtResource("10_jfbo7"), ExtResource("13_sbacq")])
 
 [sub_resource type="Resource" id="Resource_013"]
 script = ExtResource("4_o14h0")
 row = 3
-trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("13_sbacq"), ExtResource("17_57t7t"), ExtResource("11_qc3h7"), ExtResource("9_jq72h"), ExtResource("19_t61v0")])
+trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("13_sbacq"), ExtResource("17_57t7t"), ExtResource("11_qc3h7"), ExtResource("9_jq72h")])
 
 [sub_resource type="Resource" id="Resource_jdnns"]
 script = ExtResource("4_o14h0")
 row = 4
-trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("9_jq72h"), ExtResource("19_t61v0"), ExtResource("16_5mck7"), ExtResource("13_sbacq"), ExtResource("17_57t7t")])
+trash = Array[ExtResource("5_v2nrt")]([ExtResource("9_jq72h"), ExtResource("15_k8tpb"), ExtResource("9_jq72h"), ExtResource("16_5mck7"), ExtResource("13_sbacq"), ExtResource("17_57t7t")])
 metadata/_custom_type_script = "uid://cpvopcpt6b31b"
 
 [sub_resource type="Resource" id="Resource_014"]
