@@ -1,8 +1,9 @@
 extends StoryStage
-## Pasar Terapung (Acil Yuyun): 2 items, 1 jukung the player lacks, 1 house module the player lacks.
+## Pasar Terapung (Acil Yuyun): 2 items, 2 different jukung the player lacks, 1 house module the player lacks.
 ## Buying keeps the stall open (Acil Yuyun comments on each purchase); "Pergi" ends the visit.
 
 const ITEM_OFFERS := 2
+const JUKUNG_OFFERS := 2
 
 @export var art : Texture2D
 @export_multiline var dialogue : String = "\"Mau beli apa, Dek?\" tanya Acil Yuyun, pedagang barang bekas di pasar terapung."
@@ -33,9 +34,10 @@ func _build_offers() -> void:
 	items.shuffle()
 	for card in items.slice(0, mini(ITEM_OFFERS, items.size())):
 		_add_offer(card, card.shop_price)
+	# Different jukung the player does not own yet (fewer if fewer are left).
 	var jukung := RunManager.filter_ownable_cards(config.jukung_pool)
-	if not jukung.is_empty():
-		var card : CardResource = jukung[randi_range(0, jukung.size() - 1)]
+	jukung.shuffle()
+	for card in jukung.slice(0, mini(JUKUNG_OFFERS, jukung.size())):
 		_add_offer(card, card.shop_price)
 	var modules := RunManager.filter_unowned_modules(config.module_pool)
 	if not modules.is_empty():
