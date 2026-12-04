@@ -36,7 +36,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_nsbd3")
-debug = true
 next_level_path = "res://levels/map/map_view.tscn"
 enemy_scene = ExtResource("2_1ha27")
 test_stage = ExtResource("3_vi1cd")
