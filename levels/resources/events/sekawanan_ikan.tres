@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://lr5fvaofbu21" path="res://levels/resources/effects/event_effect.gd" id="5_eventeff"]
 [ext_resource type="Script" uid="uid://qg0338t6487u" path="res://levels/resources/event_option_resource.gd" id="6_eventopt"]
 [ext_resource type="Script" uid="uid://co7ogmlu07lp7" path="res://levels/resources/effects/scrap_event_effect.gd" id="7_scrapeve"]
+[ext_resource type="Texture2D" uid="uid://oxkvgspjsqt7" path="res://assets/sprites/events/SekawananIkan.png" id="8_bxpbb"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_hpevente")
@@ -42,4 +43,5 @@ event_name = "Sekawanan Ikan"
 description = "Di bantaran sungai, terlihat sekawanan ikan yang terjerat jaring.
 
 Terlihat beberapa sampah akan mengenai dan menyakiti mereka."
+texture = ExtResource("8_bxpbb")
 options = Array[ExtResource("6_eventopt")]([SubResource("Resource_003"), SubResource("Resource_006")])

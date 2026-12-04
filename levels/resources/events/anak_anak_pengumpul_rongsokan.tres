@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://qg0338t6487u" path="res://levels/resources/event_option_resource.gd" id="5_eventopt"]
 [ext_resource type="Script" uid="uid://c1juatawpbvq8" path="res://levels/resources/effects/swap_random_item_event_effect.gd" id="6_swaprand"]
 [ext_resource type="Script" uid="uid://dh1hp4hi1pufy" path="res://levels/resources/effects/random_module_event_effect.gd" id="7_randommo"]
+[ext_resource type="Texture2D" uid="uid://dkafcybxhe87o" path="res://assets/sprites/events/AnakAnakPengumpulRongsokan.png" id="8_60je8"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_removebl")
@@ -49,4 +50,5 @@ event_name = "Anak-Anak Pengumpul Rongsokan"
 description = "Sekelompok anak kecil di tepi sungai bersorak melihat rumah lanting Galih lewat.
 
 Mereka menawarkan salah satu temuan mereka ditukarkan dengan salah satu cetak biru jukung atau barang milik Galih."
+texture = ExtResource("8_60je8")
 options = Array[ExtResource("5_eventopt")]([SubResource("Resource_003"), SubResource("Resource_005"), SubResource("Resource_008")])

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://xk8c4ofc3dir" path="res://levels/resources/effects/replace_item_event_effect.gd" id="4_replacei"]
 [ext_resource type="Script" uid="uid://lr5fvaofbu21" path="res://levels/resources/effects/event_effect.gd" id="5_eventeff"]
 [ext_resource type="Script" uid="uid://qg0338t6487u" path="res://levels/resources/event_option_resource.gd" id="6_eventopt"]
+[ext_resource type="Texture2D" uid="uid://dt4ou3jpk57pu" path="res://assets/sprites/events/PeracikJamu.png" id="7_je2cc"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_scrapeve")
@@ -30,4 +31,5 @@ post_text = "\"Kalau berubah pikiran, cari saja jukung paling berisik di sungai 
 script = ExtResource("1_eventres")
 event_name = "Peracik Jamu"
 description = "Galih bertemu seorang peracik jamu dengan jukung yang eksentrik."
+texture = ExtResource("7_je2cc")
 options = Array[ExtResource("6_eventopt")]([SubResource("Resource_003"), SubResource("Resource_004")])

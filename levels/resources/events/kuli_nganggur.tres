@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://owl8dufqt7wj" path="res://levels/resources/effects/hp_event_effect.gd" id="3_hpevente"]
 [ext_resource type="Script" uid="uid://lr5fvaofbu21" path="res://levels/resources/effects/event_effect.gd" id="4_eventeff"]
 [ext_resource type="Script" uid="uid://qg0338t6487u" path="res://levels/resources/event_option_resource.gd" id="5_eventopt"]
+[ext_resource type="Texture2D" uid="uid://cd54mshnyai7g" path="res://assets/sprites/events/KuliNganggur.png" id="6_u38qf"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_scrapeve")
@@ -33,4 +34,5 @@ description = "Galih tiba di sebuah desa.
 Seorang kuli menghampirinya.
 
 \"Saya bisa memperbaiki rumahmu. Tolonglah, saya butuh pekerjaan. 19 juta lapangan kerja belum tiba di desa ini.\""
+texture = ExtResource("6_u38qf")
 options = Array[ExtResource("5_eventopt")]([SubResource("Resource_003"), SubResource("Resource_004")])
