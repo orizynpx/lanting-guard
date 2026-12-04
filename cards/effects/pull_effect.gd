@@ -16,7 +16,7 @@ func apply(context : ItemContext) -> bool:
 		return false
 	if node:
 		var to : Vector2 = (context.world.get_component(context.target_id, TransformComponent) as TransformComponent).position
-		ItemFx.slide(node, from, to, 0.25)
+		ItemFx.slide(node, from, to, 1)
 		play_pop(context, to)
 		if context.fx:
 			# The rope comes from the river's left edge (the house side), on the trash's row.
