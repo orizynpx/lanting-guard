@@ -45,8 +45,11 @@ func _build_offers() -> void:
 func _add_offer(item : Resource, price : int) -> void:
 	var tooltip : Dictionary = GameText.card_tooltip(item) if item is CardResource else GameText.module_tooltip(item)
 	var button := add_option("%s — %d Rongsokan" % [_display_name(item), price], _buy.bind(_offers.size()), false, tooltip)
+	# Every offer shows its art, like the house modules (cards: cropped to their visible pixels).
 	if item is HouseModuleDefinition and item.texture:
 		_show_icon(button, item.texture)
+	elif item is CardResource and item.texture:
+		_show_icon(button, PixelArt.crop(item.texture))
 	_offers.append({ "item": item, "price": price, "button": button, "sold": false })
 
 func _on_leave() -> void:
@@ -100,7 +103,7 @@ func _display_name(item : Resource) -> String:
 		return item.display_name
 	return "?"
 
-## House module icon on its offer button, drawn at gameplay pixel scale.
+## Offer icon on its button, drawn at gameplay pixel scale.
 func _show_icon(button : Button, texture : Texture2D) -> void:
 	button.icon = texture
 	button.expand_icon = true
