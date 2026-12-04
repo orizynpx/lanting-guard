@@ -24,13 +24,13 @@
 [ext_resource type="Resource" uid="uid://bjlhf83jeqx15" path="res://cards/units/tiung_lonjo.tres" id="23_tiunglon"]
 [ext_resource type="Resource" uid="uid://dk8w1xhh8atdr" path="res://cards/units/getek_katapel.tres" id="24_getekkat"]
 [ext_resource type="Resource" uid="uid://cf6k86fw0cgfw" path="res://cards/units/pinisi_talawang.tres" id="25_pinisita"]
-[ext_resource type="Resource" path="res://levels/run/modules/pagar_besi.tres" id="26_pagarbes"]
-[ext_resource type="Resource" path="res://levels/run/modules/nozzle_impor.tres" id="27_nozzleim"]
-[ext_resource type="Resource" path="res://levels/run/modules/power_supply_unit.tres" id="28_powersup"]
-[ext_resource type="Resource" path="res://levels/run/modules/air_conditioner.tres" id="29_aircondi"]
-[ext_resource type="Resource" path="res://levels/run/modules/tandon_air.tres" id="30_tandonai"]
-[ext_resource type="Resource" path="res://levels/run/modules/recycling_bin.tres" id="31_recyclin"]
-[ext_resource type="Resource" path="res://levels/run/modules/pasta_termal.tres" id="32_pastater"]
+[ext_resource type="Resource" uid="uid://bja6txppq4v1j" path="res://levels/run/modules/pagar_besi.tres" id="26_pagarbes"]
+[ext_resource type="Resource" uid="uid://be4ppti1td043" path="res://levels/run/modules/nozzle_impor.tres" id="27_nozzleim"]
+[ext_resource type="Resource" uid="uid://cygam0vnnyy65" path="res://levels/run/modules/power_supply_unit.tres" id="28_powersup"]
+[ext_resource type="Resource" uid="uid://dsn4v5oir5baf" path="res://levels/run/modules/air_conditioner.tres" id="29_aircondi"]
+[ext_resource type="Resource" uid="uid://b7vqvq7e8vdvk" path="res://levels/run/modules/tandon_air.tres" id="30_tandonai"]
+[ext_resource type="Resource" uid="uid://bc5qrbygbph25" path="res://levels/run/modules/recycling_bin.tres" id="31_recyclin"]
+[ext_resource type="Resource" uid="uid://q6co8noqfwvn" path="res://levels/run/modules/pasta_termal.tres" id="32_pastater"]
 [ext_resource type="Script" uid="uid://be4e8rgjx7aj8" path="res://levels/run/house_module_definition.gd" id="33_housemod"]
 [ext_resource type="Resource" uid="uid://codjk82iaam7k" path="res://levels/resources/events/sekawanan_ikan.tres" id="34_sekawana"]
 [ext_resource type="Resource" uid="uid://3rvetsmhw4ls" path="res://levels/resources/events/kuli_nganggur.tres" id="35_kulingan"]
@@ -42,6 +42,7 @@
 [resource]
 script = ExtResource("1_runconfi")
 starting_deck = Array[ExtResource("14_cardreso")]([ExtResource("2_sudursum"), ExtResource("3_pataipar"), ExtResource("4_bolalump"), ExtResource("5_lunta"), ExtResource("5_lunta"), ExtResource("6_ububan")])
+starting_hp = 40
 stages = Array[ExtResource("21_combatst")]([ExtResource("15_easya"), ExtResource("16_easyb"), ExtResource("17_mediuma"), ExtResource("18_mediumb"), ExtResource("19_harda"), ExtResource("20_hardb"), ExtResource("38_teqyp")])
 item_pool = Array[ExtResource("14_cardreso")]([ExtResource("4_bolalump"), ExtResource("5_lunta"), ExtResource("6_ububan"), ExtResource("7_palu"), ExtResource("8_senter"), ExtResource("9_dapra"), ExtResource("10_dayung"), ExtResource("11_kaittari"), ExtResource("12_rakitbam")])
 jukung_pool = Array[ExtResource("14_cardreso")]([ExtResource("2_sudursum"), ExtResource("3_pataipar"), ExtResource("22_tambanga"), ExtResource("23_tiunglon"), ExtResource("24_getekkat"), ExtResource("25_pinisita")])
