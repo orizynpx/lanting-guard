@@ -11,6 +11,12 @@ extends Resource
 @export var texture : Texture2D
 @export var traits : Array[TrashTrait] = []
 
+@export_group("Sound")
+## Played when a jukung hits it and it survives.
+@export var hit_sfx : AudioStream
+## Played when it is destroyed.
+@export var destroy_sfx : AudioStream
+
 func has_trait(trait_script : Script) -> bool:
 	for t in traits:
 		if t and t.get_script() == trait_script:

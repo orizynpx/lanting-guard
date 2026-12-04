@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="2_cardreso"]
 [ext_resource type="Texture2D" uid="uid://d0c5foa6eb2h7" path="res://assets/sprites/items/Palu.png" id="3_a5fek"]
 [ext_resource type="Script" uid="uid://beg86yecd51qe" path="res://cards/effects/heal_jukung_effect.gd" id="3_healjuku"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/palu_hit.tres" id="sfx_0"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("3_healjuku")
@@ -18,3 +19,4 @@ energy_cost = 3
 shop_price = 15
 item_target = 2
 item_effect = SubResource("Resource_001")
+item_sfx = ExtResource("sfx_0")

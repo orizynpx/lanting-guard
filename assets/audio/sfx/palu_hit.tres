@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Palureka_V1.mp3" id="1_v1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Palureka_V2.mp3" id="2_v2"]
+
+[resource]
+streams_count = 2
+stream_0/stream = ExtResource("1_v1")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("2_v2")
+stream_1/weight = 1.0

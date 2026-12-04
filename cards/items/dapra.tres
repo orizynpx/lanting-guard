@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
 [ext_resource type="Script" uid="uid://bk6j0gms6sjn6" path="res://cards/effects/shield_effect.gd" id="2_shieldef"]
 [ext_resource type="Texture2D" uid="uid://dcpn3kxw315n1" path="res://assets/sprites/items/Dapra.png" id="3_3iadx"]
+[ext_resource type="AudioStream" uid="uid://b0pchvod0vt6f" path="res://assets/audio/sfx/LG_Wood.mp3" id="sfx_0"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_shieldef")
@@ -18,3 +19,4 @@ energy_cost = 2
 shop_price = 15
 item_target = 2
 item_effect = SubResource("Resource_001")
+item_sfx = ExtResource("sfx_0")

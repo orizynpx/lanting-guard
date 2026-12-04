@@ -316,10 +316,11 @@ graph_offset = Vector2(-180.277, 49)
 
 [node name="MainMenu" unique_id=589811630 instance=ExtResource("1_sr523")]
 script = ExtResource("2_ixa71")
-level_select_packed_scene = null
-confirm_new_game = true
 game_scene_path = "uid://cfgkftkljcrx8"
 credits_packed_scene = ExtResource("4_vsp5b")
+level_select_packed_scene = null
+confirm_new_game = true
+metadata/_edit_lock_ = true
 
 [node name="MenuAnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1492532975]
 libraries/ = SubResource("AnimationLibrary_2kqig")
@@ -349,6 +350,9 @@ theme_type_variation = &"LabelHuge"
 
 [node name="SubTitleMargin" parent="SafeAreaMarginContainer/MenuContainer" parent_id_path=PackedInt32Array(396616752) index="1" unique_id=1510335937]
 visible = false
+
+[node name="MenuButtonsMargin" parent="SafeAreaMarginContainer/MenuContainer" parent_id_path=PackedInt32Array(396616752) index="2" unique_id=210553886]
+metadata/_edit_lock_ = true
 
 [node name="MenuButtonsBoxContainer" parent="SafeAreaMarginContainer/MenuContainer/MenuButtonsMargin/MenuButtonsContainer" parent_id_path=PackedInt32Array(116448484) index="0" unique_id=2017477786]
 lock = true
@@ -381,6 +385,10 @@ theme_override_colors/font_outline_color = Color(0.078431375, 0.0627451, 0.07450
 theme_override_constants/outline_size = 6
 
 [node name="ExitConfirmation" parent="SafeAreaMarginContainer" parent_id_path=PackedInt32Array(1572284943) index="2" unique_id=912502155]
+offset_left = -206.0
+offset_top = -271.0
+offset_right = 190.0
+offset_bottom = 243.0
 confirm_button_text = "Keluar"
 title = "Keluar?"
 text = "Yakin ingin keluar dari permainan?"
@@ -410,7 +418,6 @@ offset_top = -100.0
 offset_right = 210.0
 offset_bottom = 100.0
 confirm_button_text = "Mulai"
-ignore_siblings = false
 title = "Mulai Baru"
 text = "Yakin ingin memulai permainan baru?
 

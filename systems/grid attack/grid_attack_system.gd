@@ -28,6 +28,9 @@ func process(world : ECSWorld, delta : float) -> void:
 		if attack.aoe or attack.lob:
 			target_pos = _grid.cell_to_world(_grid.world_to_cell(target_pos))
 		_projectiles.spawn(world, xform.position, target_pos, attack.damage, _max_distance(attack.offsets), attack.aoe, attack.lob)
+		var unit := world.get_node(id) as PlayerUnitEntity
+		if unit:
+			Sfx.play(unit.attack_sfx)
 		attack.timer = attack.cooldown
 
 func _find_target(world : ECSWorld, trash_ids : Array, boat_cell : Vector2i, boat_pos : Vector2, offsets : Array[Vector2i]) -> int:

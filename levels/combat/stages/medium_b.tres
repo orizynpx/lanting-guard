@@ -12,7 +12,6 @@
 [ext_resource type="Resource" uid="uid://drn5eyh4s4bmp" path="res://entities/trash/definitions/botol_kaca.tres" id="10_botolkac"]
 [ext_resource type="Script" uid="uid://w6mmcxxv6rik" path="res://levels/combat/wave_definition.gd" id="11_wavedefi"]
 [ext_resource type="Resource" uid="uid://q20f3buhy4rv" path="res://entities/trash/definitions/botol_plastik.tres" id="12_botolpla"]
-[ext_resource type="Resource" uid="uid://c38j82bw1xjwq" path="res://entities/trash/definitions/limnoguard_rusak.tres" id="13_limnogua"]
 [ext_resource type="Resource" uid="uid://bv1ae5e8jc8c2" path="res://entities/trash/definitions/jaring_ikan_bekas.tres" id="14_jaringik"]
 [ext_resource type="Resource" uid="uid://bi508wncw1cqm" path="res://entities/trash/definitions/kaleng_soda.tres" id="15_kalengso"]
 [ext_resource type="Resource" uid="uid://cu6jmmb3o3lu4" path="res://entities/trash/definitions/matras.tres" id="16_matras"]
@@ -43,7 +42,7 @@ arus = Array[ExtResource("7_arusspaw")]([SubResource("Resource_003"), SubResourc
 [sub_resource type="Resource" id="Resource_006"]
 script = ExtResource("7_arusspaw")
 row = 1
-trash = Array[ExtResource("6_trashdef")]([ExtResource("12_botolpla"), ExtResource("13_limnogua"), ExtResource("5_kayuhany")])
+trash = Array[ExtResource("6_trashdef")]([ExtResource("12_botolpla"), ExtResource("5_kayuhany")])
 
 [sub_resource type="Resource" id="Resource_007"]
 script = ExtResource("7_arusspaw")

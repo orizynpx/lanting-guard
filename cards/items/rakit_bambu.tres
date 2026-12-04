@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
 [ext_resource type="Script" uid="uid://c0sl64hkrjmff" path="res://cards/effects/summon_raft_effect.gd" id="2_summonra"]
 [ext_resource type="Texture2D" uid="uid://ci7ktn1q7m1so" path="res://assets/sprites/items/RakitBambu.png" id="3_lufib"]
+[ext_resource type="AudioStream" uid="uid://b0pchvod0vt6f" path="res://assets/audio/sfx/LG_Wood.mp3" id="sfx_0"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_summonra")
@@ -18,3 +19,4 @@ energy_cost = 4
 shop_price = 15
 item_target = 0
 item_effect = SubResource("Resource_001")
+item_sfx = ExtResource("sfx_0")

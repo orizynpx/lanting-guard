@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bwwn5utcwum2d" path="res://assets/sprites/jukung/GetekKatapel.png" id="2_xeru7"]
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_cardreso"]
 [ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
+[ext_resource type="AudioStream" uid="uid://c7n0x0gk84qsr" path="res://assets/audio/sfx/LG_Ketapel.mp3" id="sfx_0"]
 
 [resource]
 script = ExtResource("3_cardreso")
@@ -23,3 +24,4 @@ unit_attack_pattern = ".XXX
 unit_attack_cooldown = 4.0
 unit_target_mode = 1
 unit_projectile = 1
+unit_attack_sfx = ExtResource("sfx_0")
