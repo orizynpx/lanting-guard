@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" uid="uid://cndvta1gj1plw" path="res://assets/audio/sfx/LG_Click_Sfx.mp3" id="1_click"]
+
+[resource]
+random_pitch = 1.15
+streams_count = 1
+stream_0/stream = ExtResource("1_click")
+stream_0/weight = 1.0
