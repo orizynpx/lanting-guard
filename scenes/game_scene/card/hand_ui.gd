@@ -74,14 +74,24 @@ func _process(delta : float) -> void:
 		return
 	for cooldown in _cooldowns:
 		cooldown["left"] = maxf(0.0, cooldown["left"] - delta)
+	var arrived : Array[CardUI] = []
 	while not _cooldowns.is_empty() and _cooldowns[0]["left"] <= 0.0:
-		_finish_cooldown(_cooldowns.pop_front())
+		var card := _finish_cooldown(_cooldowns.pop_front())
+		if card:
+			arrived.append(card)
 	_refresh()
+	# A card that moves up from the line pops; if Energi is short it pops later, once affordable.
+	for card in arrived:
+		if card.is_affordable():
+			card.pop_ready()
 
 ## The next card in line moves up into the emptied place; the played card goes to the back.
-func _finish_cooldown(cooldown : Dictionary) -> void:
+## Returns the card that moved into the place.
+func _finish_cooldown(cooldown : Dictionary) -> CardUI:
 	_line.append(cooldown["card"])
-	_slots[cooldown["slot"]] = _line.pop_front()
+	var card : CardUI = _line.pop_front()
+	_slots[cooldown["slot"]] = card
+	return card
 
 ## Hand cards show whether the Energi covers their cost (combat_stage calls this every frame).
 func set_energy(energy : float, whole : int) -> void:

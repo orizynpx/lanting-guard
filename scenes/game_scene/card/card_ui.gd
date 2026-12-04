@@ -88,13 +88,13 @@ func set_energy_ratio(ratio : float) -> void:
 	_energy_ratio = ratio
 	_update_shade()
 	if became_ready and _playable and visible and not _dragging:
-		_pop_ready()
+		pop_ready()
 
 func is_affordable() -> bool:
 	return _energy_ratio >= 1.0
 
 ## The card bounces and flashes when it becomes playable.
-func _pop_ready() -> void:
+func pop_ready() -> void:
 	if _pop_tween and _pop_tween.is_valid():
 		_pop_tween.kill()
 	pivot_offset = size / 2.0
