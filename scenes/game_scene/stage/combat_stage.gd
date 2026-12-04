@@ -47,6 +47,8 @@ var _range_preview : RangePreview
 var _spawn_preview : SpawnPreview
 var _arus_currents : ArusCurrents
 var _combat_sfx : CombatSfx
+var _item_fx : ItemFx
+var _destination_pulse : Tween
 ## World x offset from the safe area (camera hole on the right) and from the "Lihat Sampah" pan.
 var _safe_offset_x : float = 0.0
 var _camera_pan : float = 0.0
@@ -241,8 +243,10 @@ func _build_controllers() -> void:
 	_slots.slots_changed.connect(func(_used : int, _max : int) -> void: Tooltips.refresh())
 
 	_card_play = CardPlayController.new(_phase_controller, _unit_placement, world, hand_ui, drop_zone, _scrap, _energy, _slots, _grid, world_node)
+	_item_fx = ItemFx.new(world_node, self, _world_to_screen, card_panel.energy_bar)
+	_card_play.fx = _item_fx
 	_card_play.destination_requested.connect(_on_item_destination_requested)
-	_card_play.destination_finished.connect(_range_preview.hide_range)
+	_card_play.destination_finished.connect(_on_item_destination_finished)
 
 	_lifecycle = EntityLifecycleHandler.new(world, _player_id, _deck, _unit_placement, _selection, _slots)
 	_combat_sfx = CombatSfx.new(world, _player_id, _lifecycle, _card_play)
@@ -294,6 +298,8 @@ func _process(_delta : float) -> void:
 	if _energy == null:
 		return
 	card_panel.energy_bar.set_state(_energy.progress(), _energy.max_energy, _energy.overflow / EnergyEconomy.OVERFLOW_CAPACITY)
+	# Jamu: the bar is dimmed while Energi regenerates slower.
+	card_panel.energy_bar.self_modulate = Color(0.7, 0.75, 0.85) if _energy.is_regen_slowed() else Color.WHITE
 	card_panel.slot_column.set_state(_slots.used_slots, _slots.max_slots)
 	if _wave_bar:
 		_wave_bar.set_state(_wave_spawner.total_waves(), _wave_spawner.progress())
@@ -521,8 +527,21 @@ func _on_card_drag_updated(card : CardResource, global_position : Vector2) -> vo
 		return
 	drop_preview.update_target(global_position)
 
+## Dayung: the tiles the jukung can be rowed to pulse until one is chosen.
 func _on_item_destination_requested(origin_cell : Vector2i, offsets : Array[Vector2i]) -> void:
 	_range_preview.show_range(origin_cell, offsets)
+	if _destination_pulse:
+		_destination_pulse.kill()
+	_destination_pulse = create_tween().set_loops()
+	_destination_pulse.tween_property(_range_preview, "modulate:a", 0.45, 0.35)
+	_destination_pulse.tween_property(_range_preview, "modulate:a", 1.0, 0.35)
+
+func _on_item_destination_finished() -> void:
+	if _destination_pulse:
+		_destination_pulse.kill()
+		_destination_pulse = null
+	_range_preview.modulate.a = 1.0
+	_range_preview.hide_range()
 
 func _on_card_drag_ended(_card : CardResource) -> void:
 	_range_preview.hide_range()
@@ -566,6 +585,11 @@ func _win_run() -> void:
 ## Entity lifecycle
 
 func _on_trash_destroyed(entity_id : int) -> void:
+	# Senter: the Energi for a marked trash flies to the Energi bar.
+	var mark : MarkComponent = world.get_component(entity_id, MarkComponent)
+	var node := world.get_node(entity_id)
+	if mark and node and _item_fx:
+		_item_fx.energy_to_bar(node.position, mark.energy_reward)
 	TrashTraitOps.on_destroyed(world, _grid, entity_id, _energy)
 
 func _on_player_died() -> void:

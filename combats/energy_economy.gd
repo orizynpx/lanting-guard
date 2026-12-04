@@ -119,6 +119,10 @@ func spend(amount : int) -> bool:
 		overflow = 0.0
 	return true
 
+## True while Jamu slows the regeneration (the Energi bar is dimmed).
+func is_regen_slowed() -> bool:
+	return _regen_multiplier_seconds > 0.0
+
 ## Jamu: Energi regenerates at `multiplier` speed for `seconds`.
 func slow_regen(multiplier : float, seconds : float) -> void:
 	_regen_multiplier = multiplier

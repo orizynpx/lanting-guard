@@ -22,6 +22,8 @@ var _parent : Node
 var _pending_card : CardResource
 var _pending_card_ui : CardUI
 var _pending_context : ItemContext
+## Feedback animations for item effects (set by the combat stage).
+var fx : ItemFx
 
 func _init(
 	phase_controller : CombatPhaseController,
@@ -93,6 +95,8 @@ func _play_item(card : CardResource, drop_position : Vector2, card_ui : CardUI) 
 		_hand_ui.cancel_play(card_ui)
 		return
 	var context := ItemTargeting.build(card, drop_position, _world, _grid, _energy, _unit_placement, _parent)
+	if context:
+		context.fx = fx
 	if context == null:
 		_hand_ui.cancel_play(card_ui)
 		return

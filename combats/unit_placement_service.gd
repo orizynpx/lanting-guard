@@ -101,8 +101,7 @@ func clear_summons() -> void:
 		_grid.remove_boat(id)
 		var node := _world.get_node(id)
 		_world.destroy_entity(id)
-		if node and is_instance_valid(node):
-			node.queue_free()
+		ItemFx.sink_and_free(node)
 	summoned_ids.clear()
 
 ## Restores every placed boat to full HP (called after a wave is cleared).

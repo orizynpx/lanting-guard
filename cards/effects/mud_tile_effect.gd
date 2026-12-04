@@ -16,4 +16,8 @@ func apply(context : ItemContext) -> bool:
 	context.parent.add_child(tile)
 	context.parent.move_child(tile, 2)
 	tile.setup(context.world, context.grid, MudTileComponent.new(context.cell, speed_delta, slow_seconds, tile_seconds))
+	var pos := context.grid.cell_to_world(context.cell)
+	play_pop(context, pos, ItemFx.MUD)
+	if context.fx:
+		context.fx.splash(pos, ItemFx.MUD, 10)
 	return true

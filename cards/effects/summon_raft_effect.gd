@@ -9,4 +9,9 @@ func describe() -> String:
 	return "Rakit %d HP" % health
 
 func apply(context : ItemContext) -> bool:
-	return context.units.summon_raft(context.cell, health, texture) != -1
+	var raft_id := context.units.summon_raft(context.cell, health, texture)
+	if raft_id == -1:
+		return false
+	if context.fx:
+		context.fx.drop_in(context.world.get_node(raft_id))
+	return true

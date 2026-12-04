@@ -7,6 +7,11 @@ extends Resource
 func describe() -> String:
 	return ""
 
+## Pop of the item art and an impact ring at `pos` (no-op without fx).
+static func play_pop(context : ItemContext, pos : Vector2, ring_color : Color = Color.WHITE) -> void:
+	if context.fx:
+		context.fx.item_pop(pos, context.card.texture if context.card else null, ring_color)
+
 ## Does the effect. Returns false if the target is not valid (the card goes back to the hand and no
 ## Energi is spent).
 func apply(_context : ItemContext) -> bool:

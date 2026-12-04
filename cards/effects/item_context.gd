@@ -3,6 +3,10 @@ extends RefCounted
 ## Everything an item effect needs: the combat world and the chosen target.
 
 var world : ECSWorld
+## The item card being played (its art is used by the feedback animation).
+var card : CardResource
+## Feedback animations (null when none, e.g. in tests).
+var fx : ItemFx
 var grid : RiverGrid
 var energy : EnergyEconomy
 var units : UnitPlacementService

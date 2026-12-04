@@ -11,4 +11,10 @@ func apply(context : ItemContext) -> bool:
 	if context.target_id == -1:
 		return false
 	StunSystem.apply(context.world, context.target_id, seconds)
+	var node := context.world.get_node(context.target_id)
+	if node:
+		play_pop(context, node.position)
+		ItemFx.pop(node)
+		if context.fx:
+			context.fx.float_text(node.position, "Terjerat!")
 	return true

@@ -15,8 +15,14 @@ func apply(context : ItemContext) -> bool:
 	var shield : JukungShieldComponent = context.world.get_component(context.target_id, JukungShieldComponent)
 	if shield:
 		shield.remaining = maxf(shield.remaining, seconds)
-		return true
-	health.max += bonus_hp
-	health.current += bonus_hp
-	context.world.add_component(context.target_id, JukungShieldComponent.new(bonus_hp, seconds))
+	else:
+		health.max += bonus_hp
+		health.current += bonus_hp
+		context.world.add_component(context.target_id, JukungShieldComponent.new(bonus_hp, seconds))
+	var node := context.world.get_node(context.target_id)
+	if node:
+		play_pop(context, node.position, PlayerUnitEntity.SHIELD_COLOR)
+		ItemFx.pop(node)
+		if context.fx:
+			context.fx.float_text(node.position, "Perisai +%d HP" % bonus_hp, PlayerUnitEntity.SHIELD_COLOR)
 	return true

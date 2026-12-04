@@ -8,6 +8,7 @@ const PICK_RADIUS := 12.0
 ## Returns null when the drop has no valid target for the card.
 static func build(card : CardResource, world_pos : Vector2, world : ECSWorld, grid : RiverGrid, energy : EnergyEconomy, units : UnitPlacementService, parent : Node) -> ItemContext:
 	var context := ItemContext.new()
+	context.card = card
 	context.world = world
 	context.grid = grid
 	context.energy = energy

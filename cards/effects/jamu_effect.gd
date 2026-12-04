@@ -12,4 +12,7 @@ func describe() -> String:
 func apply(context : ItemContext) -> bool:
 	context.energy.gain(energy)
 	context.energy.slow_regen(regen_multiplier, seconds)
+	play_pop(context, context.position, ItemFx.HEAL)
+	if context.fx:
+		context.fx.energy_to_bar(context.position, energy)
 	return true

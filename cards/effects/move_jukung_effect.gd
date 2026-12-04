@@ -29,4 +29,15 @@ func apply(context : ItemContext) -> bool:
 		return false
 	if not destination_offsets(context).has(context.cell - grid_pos.cell):
 		return false
-	return context.units.move_unit(context.target_id, context.grid.cell_to_world(context.cell))
+	var node := context.world.get_node(context.target_id)
+	var from := node.position if node else Vector2.ZERO
+	if not context.units.move_unit(context.target_id, context.grid.cell_to_world(context.cell)):
+		return false
+	if node:
+		var to := context.grid.cell_to_world(context.cell)
+		ItemFx.slide(node, from, to, 0.3)
+		ItemFx.tilt(node, to.x - from.x if not is_equal_approx(to.x, from.x) else to.y - from.y)
+		play_pop(context, to)
+		if context.fx:
+			context.fx.splash(from)
+	return true
