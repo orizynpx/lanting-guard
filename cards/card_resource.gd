@@ -29,10 +29,14 @@ enum ItemTarget { TILE, TRASH, JUKUNG, PLAYER }
 @export var unit_target_mode : TargetMode = TargetMode.SINGLE
 ## Lob = arcs over trash to the target tile (Getek Katapel).
 @export var unit_projectile : ProjectileKind = ProjectileKind.STRAIGHT
+## Played every time the jukung attacks.
+@export var unit_attack_sfx : AudioStream
 
 @export_group("Item")
 @export var item_target : ItemTarget = ItemTarget.TRASH
 @export var item_effect : ItemEffect
+## Played when the item is used (its effect applied).
+@export var item_sfx : AudioStream
 
 func is_unique() -> bool:
 	return type == CardType.UNIT

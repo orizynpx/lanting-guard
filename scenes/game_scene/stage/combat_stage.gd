@@ -46,6 +46,7 @@ var _setup : CombatSetup
 var _range_preview : RangePreview
 var _spawn_preview : SpawnPreview
 var _arus_currents : ArusCurrents
+var _combat_sfx : CombatSfx
 ## World x offset from the safe area (camera hole on the right) and from the "Lihat Sampah" pan.
 var _safe_offset_x : float = 0.0
 var _camera_pan : float = 0.0
@@ -244,6 +245,7 @@ func _build_controllers() -> void:
 	_card_play.destination_finished.connect(_range_preview.hide_range)
 
 	_lifecycle = EntityLifecycleHandler.new(world, _player_id, _deck, _unit_placement, _selection, _slots)
+	_combat_sfx = CombatSfx.new(world, _player_id, _lifecycle, _card_play)
 	_lifecycle.player_died.connect(_on_player_died)
 	_lifecycle.trash_destroyed.connect(_on_trash_destroyed)
 	_selection.unit_retracted.connect(_lifecycle.retract_unit)

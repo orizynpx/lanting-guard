@@ -9,6 +9,8 @@ extends ECSEntity
 @export var target_mode : CardResource.TargetMode = CardResource.TargetMode.SINGLE
 @export var projectile : CardResource.ProjectileKind = CardResource.ProjectileKind.STRAIGHT
 @export var texture: Texture2D
+## Played every time this jukung attacks (from its card).
+@export var attack_sfx : AudioStream
 
 var _selected : bool = false
 var _drag_invalid : bool = false

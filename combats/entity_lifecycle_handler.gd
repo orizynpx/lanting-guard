@@ -4,6 +4,8 @@ extends RefCounted
 signal player_died
 ## Emitted just before a destroyed trash is removed (its components are still readable).
 signal trash_destroyed(entity_id : int)
+## A placed jukung or summoned raft sank (HP reached 0).
+signal unit_sunk(entity_id : int)
 
 var _world : ECSWorld
 var _player_id : int
@@ -35,6 +37,9 @@ func _on_entity_died(entity_id : int) -> void:
 
 	if _world.has_component(entity_id, CurrentFollowerComponent):
 		trash_destroyed.emit(entity_id)
+
+	if entity_id in _unit_placement.placed_unit_ids or entity_id in _unit_placement.summoned_ids:
+		unit_sunk.emit(entity_id)
 
 	var returned_card := _unit_placement.release_unit(entity_id)
 	if returned_card:

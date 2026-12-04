@@ -69,6 +69,7 @@ func handle_pending_press(world_pos : Vector2) -> void:
 	context.cell = _grid.world_to_cell(world_pos)
 	if _phase_controller.is_combat() and _energy.can_afford(card.energy_cost) and card.item_effect.apply(context):
 		_energy.spend(card.energy_cost)
+		Sfx.play(card.item_sfx)
 		_hand_ui.confirm_play(card_ui)
 
 func cancel_pending() -> void:
@@ -111,6 +112,7 @@ func _play_item(card : CardResource, drop_position : Vector2, card_ui : CardUI) 
 		_hand_ui.cancel_play(card_ui)
 		return
 	_energy.spend(card.energy_cost)
+	Sfx.play(card.item_sfx)
 	_hand_ui.confirm_play(card_ui)
 
 func _clear_pending() -> void:
