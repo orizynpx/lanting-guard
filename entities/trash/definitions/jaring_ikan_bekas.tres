@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://coo6ck0tykpgt" path="res://assets/sprites/trash/JaringIkanBekas.png" id="2_bi5h8"]
 [ext_resource type="Script" uid="uid://bm8hxc844j0x4" path="res://entities/trash/traits/net_trait.gd" id="2_nettrait"]
 [ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_TrashBagPlastic.mp3" id="sfx_0"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_TrashBagPlastic_Destroy.mp3" id="sfx_1"]
+[ext_resource type="AudioStream" uid="uid://dj7je41snthmt" path="res://assets/audio/sfx/LG_TrashBagPlastic.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" uid="uid://3r7j6wq15sgd" path="res://assets/audio/sfx/LG_TrashBagPlastic_Destroy.mp3" id="sfx_1"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_nettrait")

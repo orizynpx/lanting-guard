@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://tiqelwol3rht" path="res://scenes/game_scene/stage/combat_stage.gd" id="1_nsbd3"]
 [ext_resource type="PackedScene" uid="uid://dtkys06b2d0rd" path="res://entities/enemies/enemy_entity.tscn" id="2_1ha27"]
+[ext_resource type="Resource" uid="uid://bmu8udpi4ugs2" path="res://levels/combat/stages/boss.tres" id="3_vi1cd"]
 [ext_resource type="Script" uid="uid://bc7u4jeva5705" path="res://scenes/game_scene/tutorial_manager.gd" id="7_0blov"]
 [ext_resource type="PackedScene" uid="uid://dpfqgt58nq4hm" path="res://scenes/game_scene/tutorials/tutorial_1.tscn" id="8_b4aor"]
 [ext_resource type="PackedScene" uid="uid://dvjsli6hvr27" path="res://entities/house/player_entity.tscn" id="9_pojro"]
@@ -35,8 +36,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_nsbd3")
+debug = true
 next_level_path = "res://levels/map/map_view.tscn"
 enemy_scene = ExtResource("2_1ha27")
+test_stage = ExtResource("3_vi1cd")
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
 unique_name_in_owner = true
@@ -81,7 +84,7 @@ texture_filter = 1
 
 [node name="ArenaBackground2" type="Sprite2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=131088873]
 z_index = -10
-position = Vector2(447, 70.2)
+position = Vector2(447, 72)
 texture = ExtResource("18_arena_bg")
 
 [node name="ArenaBackground" type="Sprite2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=231489645]

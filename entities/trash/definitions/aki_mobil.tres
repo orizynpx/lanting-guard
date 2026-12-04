@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bsmw8yrjkw7t7" path="res://assets/sprites/trash/AkiMobil.png" id="2_2ljr2"]
 [ext_resource type="Script" uid="uid://bfjdrfd4wxvg5" path="res://entities/trash/traits/explode_trait.gd" id="2_explodet"]
 [ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Can.mp3" id="sfx_0"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Can_Destroy.mp3" id="sfx_1"]
+[ext_resource type="AudioStream" uid="uid://cstpssn5mvcfo" path="res://assets/audio/sfx/LG_Can.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" uid="uid://c0gwu2wya823c" path="res://assets/audio/sfx/LG_Can_Destroy.mp3" id="sfx_1"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_explodet")

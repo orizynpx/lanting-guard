@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="2_cardreso"]
 [ext_resource type="Texture2D" uid="uid://da5an38x6125p" path="res://assets/sprites/items/Lunta.png" id="3_i51y0"]
 [ext_resource type="Script" uid="uid://dmokw3suongt5" path="res://cards/effects/stun_effect.gd" id="3_stuneffe"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_ThrowLunta.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" uid="uid://betuevt57dgni" path="res://assets/audio/sfx/LG_ThrowLunta.mp3" id="sfx_0"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("3_stuneffe")

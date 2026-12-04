@@ -61,6 +61,8 @@ theme_override_colors/font_outline_color = Color(0.078431375, 0.0627451, 0.07450
 theme_override_constants/outline_size = 6
 
 [node name="ExitConfirmation" parent="SafeAreaMarginContainer" parent_id_path=PackedInt32Array(1572284943) index="2" unique_id=912502155]
+offset_top = -306.0
+offset_bottom = 208.0
 confirm_button_text = "Keluar"
 title = "Keluar?"
 text = "Yakin ingin keluar dari permainan?"
