@@ -3,14 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://cclp47m80x83f" path="res://assets/sprites/jukung/TiungLonjo.png" id="2_umruj"]
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_cardreso"]
 [ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Damak.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" uid="uid://36mrkrlnlfnh" path="res://assets/audio/sfx/LG_Damak.mp3" id="sfx_0"]
 
 [resource]
 script = ExtResource("3_cardreso")
 card_name = "Tiung Lonjo"
 card_id = "tiung_lonjo"
-description = "Melempar lonjo (tombak) jauh ke depan. Pukulannya berat tapi lambat."
 texture = ExtResource("2_umruj")
+description = "Melempar lonjo (tombak) jauh ke depan. Pukulannya berat tapi lambat."
 shop_price = 25
 unit_scene = ExtResource("3_o7e7e")
 unit_max_health = 3

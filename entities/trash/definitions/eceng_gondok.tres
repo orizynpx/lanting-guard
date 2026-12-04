@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://bwubenft5myok" path="res://assets/sprites/trash/EcengGondok.png" id="2_76rcx"]
 [ext_resource type="Script" uid="uid://btl4uv5ri6ewe" path="res://entities/trash/traits/water_hyacinth_trait.gd" id="2_waterhya"]
 [ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="3_trashtra"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Wood.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_WoodDestroy.mp3" id="sfx_1"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_waterhya")
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Wood.mp3" id="sfx_0"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_WoodDestroy.mp3" id="sfx_1"]
 
 [resource]
 script = ExtResource("1_trashdef")

@@ -3,14 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://yelo0wwr6lv8" path="res://assets/sprites/jukung/SudurSumpit.png" id="2_o7e7e"]
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_cardreso"]
 [ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Sumpit.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" uid="uid://cwcqyxoodj4qw" path="res://assets/audio/sfx/LG_Sumpit.mp3" id="sfx_0"]
 
 [resource]
 script = ExtResource("3_cardreso")
 card_name = "Sudur Sumpit"
 card_id = "sudur_sumpit"
-description = "Meniup sumpit dengan cepat ke petak di depan dan serong depannya. Serangannya ringan tapi sering."
 texture = ExtResource("2_o7e7e")
+description = "Meniup sumpit dengan cepat ke petak di depan dan serong depannya. Serangannya ringan tapi sering."
 shop_price = 0
 unit_scene = ExtResource("3_o7e7e")
 unit_max_health = 3

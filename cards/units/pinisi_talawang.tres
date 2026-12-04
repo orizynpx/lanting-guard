@@ -3,14 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://b62wcypqf53sf" path="res://assets/sprites/jukung/PinisiTalawang.png" id="2_65vp3"]
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="3_cardreso"]
 [ext_resource type="PackedScene" uid="uid://c6pb7uvdk0vnk" path="res://entities/units/player_unit_entity.tscn" id="3_o7e7e"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Slash.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" uid="uid://6cfssekhu3x0" path="res://assets/audio/sfx/LG_Slash.mp3" id="sfx_0"]
 
 [resource]
 script = ExtResource("3_cardreso")
 card_name = "Pinisi Talawang"
 card_id = "pinisi_talawang"
-description = "Kapal berperisai talawang. Sangat kuat menahan tabrakan sampah, tapi serangannya lemah. Cocok jadi tameng."
 texture = ExtResource("2_65vp3")
+description = "Kapal berperisai talawang. Sangat kuat menahan tabrakan sampah, tapi serangannya lemah. Cocok jadi tameng."
 shop_price = 15
 unit_scene = ExtResource("3_o7e7e")
 unit_max_health = 15

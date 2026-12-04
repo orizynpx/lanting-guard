@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
 [ext_resource type="Script" uid="uid://b1ayel8sfdc2y" path="res://cards/effects/mark_effect.gd" id="2_markeffe"]
 [ext_resource type="Texture2D" uid="uid://kbtav2fegcbv" path="res://assets/sprites/items/Senter.png" id="3_26de7"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Flashlight.mp3" id="sfx_0"]
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_markeffe")
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Flashlight.mp3" id="sfx_0"]
 
 [resource]
 script = ExtResource("1_cardreso")

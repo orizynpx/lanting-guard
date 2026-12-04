@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://dxu8rehshmgd0" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
 [ext_resource type="Texture2D" uid="uid://c4oqxmv0s2ksp" path="res://assets/sprites/trash/TrashBag.png" id="2_3mhoa"]
 [ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="2_trashtra"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_TrashBagPlastic.mp3" id="sfx_0"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_TrashBagPlastic_Destroy.mp3" id="sfx_1"]
+[ext_resource type="AudioStream" uid="uid://dj7je41snthmt" path="res://assets/audio/sfx/LG_TrashBagPlastic.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" uid="uid://3r7j6wq15sgd" path="res://assets/audio/sfx/LG_TrashBagPlastic_Destroy.mp3" id="sfx_1"]
 
 [resource]
 script = ExtResource("1_trashdef")
