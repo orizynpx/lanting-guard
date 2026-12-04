@@ -15,6 +15,6 @@ type = 0
 texture = ExtResource("3_3iadx")
 description = "Pasang ke satu jukung: +2 HP, dan selama 6 detik jukung itu tidak bisa karam (bertahan dengan 1 HP)."
 energy_cost = 2
-shop_price = 25
+shop_price = 15
 item_target = 2
 item_effect = SubResource("Resource_001")

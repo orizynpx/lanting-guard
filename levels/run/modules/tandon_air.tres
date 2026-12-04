@@ -9,4 +9,5 @@ module_id = "tandon-air"
 display_name = "Tandon Air"
 description = "Mulai setiap gelombang dengan 3 Energi."
 texture = ExtResource("2_icon")
+price = 20
 effect = 3

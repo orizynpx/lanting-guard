@@ -9,4 +9,5 @@ module_id = "pagar-besi"
 display_name = "Pagar Besi"
 description = "HP maksimal rumah lanting +5."
 texture = ExtResource("2_icon")
+price = 25
 value = 5

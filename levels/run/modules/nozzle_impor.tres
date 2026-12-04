@@ -9,5 +9,6 @@ module_id = "nozzle-impor"
 display_name = "Nozzle Impor"
 description = "Slot Jukung +2 di setiap pertarungan."
 texture = ExtResource("2_icon")
+price = 20
 effect = 1
 value = 2

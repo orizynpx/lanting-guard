@@ -9,5 +9,6 @@ module_id = "power-supply-unit"
 display_name = "Power Supply Unit"
 description = "Slot Jukung +4 di setiap pertarungan."
 texture = ExtResource("2_icon")
+price = 30
 effect = 1
 value = 4

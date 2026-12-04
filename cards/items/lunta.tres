@@ -15,5 +15,5 @@ type = 0
 texture = ExtResource("3_i51y0")
 description = "Tebar jala ke satu sampah: sampah itu tertahan dan tidak bisa bergerak selama 4 detik."
 energy_cost = 2
-shop_price = 25
+shop_price = 10
 item_effect = SubResource("Resource_001")

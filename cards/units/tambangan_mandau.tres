@@ -8,9 +8,9 @@
 script = ExtResource("3_cardreso")
 card_name = "Tambangan Mandau"
 card_id = "tambangan_mandau"
-description = "Menebaskan mandau ke petak di sekelilingnya, termasuk petak di belakangnya."
 texture = ExtResource("2_l3nka")
-shop_price = 20
+description = "Menebaskan mandau ke petak di sekelilingnya, termasuk petak di belakangnya."
+shop_price = 15
 unit_scene = ExtResource("3_o7e7e")
 unit_slot_cost = 3
 unit_attack_damage = 2

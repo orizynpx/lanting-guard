@@ -14,5 +14,5 @@ card_id = "kait_tarik_tambang"
 type = 0
 texture = ExtResource("3_uyw3l")
 description = "Kait satu sampah dan tarik 1 petak ke arah rumah lanting, masuk ke jangkauan jukung."
-shop_price = 25
+shop_price = 10
 item_effect = SubResource("Resource_001")

@@ -9,4 +9,5 @@ module_id = "pasta-termal"
 display_name = "Pasta Termal"
 description = "Jukung pertama yang karam di setiap pertarungan tidak mengunci Slot Jukung-nya."
 texture = ExtResource("2_icon")
+price = 20
 effect = 5

@@ -15,6 +15,6 @@ type = 0
 texture = ExtResource("3_kt0w5")
 description = "Langsung dapat 2 Energi, tapi Energi terisi setengah kali lebih lambat selama 10 detik."
 energy_cost = 0
-shop_price = 25
+shop_price = 15
 item_target = 3
 item_effect = SubResource("Resource_001")

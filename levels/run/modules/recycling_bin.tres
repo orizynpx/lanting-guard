@@ -9,5 +9,6 @@ module_id = "recycling-bin"
 display_name = "Tempat Sampah Daur Ulang"
 description = "+5 Rongsokan setiap kali kamu melewatkan hadiah pertarungan."
 texture = ExtResource("2_icon")
+price = 20
 effect = 4
 value = 5

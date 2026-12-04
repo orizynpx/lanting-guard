@@ -14,5 +14,5 @@ card_id = "ububan"
 type = 0
 texture = ExtResource("3_4336f")
 description = "Tiup satu sampah mundur 2 petak menjauhi rumah lanting."
-shop_price = 25
+shop_price = 10
 item_effect = SubResource("Resource_001")

@@ -9,5 +9,6 @@ module_id = "air-conditioner"
 display_name = "Air Conditioner"
 description = "Energi maksimal +2."
 texture = ExtResource("2_icon")
+price = 25
 effect = 2
 value = 2

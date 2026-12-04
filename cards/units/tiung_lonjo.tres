@@ -8,9 +8,9 @@
 script = ExtResource("3_cardreso")
 card_name = "Tiung Lonjo"
 card_id = "tiung_lonjo"
-description = "Melempar lonjo (tombak) jauh ke depan. Pukulannya berat tapi lambat."
 texture = ExtResource("2_umruj")
-shop_price = 25
+description = "Melempar lonjo (tombak) jauh ke depan. Pukulannya berat tapi lambat."
+shop_price = 20
 unit_scene = ExtResource("3_o7e7e")
 unit_max_health = 3
 unit_slot_cost = 3

@@ -14,5 +14,5 @@ card_id = "senter"
 type = 0
 texture = ExtResource("3_26de7")
 description = "Sorot satu sampah selama 8 detik. Jika sampah itu hancur selagi tersorot, dapat 3 Energi."
-shop_price = 25
+shop_price = 20
 item_effect = SubResource("Resource_001")
