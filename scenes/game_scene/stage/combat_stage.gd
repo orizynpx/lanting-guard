@@ -301,6 +301,7 @@ func _process(_delta : float) -> void:
 	# Jamu: the bar is dimmed while Energi regenerates slower.
 	card_panel.energy_bar.self_modulate = Color(0.7, 0.75, 0.85) if _energy.is_regen_slowed() else Color.WHITE
 	card_panel.slot_column.set_state(_slots.used_slots, _slots.max_slots)
+	hand_ui.set_energy(_energy.progress(), _energy.energy)
 	if _wave_bar:
 		_wave_bar.set_state(_wave_spawner.total_waves(), _wave_spawner.progress())
 

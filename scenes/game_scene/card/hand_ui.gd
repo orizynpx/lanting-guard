@@ -30,6 +30,10 @@ var _line : Array[CardUI] = []
 ## Played cards on their way back: { "slot": int, "card": CardUI, "left": float }, oldest first.
 var _cooldowns : Array[Dictionary] = []
 var _items_active : bool = false
+## Energi held (with the fraction regenerating), fed in every frame by the stage.
+var _energy : float = INF
+## Whole Energi that can be spent right now.
+var _energy_whole : int = 1 << 30
 
 func setup(new_deck : Deck, new_drag_layer : Node = null) -> void:
 	deck = new_deck
@@ -79,6 +83,21 @@ func _finish_cooldown(cooldown : Dictionary) -> void:
 	_line.append(cooldown["card"])
 	_slots[cooldown["slot"]] = _line.pop_front()
 
+## Hand cards show whether the Energi covers their cost (combat_stage calls this every frame).
+func set_energy(energy : float, whole : int) -> void:
+	_energy = energy
+	_energy_whole = whole
+	for card in _slots:
+		if card:
+			_apply_energy(card)
+
+func _apply_energy(card : CardUI) -> void:
+	var cost := card.card.energy_cost
+	if cost <= 0 or _energy_whole >= cost:
+		card.set_energy_ratio(1.0)
+	else:
+		card.set_energy_ratio(minf(_energy / float(cost), 0.99))
+
 ## Kept for the stage's phase logic: the queue never draws.
 func refill_hand() -> void:
 	pass
@@ -122,11 +141,13 @@ func _refresh() -> void:
 			card.visible = _items_active
 			card.set_wait(0.0)
 			card.set_playable(_items_active)
+			_apply_energy(card)
 	for i in _line.size():
 		var card := _line[i]
 		order.append(card)
 		card.visible = _items_active
 		card.set_playable(false)
+		card.set_energy_ratio(1.0)
 		# The first cards in line charge for the empty places, oldest wait first.
 		if i < _cooldowns.size() and wait_seconds > 0.0:
 			card.set_wait(_cooldowns[i]["left"] / wait_seconds)

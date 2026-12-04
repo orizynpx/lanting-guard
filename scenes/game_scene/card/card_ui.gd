@@ -17,6 +17,11 @@ var drag_layer : Node = null
 const CARD_SIZE := Vector2(160, 90)
 ## 0 = ready; >0 = the share of the wait still left while a queued item card charges.
 var _wait_ratio : float = 0.0
+## Item cards: Energi held / Energi cost. Below 1 the card cannot be played yet; its colour rises
+## from the bottom as the Energi fills, and it pops once it becomes affordable.
+var _energy_ratio : float = 1.0
+const COST_SHORT_COLOR := Color(1.0, 0.45, 0.4)
+var _pop_tween : Tween
 const GREY_SHADER : Shader = preload("res://scenes/game_scene/card/card_grey.gdshader")
 var _grey_material : ShaderMaterial
 
@@ -74,6 +79,32 @@ func _set_art(texture : Texture2D) -> void:
 	art_rect.position = Vector2((origin - Vector2i.ONE) * PIXEL)
 	art_rect.size = Vector2(art_size * PIXEL)
 
+## Item cards: `ratio` = Energi held / Energi cost (>= 1 means the card can be played).
+func set_energy_ratio(ratio : float) -> void:
+	ratio = clampf(ratio, 0.0, 1.0)
+	if is_equal_approx(ratio, _energy_ratio):
+		return
+	var became_ready := _energy_ratio < 1.0 and ratio >= 1.0
+	_energy_ratio = ratio
+	_update_shade()
+	if became_ready and _playable and visible and not _dragging:
+		_pop_ready()
+
+func is_affordable() -> bool:
+	return _energy_ratio >= 1.0
+
+## The card bounces and flashes when it becomes playable.
+func _pop_ready() -> void:
+	if _pop_tween and _pop_tween.is_valid():
+		_pop_tween.kill()
+	pivot_offset = size / 2.0
+	scale = Vector2.ONE
+	modulate = Color(1.8, 1.8, 1.6)
+	_pop_tween = create_tween().set_parallel(true)
+	_pop_tween.tween_property(self, "scale", Vector2(1.08, 1.08), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_pop_tween.tween_property(self, "scale", Vector2.ONE, 0.18).set_delay(0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_pop_tween.tween_property(self, "modulate", Color.WHITE, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 ## Unplayable cards stay hoverable (tooltip) but are shaded and cannot be dragged.
 func set_playable(playable : bool) -> void:
 	_playable = playable
@@ -92,9 +123,17 @@ func set_wait(ratio : float) -> void:
 func _update_shade() -> void:
 	if _grey_material == null:
 		return
-	var greyed := not _playable or _wait_ratio > 0.0
+	var short := _playable and _energy_ratio < 1.0
+	var greyed := not _playable or _wait_ratio > 0.0 or short
+	var ready_ratio := 0.0
+	if _wait_ratio > 0.0:
+		ready_ratio = 1.0 - _wait_ratio
+	elif short:
+		ready_ratio = _energy_ratio
 	_grey_material.set_shader_parameter("grey", 1.0 if greyed else 0.0)
-	_grey_material.set_shader_parameter("ready_ratio", 1.0 - _wait_ratio if _wait_ratio > 0.0 else 0.0)
+	_grey_material.set_shader_parameter("ready_ratio", ready_ratio)
+	# The cost badge's number turns red while there is not enough Energi.
+	cost_label.self_modulate = COST_SHORT_COLOR if short else Color.WHITE
 	_sync_shader_rect()
 	set_process(greyed and not _dragging)
 
@@ -110,7 +149,7 @@ func _process(_delta : float) -> void:
 func _gui_input(event : InputEvent) -> void:
 	if preview_mode:
 		return
-	if not _playable or _dragging:
+	if not _playable or _dragging or _energy_ratio < 1.0:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_begin_drag(-1, event.global_position)
