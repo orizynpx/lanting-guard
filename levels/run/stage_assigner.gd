@@ -3,11 +3,11 @@ extends RefCounted
 ## Gives every node of a new map what it needs: combat nodes a stage (+ a modifier for Pencemaran
 ## Besar), Peristiwa nodes an event. Stored as resource paths and ints so the map can be saved.
 
-## Tier by floor (0-based): 0–1 Easy, 2–3 Medium, 4–5 Hard. The last floor is the boss.
+## Tier by floor (0-based): 0–2 Easy, 3–5 Medium, 6–9 Hard. The last floor is the boss.
 static func tier_for_floor(floor_idx : int) -> int:
-	if floor_idx <= 1:
+	if floor_idx <= 2:
 		return CombatStageDefinition.Tier.EASY
-	if floor_idx <= 3:
+	if floor_idx <= 5:
 		return CombatStageDefinition.Tier.MEDIUM
 	return CombatStageDefinition.Tier.HARD
 
