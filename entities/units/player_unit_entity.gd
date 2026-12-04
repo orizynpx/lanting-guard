@@ -12,9 +12,17 @@ extends ECSEntity
 ## Played every time this jukung attacks (from its card).
 @export var attack_sfx : AudioStream
 
+## Dapra shield bubble colour (also used by the item feedback).
+const SHIELD_COLOR := Color(0.55, 0.85, 1.0)
+
+## Drawn offset from the logical position (item slides and drops), tweened back to zero.
+var visual_offset : Vector2 = Vector2.ZERO
 var _selected : bool = false
 var _drag_invalid : bool = false
 var _bob : EntityBob
+var _time : float = 0.0
+var _overlay : Node2D
+var _shield_saved : bool = false
 
 ## Sprites are 40x28 with the 24x20 cell at (8, 8), like boulders: drawn 4 px above the cell centre.
 const SPRITE_OFFSET := Vector2(0, -4)
@@ -80,9 +88,36 @@ func set_selected(value : bool) -> void:
 	queue_redraw()
 
 func _process(delta : float) -> void:
+	_time += delta
 	if _bob:
 		$Sprite2D.offset.y = _bob.step(delta)
+	_update_shield()
+	if _overlay == null:
+		_overlay = Node2D.new()
+		add_child(_overlay)
+		_overlay.draw.connect(_draw_overlay)
+	_overlay.queue_redraw()
 	queue_redraw()
+
+## Dapra: when the shield saves the jukung from sinking, the bubble bursts with a flash.
+func _update_shield() -> void:
+	if world == null or entity_id == -1:
+		return
+	var shield : JukungShieldComponent = world.get_component(entity_id, JukungShieldComponent)
+	var saved := shield != null and shield.saved
+	if saved and not _shield_saved:
+		ItemFx.flash(self)
+		FxParticles.burst(get_parent(), position, SHIELD_COLOR, 10, 40.0)
+	_shield_saved = saved
+
+func _draw_overlay() -> void:
+	if world == null or entity_id == -1:
+		return
+	var shield : JukungShieldComponent = world.get_component(entity_id, JukungShieldComponent)
+	if shield and not shield.saved:
+		var color := SHIELD_COLOR
+		color.a = 0.45 + 0.3 * (0.5 + 0.5 * sin(_time * 5.0))
+		_overlay.draw_arc(Vector2(0, -2), 11.0, 0.0, TAU, 32, color, 1.0, false)
 
 func _draw() -> void:
 	if entity_id == -1 or world == null:

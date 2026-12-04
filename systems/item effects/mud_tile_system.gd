@@ -37,4 +37,7 @@ func _remove(world : ECSWorld, id : int) -> void:
 	var node := world.get_node(id)
 	world.destroy_entity(id)
 	if node and is_instance_valid(node):
-		node.queue_free()
+		if node.has_method("expire"):
+			node.expire()
+		else:
+			node.queue_free()
