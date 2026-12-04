@@ -16,6 +16,8 @@ var _drop_zone : DropZoneValidator
 var _drag_unit_id : int = -1
 var _drag_start_position : Vector2 = Vector2.ZERO
 var _drag_moved : bool = false
+## The pressed unit was already selected: a tap without dragging deselects it.
+var _was_selected : bool = false
 
 func _init(
 	world : ECSWorld,
@@ -28,19 +30,21 @@ func _init(
 	_phase_controller = phase_controller
 	_drop_zone = drop_zone
 
+## Pressing a placed jukung always picks it up for a drag, also when it (or another jukung) is
+## already selected. Pressing elsewhere with a jukung selected moves it there (tap -> tap) or, outside
+## the river, takes it back to the hand.
 func handle_press(position : Vector2) -> void:
-	if selected_unit_id != -1:
-		_resolve_selection_action(position)
-		return
 	if not _phase_controller.is_preparation():
 		_abort_drag()
 		return
-	if not _drop_zone.is_within_battlefield(position):
-		return
-	var unit_id := _unit_placement.find_unit_at(position)
+	var unit_id := -1
+	if _drop_zone.is_within_battlefield(position):
+		unit_id = _unit_placement.find_unit_at(position)
 	if unit_id == -1:
+		if selected_unit_id != -1:
+			_resolve_selection_action(position)
 		return
-	
+	_was_selected = unit_id == selected_unit_id
 	_drag_unit_id = unit_id
 	_drag_start_position = position
 	_drag_moved = false
@@ -69,6 +73,9 @@ func handle_release(position : Vector2) -> void:
 	var _unit_id := _drag_unit_id
 	_drag_unit_id = -1
 	if not _drag_moved:
+		# A tap: selects the jukung, or deselects it when it was already selected.
+		if _was_selected:
+			_select(-1)
 		return
 	_finalize_move_or_retract(_unit_id, position)
 	_select(-1)
@@ -88,13 +95,9 @@ func clear_selection_if(entity_id : int) -> void:
 	if _drag_unit_id == entity_id:
 		_drag_unit_id = -1
 
+## A tap on an empty spot while a jukung is selected (units are handled in handle_press).
 func _resolve_selection_action(position : Vector2) -> void:
 	var unit_id := selected_unit_id
-	if _drop_zone.is_within_battlefield(position):
-		var clicked_unit_id := _unit_placement.find_unit_at(position)
-		if clicked_unit_id != -1 and clicked_unit_id != unit_id:
-			_select(clicked_unit_id)
-			return
 	_finalize_move_or_retract(unit_id, position)
 	_select(-1)
 
