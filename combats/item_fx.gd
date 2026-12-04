@@ -67,7 +67,7 @@ func float_text(pos : Vector2, text : String, color : Color = Color.WHITE) -> vo
 static func slide(node : Node2D, from : Vector2, to : Vector2, seconds : float = 0.22) -> void:
 	if node == null or not ("visual_offset" in node):
 		return
-	node.visual_offset = from - to
+	node.set(&"visual_offset", from - to)
 	var tween := node.create_tween()
 	tween.tween_property(node, "visual_offset", Vector2.ZERO, seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -156,7 +156,7 @@ func energy_to_bar(pos : Vector2, amount : int) -> void:
 func drop_in(node : Node2D) -> void:
 	if node == null or not ("visual_offset" in node):
 		return
-	node.visual_offset = Vector2(0, -24)
+	node.set(&"visual_offset", Vector2(0, -24))
 	var tween := node.create_tween()
 	tween.tween_property(node, "visual_offset", Vector2.ZERO, 0.35).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(func() -> void: splash(node.position, WATER, 9))
