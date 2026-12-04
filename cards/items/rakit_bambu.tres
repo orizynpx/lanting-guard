@@ -6,6 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_summonra")
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Wood.mp3" id="sfx_0"]
 
 [resource]
 script = ExtResource("1_cardreso")
@@ -18,3 +19,4 @@ energy_cost = 4
 shop_price = 25
 item_target = 0
 item_effect = SubResource("Resource_001")
+item_sfx = ExtResource("sfx_0")

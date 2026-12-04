@@ -6,6 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_markeffe")
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Flashlight.mp3" id="sfx_0"]
 
 [resource]
 script = ExtResource("1_cardreso")
@@ -16,3 +17,4 @@ texture = ExtResource("3_26de7")
 description = "Sorot satu sampah selama 8 detik. Jika sampah itu hancur selagi tersorot, dapat 3 Energi."
 shop_price = 25
 item_effect = SubResource("Resource_001")
+item_sfx = ExtResource("sfx_0")

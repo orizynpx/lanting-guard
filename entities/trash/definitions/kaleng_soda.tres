@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dxu8rehshmgd0" path="res://entities/trash/trash_definition.gd" id="1_trashdef"]
 [ext_resource type="Texture2D" uid="uid://b3wdeih14d6sm" path="res://assets/sprites/trash/KalengSoda.png" id="2_tpcrc"]
 [ext_resource type="Script" uid="uid://px1aar68u8g3" path="res://entities/trash/traits/trash_trait.gd" id="2_trashtra"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Can.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Can_Destroy.mp3" id="sfx_1"]
 
 [resource]
 script = ExtResource("1_trashdef")
@@ -11,3 +13,5 @@ description = "Kaleng kecil yang hanyut dengan cepat."
 max_health = 3
 speed_mult = 1.4
 texture = ExtResource("2_tpcrc")
+hit_sfx = ExtResource("sfx_0")
+destroy_sfx = ExtResource("sfx_1")

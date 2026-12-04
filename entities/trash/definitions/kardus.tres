@@ -7,6 +7,8 @@
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("2_energydr")
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Cardboard.mp3" id="sfx_0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/LG_Cardboard_Destroy.mp3" id="sfx_1"]
 
 [resource]
 script = ExtResource("1_trashdef")
@@ -15,3 +17,5 @@ description = "Kardus basah. Kadang meninggalkan Energi saat hancur."
 max_health = 3
 texture = ExtResource("2_qou0f")
 traits = Array[ExtResource("3_trashtra")]([SubResource("Resource_001")])
+hit_sfx = ExtResource("sfx_0")
+destroy_sfx = ExtResource("sfx_1")

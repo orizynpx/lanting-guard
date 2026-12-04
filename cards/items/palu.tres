@@ -6,6 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_001"]
 script = ExtResource("3_healjuku")
+[ext_resource type="AudioStreamRandomizer" path="res://assets/audio/sfx/palu_hit.tres" id="sfx_0"]
 
 [resource]
 script = ExtResource("2_cardreso")
@@ -18,3 +19,4 @@ energy_cost = 3
 shop_price = 20
 item_target = 2
 item_effect = SubResource("Resource_001")
+item_sfx = ExtResource("sfx_0")

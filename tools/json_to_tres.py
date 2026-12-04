@@ -180,7 +180,7 @@ def res_path(path):
 def build_trash():
     for t in DATA["trash"]:
         path = DIRS["trash"] + t["id"] + ".tres"
-        keep_ext, keep_props = existing_keep(path, ["texture"])
+        keep_ext, keep_props = existing_keep(path, ["texture", "hit_sfx", "destroy_sfx"])
         r = Res("TrashDefinition", S["TrashDefinition"], keep_ext)
         r.set("display_name", q(t["name"]))
         r.set("max_health", num(int(t["max_health"])))
@@ -262,7 +262,7 @@ def build_units():
             break
     for j in DATA["jukung"]:
         path = DIRS["units"] + j["id"] + ".tres"
-        keep_ext, keep_props = existing_keep(path, ["texture", "unit_scene"])
+        keep_ext, keep_props = existing_keep(path, ["texture", "unit_scene", "unit_attack_sfx"])
         if not any(p.startswith("unit_scene") for p in keep_props) and template_scene:
             keep_ext += [e for e in template_scene[0] if e not in keep_ext]
             keep_props += template_scene[1]
@@ -281,13 +281,14 @@ def build_units():
         r.set("unit_attack_cooldown", num(float(j["cooldown"])))
         r.set("unit_target_mode", str(TARGET_MODE[j["target_mode"]]))
         r.set("unit_projectile", str(PROJECTILE[j["projectile"]]))
+        r.props += [p for p in keep_props if p.startswith("unit_attack_sfx")]
         write(path, r)
 
 
 def build_items():
     for it in DATA["items"]:
         path = DIRS["items"] + it["id"] + ".tres"
-        keep_ext, keep_props = existing_keep(path, ["texture"])
+        keep_ext, keep_props = existing_keep(path, ["texture", "item_sfx"])
         r = Res("CardResource", S["CardResource"], keep_ext)
         r.set("card_name", q(it["name"]))
         r.set("card_id", q(it["id"]))
