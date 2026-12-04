@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4myxj6bva4mf" path="res://cards/card_resource.gd" id="1_cardreso"]
 [ext_resource type="Script" uid="uid://byubxyw5bu0nh" path="res://cards/effects/jamu_effect.gd" id="2_jamueffe"]
+[ext_resource type="AudioStream" uid="uid://bal04cc7q1vxw" path="res://assets/audio/sfx/LG_Jamu.mp3" id="2_v14xo"]
 [ext_resource type="Texture2D" uid="uid://bts6g6gt2uqsl" path="res://assets/sprites/items/Jamu.png" id="3_kt0w5"]
 
 [sub_resource type="Resource" id="Resource_001"]
@@ -18,3 +19,4 @@ energy_cost = 0
 shop_price = 15
 item_target = 3
 item_effect = SubResource("Resource_001")
+item_sfx = ExtResource("2_v14xo")
